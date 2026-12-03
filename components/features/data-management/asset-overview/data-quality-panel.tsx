@@ -111,14 +111,14 @@ export function DataQualityPanel({
   return (
     <section className="space-y-4">
       <div className="rounded-[1.5rem] border border-border/40 bg-muted/10 p-1 shadow-2xs dark:bg-white/[0.01]">
-        <div className="flex flex-col gap-4 rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card p-4 shadow-xs glass-inset lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-4 rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card p-4 shadow-xs lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="outline" className="gap-1 border-border/60 bg-background/50">
                 <ShieldCheck className="size-3 text-emerald-600 dark:text-emerald-400" />
                 {t("dataQuality.badge.center")}
               </Badge>
-              <Badge variant={criticalTotal ? "destructive" : visibleIssueTotal ? "secondary" : "outline"} className="font-mono text-[10px] uppercase tracking-[0.12em] tabular-nums">
+              <Badge variant={criticalTotal ? "destructive" : visibleIssueTotal ? "secondary" : "outline"} className="text-xs font-medium tabular-nums">
                 {visibleIssueTotal ? t("dataQuality.badge.activeIssues", { count: visibleIssueTotal }) : t("dataQuality.badge.healthy")}
               </Badge>
             </div>
@@ -142,7 +142,7 @@ export function DataQualityPanel({
                 <SelectItem value="info">{t("dataQuality.severity.info")}</SelectItem>
               </SelectContent>
             </Select>
-            <Button type="button" variant="outline" size="sm" onClick={onRefresh} disabled={qualityLoading} className="justify-center h-9 rounded-full border-border/60 font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]">
+            <Button type="button" variant="outline" size="sm" onClick={onRefresh} disabled={qualityLoading} className="justify-center h-9 rounded-full border-border/60 text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none">
               <RefreshCcw className={`mr-1 size-4 ${qualityLoading ? "animate-spin" : ""}`} />
               {t("dataQuality.refresh")}
             </Button>
@@ -185,9 +185,9 @@ export function DataQualityPanel({
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {kpis.map((kpi) => (
-              <Card key={kpi.key} className="rounded-2xl border border-border/60 bg-card shadow-2xs glass-inset">
+              <Card key={kpi.key} className="rounded-2xl border border-border/60 bg-card shadow-2xs">
                 <CardHeader className="px-4 py-3">
-                  <CardTitle className="font-mono text-[9px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">{t(kpi.label)}</CardTitle>
+                  <CardTitle className="text-xs font-medium text-muted-foreground">{t(kpi.label)}</CardTitle>
                 </CardHeader>
                 <CardContent className="px-4 pb-4 pt-0">
                   <p className="text-2xl font-bold font-mono tabular-nums leading-tight">{kpi.value}</p>
@@ -196,7 +196,7 @@ export function DataQualityPanel({
               </Card>
             ))}
             {!kpis.length ? (
-              <Card className="rounded-2xl border border-border/60 bg-card shadow-2xs glass-inset sm:col-span-2 xl:col-span-3">
+              <Card className="rounded-2xl border border-border/60 bg-card shadow-2xs sm:col-span-2 xl:col-span-3">
                 <CardContent className="p-0">
                   <OperationalState title={t("dataQuality.empty.kpiTitle")} description={t("dataQuality.empty.kpiDescription")} />
                 </CardContent>
@@ -238,13 +238,13 @@ function HealthCard({
       : "border-emerald-200 bg-emerald-50/50 text-emerald-900 dark:border-emerald-900/40 dark:bg-emerald-950/20 dark:text-emerald-300";
 
   return (
-    <Card className={`rounded-2xl border border-border/60 bg-card shadow-2xs glass-inset ${toneClass}`}>
+    <Card className={`rounded-2xl border border-border/60 bg-card shadow-2xs ${toneClass}`}>
       <CardContent className="flex items-start gap-3.5 p-4">
         <div className="rounded-xl border border-current/15 bg-background/80 p-2 shadow-2xs">
           <Icon className="size-4 shrink-0" />
         </div>
         <div className="min-w-0 flex-1 space-y-1">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] opacity-80">{label}</p>
+          <p className="text-xs font-medium opacity-80">{label}</p>
           <p className="text-2xl font-bold leading-tight font-mono tabular-nums">{value}</p>
           <p className="text-[11px] leading-snug opacity-75">{note}</p>
         </div>
@@ -258,7 +258,7 @@ function IssueGroupCard({ group }: { group: DataQualityIssueGroup }) {
   const issueTotal = group.issues.reduce((sum, issue) => sum + issue.value, 0);
 
   return (
-    <Card className="rounded-2xl border border-border/60 bg-card shadow-xs glass-inset">
+    <Card className="rounded-2xl border border-border/60 bg-card shadow-xs">
       <CardHeader className="space-y-1.5 px-4 py-4 border-b border-border/50">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -268,7 +268,7 @@ function IssueGroupCard({ group }: { group: DataQualityIssueGroup }) {
             </CardTitle>
             <p className="mt-1 text-xs text-muted-foreground">{t(group.description)}</p>
           </div>
-          <Badge variant={issueTotal ? "secondary" : "outline"} className="font-mono text-[9px] tabular-nums uppercase tracking-[0.12em] glass-inset">
+          <Badge variant={issueTotal ? "secondary" : "outline"} className="text-xs font-medium">
             {issueTotal}
           </Badge>
         </div>
@@ -278,18 +278,18 @@ function IssueGroupCard({ group }: { group: DataQualityIssueGroup }) {
           group.issues.map((issue) => (
             <div
               key={issue.key}
-              className="grid gap-3 rounded-xl border border-border/60 bg-muted/5 p-3.5 glass-inset sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
+              className="grid gap-3 rounded-xl border border-border/60 bg-muted/5 p-3.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
             >
               <div className="min-w-0 space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant={issue.severity === "high" ? "destructive" : issue.severity === "medium" ? "secondary" : "outline"} className="font-mono text-[9px] uppercase tracking-[0.12em] h-5 px-1.5">
+                  <Badge variant={issue.severity === "high" ? "destructive" : issue.severity === "medium" ? "secondary" : "outline"} className="text-xs font-medium h-5 px-1.5">
                     {issue.severity}
                   </Badge>
                   <p className="text-sm font-medium tracking-tight text-foreground">{t(issue.label)}</p>
                 </div>
                 <p className="text-xs text-muted-foreground leading-normal">{t(issue.note)}</p>
               </div>
-              <Button asChild variant="outline" size="sm" className="w-full justify-between sm:w-32 rounded-full border-border/60 font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]">
+              <Button asChild variant="outline" size="sm" className="w-full justify-between sm:w-32 rounded-full border-border/60 text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none">
                 <Link href={issue.href}>
                   <span className="font-mono font-semibold tabular-nums">{issue.value}</span>
                   <span className="text-xs">{t("dataQuality.open")}</span>
@@ -316,7 +316,7 @@ function IntegrityFindingsCard({
 }) {
   const { t } = useTranslate();
   return (
-    <Card className="rounded-2xl border border-border/60 bg-card shadow-xs glass-inset">
+    <Card className="rounded-2xl border border-border/60 bg-card shadow-xs">
       <CardHeader className="space-y-1.5 px-4 py-4 border-b border-border/50">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
@@ -326,10 +326,10 @@ function IntegrityFindingsCard({
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Badge variant="outline" className="border-border/60 bg-background/50 font-mono text-[10px] uppercase tracking-[0.12em] glass-inset">
+            <Badge variant="outline" className="border-border/60 bg-background/50 text-xs font-medium">
               {severityFilter === "all" ? t("dataQuality.severity.all") : severityFilter}
             </Badge>
-            <Badge variant={issues.length ? "secondary" : "outline"} className="font-mono text-[10px] tabular-nums uppercase tracking-[0.12em] glass-inset">
+            <Badge variant={issues.length ? "secondary" : "outline"} className="text-xs font-medium">
               {issues.length}
             </Badge>
           </div>
@@ -338,14 +338,14 @@ function IntegrityFindingsCard({
       <CardContent className="space-y-3 px-4 pb-4 pt-3">
         {issues.length ? (
           issues.map((issue) => (
-            <div key={issue.key} className="rounded-xl border border-border/60 bg-muted/5 p-3.5 glass-inset">
+            <div key={issue.key} className="rounded-xl border border-border/60 bg-muted/5 p-3.5">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant={issue.severity === "critical" ? "destructive" : issue.severity === "warning" ? "secondary" : "outline"} className="font-mono text-[9px] uppercase tracking-[0.12em] h-5 px-1.5">
+                    <Badge variant={issue.severity === "critical" ? "destructive" : issue.severity === "warning" ? "secondary" : "outline"} className="text-xs font-medium h-5 px-1.5">
                       {issue.severity}
                     </Badge>
-                    <Badge variant="outline" className="font-mono border-border/60 text-[9px] h-5 px-1.5 uppercase tracking-[0.12em] bg-background glass-inset">{issue.type}</Badge>
+                    <Badge variant="outline" className="h-5 border-border/60 bg-background px-1.5 text-xs font-medium">{issue.type}</Badge>
                   </div>
                   <p className="text-sm font-semibold tracking-tight leading-tight">{issue.title}</p>
                   <p className="text-xs text-muted-foreground leading-normal">{issue.message}</p>

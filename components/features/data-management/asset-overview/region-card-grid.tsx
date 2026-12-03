@@ -58,7 +58,7 @@ export function RegionCardGrid({
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("regionGrid.title")}</h3>
-          <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+          <p className="mt-0.5 text-xs font-medium text-muted-foreground">
             {t("regionGrid.showingPrefix")} <span className="font-mono font-semibold tabular-nums text-foreground">{regions.length}</span> {t("regionGrid.showingMid")} <span className="font-mono tabular-nums">{allRegionsCount}</span> {t("regionGrid.showingSuffix")}
           </p>
         </div>
@@ -68,7 +68,7 @@ export function RegionCardGrid({
             value={searchRegion}
             onChange={(event) => onSearchRegionChange(event.target.value)}
             placeholder={t("regionGrid.searchPlaceholder")}
-            className="h-9 rounded-full border-border/60 bg-card pl-9 pr-4 text-xs shadow-2xs glass-inset"
+            className="h-9 rounded-full border-border/60 bg-card pl-9 pr-4 text-xs shadow-2xs"
           />
         </div>
       </div>
@@ -103,8 +103,8 @@ export function RegionCardGrid({
               {t("regionGrid.pagePrefix")} <span className="font-mono font-medium text-foreground">{safeRegionPage}</span> {t("regionGrid.showingMid")} {totalRegionPages}
             </span>
             <div className="flex items-center gap-2">
-              <Button type="button" variant="outline" size="sm" onClick={onPrevPage} disabled={safeRegionPage <= 1} className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]">{t("regionGrid.prev")}</Button>
-              <Button type="button" variant="outline" size="sm" onClick={onNextPage} disabled={safeRegionPage >= totalRegionPages} className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]">{t("regionGrid.next")}</Button>
+              <Button type="button" variant="outline" size="sm" onClick={onPrevPage} disabled={safeRegionPage <= 1} className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none">{t("regionGrid.prev")}</Button>
+              <Button type="button" variant="outline" size="sm" onClick={onNextPage} disabled={safeRegionPage >= totalRegionPages} className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none">{t("regionGrid.next")}</Button>
             </div>
           </div>
         </>

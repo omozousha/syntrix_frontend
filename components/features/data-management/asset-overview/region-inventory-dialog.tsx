@@ -73,11 +73,11 @@ export function RegionInventoryDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex flex-col max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-3rem)] w-[calc(100%-1.5rem)] sm:w-[calc(100%-3rem)] max-w-6xl overflow-hidden rounded-2xl border border-border/60 p-0 shadow-lg glass-inset gap-0">
+      <DialogContent className="flex flex-col max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-3rem)] w-[calc(100%-1.5rem)] sm:w-[calc(100%-3rem)] max-w-6xl overflow-hidden rounded-2xl border border-border/60 p-0 shadow-lg gap-0">
         <DialogHeader className="shrink-0 border-b border-border/50 px-4 py-3 sm:px-6 sm:py-4 pr-12 sm:pr-14">
           <div className="flex flex-wrap items-center gap-2">
             <DialogTitle className="text-base sm:text-lg">{t("regionDialog.titlePrefix")} {display.name}</DialogTitle>
-            {display.code ? <Badge variant="outline" className="font-mono text-[9px] uppercase tracking-[0.12em] glass-inset">{display.code}</Badge> : null}
+            {display.code ? <Badge variant="outline" className="text-xs font-medium">{display.code}</Badge> : null}
           </div>
           <DialogDescription className="text-xs sm:text-sm">{t("regionDialog.description")}</DialogDescription>
         </DialogHeader>
@@ -89,7 +89,7 @@ export function RegionInventoryDialog({
               value={typeSearch}
               onChange={(event) => setTypeSearch(event.target.value)}
               placeholder={t("regionDialog.searchPlaceholder")}
-              className="h-9 rounded-full border-border/60 bg-card pl-9 text-xs shadow-2xs glass-inset"
+              className="h-9 rounded-full border-border/60 bg-card pl-9 text-xs shadow-2xs"
             />
           </div>
           {typeCountQuery.isFetching ? (
@@ -99,13 +99,13 @@ export function RegionInventoryDialog({
 
         {/* Customer Quick Summary Strip */}
         <div className="shrink-0 px-4 py-2 sm:px-6">
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-border/60 bg-muted/10 p-3 glass-inset">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-border/60 bg-muted/10 p-3">
             <div className="flex items-center gap-3">
               <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary border border-primary/20">
                 <Users className="size-4" />
               </div>
               <div className="min-w-0">
-                <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">{t("regionDialog.regionCustomers")}</p>
+                <p className="text-xs font-medium text-muted-foreground">{t("regionDialog.regionCustomers")}</p>
                 <p className="font-mono text-base font-bold tabular-nums text-foreground">
                   {customerCountQuery.isPending ? "..." : (customerCountQuery.data ?? 0).toLocaleString("id-ID")}
                 </p>
@@ -114,7 +114,7 @@ export function RegionInventoryDialog({
             <Button
               variant="outline"
               size="sm"
-              className="w-full sm:w-auto rounded-full font-mono text-[10px] uppercase tracking-[0.08em] gap-1.5 transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+              className="w-full sm:w-auto rounded-full text-xs font-medium gap-1.5 transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
               onClick={() => {
                 if (!region?.id) return;
                 onOpenChange(false);
@@ -138,7 +138,7 @@ export function RegionInventoryDialog({
           />
         </div>
 
-        <div className="shrink-0 border-t border-border/60 bg-muted/30 px-4 py-2.5 sm:px-6 sm:py-3 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground glass-inset">
+        <div className="shrink-0 border-t border-border/60 bg-muted/30 px-4 py-2.5 sm:px-6 sm:py-3 text-xs font-medium text-muted-foreground">
           {typeCountQuery.isPending ? t("regionDialog.countingDevice") : t("regionDialog.footerCount", { total: totalRegionDevices.toLocaleString("id-ID"), count: deviceTypes.length })}
         </div>
       </DialogContent>

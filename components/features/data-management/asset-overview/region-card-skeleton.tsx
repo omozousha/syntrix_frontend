@@ -4,7 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export function RegionCardSkeleton() {
   return (
-    <div className="flex min-h-52 flex-col rounded-2xl border border-border/60 bg-card shadow-2xs glass-inset">
+    <div className="flex min-h-52 flex-col rounded-2xl border border-border/60 bg-card shadow-2xs">
       {/* Header: Region Name, Code & Last Updated */}
       <div className="space-y-1.5 px-4 pb-2 pt-4 border-b border-border/30">
         <div className="flex items-start justify-between gap-2">
@@ -17,7 +17,7 @@ export function RegionCardSkeleton() {
       {/* Content: 5 Metric Tiles in 2 Columns */}
       <div className="grid flex-1 grid-cols-2 gap-2.5 px-4 py-3">
         {/* Metric 1: POP */}
-        <div className="flex items-center gap-2 rounded-xl border border-border/60 bg-muted/5 px-2.5 py-2 glass-inset">
+        <div className="flex items-center gap-2 rounded-xl border border-border/60 bg-muted/5 px-2.5 py-2">
           <Skeleton className="size-4 shrink-0 rounded" />
           <div className="space-y-1 min-w-0 flex-1">
             <Skeleton className="h-2.5 w-10 rounded" />
@@ -26,7 +26,7 @@ export function RegionCardSkeleton() {
         </div>
 
         {/* Metric 2: Device */}
-        <div className="flex items-center gap-2 rounded-xl border border-border/60 bg-muted/5 px-2.5 py-2 glass-inset">
+        <div className="flex items-center gap-2 rounded-xl border border-border/60 bg-muted/5 px-2.5 py-2">
           <Skeleton className="size-4 shrink-0 rounded" />
           <div className="space-y-1 min-w-0 flex-1">
             <Skeleton className="h-2.5 w-12 rounded" />
@@ -35,7 +35,7 @@ export function RegionCardSkeleton() {
         </div>
 
         {/* Metric 3: Route */}
-        <div className="flex items-center gap-2 rounded-xl border border-border/60 bg-muted/5 px-2.5 py-2 glass-inset">
+        <div className="flex items-center gap-2 rounded-xl border border-border/60 bg-muted/5 px-2.5 py-2">
           <Skeleton className="size-4 shrink-0 rounded" />
           <div className="space-y-1 min-w-0 flex-1">
             <Skeleton className="h-2.5 w-10 rounded" />
@@ -44,7 +44,7 @@ export function RegionCardSkeleton() {
         </div>
 
         {/* Metric 4: Cable on Route */}
-        <div className="flex items-center gap-2 rounded-xl border border-border/60 bg-muted/5 px-2.5 py-2 glass-inset">
+        <div className="flex items-center gap-2 rounded-xl border border-border/60 bg-muted/5 px-2.5 py-2">
           <Skeleton className="size-4 shrink-0 rounded" />
           <div className="space-y-1 min-w-0 flex-1">
             <Skeleton className="h-2.5 w-14 rounded" />
@@ -53,7 +53,7 @@ export function RegionCardSkeleton() {
         </div>
 
         {/* Metric 5: Customer (Spans 2 columns) */}
-        <div className="col-span-2 flex items-center gap-2 rounded-xl border border-border/60 bg-muted/5 px-2.5 py-2 glass-inset">
+        <div className="col-span-2 flex items-center gap-2 rounded-xl border border-border/60 bg-muted/5 px-2.5 py-2">
           <Skeleton className="size-4 shrink-0 rounded" />
           <div className="space-y-1 min-w-0 flex-1">
             <Skeleton className="h-2.5 w-16 rounded" />
@@ -117,7 +117,7 @@ export function FocusedRegionSkeleton() {
       </div>
 
       {/* Region Identity Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border/60 bg-card p-3 shadow-2xs glass-inset">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border/60 bg-card p-3 shadow-2xs">
         <div className="flex min-w-0 items-center gap-2">
           <Skeleton className="size-7 shrink-0 rounded-xl" />
           <div className="space-y-1 min-w-0">
@@ -129,7 +129,7 @@ export function FocusedRegionSkeleton() {
       </div>
 
       {/* Quick Actions Card */}
-      <div className="rounded-2xl border border-border/60 bg-card p-4 shadow-xs glass-inset space-y-3">
+      <div className="rounded-2xl border border-border/60 bg-card p-4 shadow-xs space-y-3">
         <div className="flex items-center gap-2 border-b border-border/50 pb-2.5">
           <Skeleton className="size-4 rounded" />
           <Skeleton className="h-3 w-28 rounded" />
@@ -142,7 +142,7 @@ export function FocusedRegionSkeleton() {
       </div>
 
       {/* Asset Inventory Category Grid */}
-      <div className="rounded-2xl border border-border/60 bg-card p-4 shadow-xs glass-inset space-y-3">
+      <div className="rounded-2xl border border-border/60 bg-card p-4 shadow-xs space-y-3">
         <div className="flex items-center gap-2 border-b border-border/50 pb-2.5">
           <Skeleton className="size-4 rounded" />
           <Skeleton className="h-3 w-32 rounded" />
@@ -155,7 +155,7 @@ export function FocusedRegionSkeleton() {
       </div>
 
       {/* Info Footer */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-dashed border-border/60 bg-muted/10 px-3.5 py-2.5 shadow-2xs glass-inset">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-dashed border-border/60 bg-muted/10 px-3.5 py-2.5 shadow-2xs">
         <div className="flex items-center gap-2">
           <Skeleton className="size-3 rounded" />
           <Skeleton className="h-3 w-40 rounded" />

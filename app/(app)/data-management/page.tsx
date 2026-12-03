@@ -651,13 +651,13 @@ export default function DataManagementPage() {
     <div className="space-y-4 pb-4">
       {/* Double-Bezel Hero Header */}
       <div className="rounded-[1.5rem] border border-border/40 bg-muted/10 p-1 shadow-2xs dark:bg-white/[0.01]">
-        <div className="rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card p-4 shadow-xs glass-inset md:p-5">
+        <div className="rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card p-4 shadow-xs md:p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="min-w-0 space-y-2">
-              <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">{t("assetOverview.eyebrow")}</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("assetOverview.eyebrow")}</p>
               <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="outline" className="border-border/60 bg-background/50 font-mono text-[9px] uppercase tracking-[0.12em]">{subtitle}</Badge>
-                {!isSuperadmin ? <Badge variant="secondary" className="font-mono text-[9px] tabular-nums tracking-[0.12em]">{t("assetOverview.regionScope", { count: regions.length })}</Badge> : null}
+                <Badge variant="outline" className="border-border/60 bg-background/50 text-xs font-medium">{subtitle}</Badge>
+                {!isSuperadmin ? <Badge variant="secondary" className="text-xs font-medium tabular-nums">{t("assetOverview.regionScope", { count: regions.length })}</Badge> : null}
               </div>
               <div className="space-y-1">
                 <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">{t("assetOverview.title")}</h2>
@@ -695,8 +695,8 @@ export default function DataManagementPage() {
         <div className="space-y-3">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-3">
             <TabsList className={`grid ${canViewQuality ? "grid-cols-2" : "grid-cols-1"} sm:inline-grid sm:w-fit rounded-full border border-border/50 bg-muted/20 p-1`}>
-              <TabsTrigger value="overview" className="rounded-full px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]">{t(isValidator ? "assetOverview.tab.validatorHome" : "assetOverview.tab.overview")}</TabsTrigger>
-              {canViewQuality ? <TabsTrigger value="quality" className="rounded-full px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]">{t("assetOverview.tab.quality")}</TabsTrigger> : null}
+              <TabsTrigger value="overview" className="rounded-full px-4 py-1.5 text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none">{t(isValidator ? "assetOverview.tab.validatorHome" : "assetOverview.tab.overview")}</TabsTrigger>
+              {canViewQuality ? <TabsTrigger value="quality" className="rounded-full px-4 py-1.5 text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none">{t("assetOverview.tab.quality")}</TabsTrigger> : null}
             </TabsList>
 
               <TabsContent value="overview" className="space-y-3">
