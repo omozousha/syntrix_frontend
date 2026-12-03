@@ -99,7 +99,7 @@ export function PopRackFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md rounded-2xl border-border/60 shadow-lg glass-inset p-5 sm:p-6 space-y-4">
+      <DialogContent className="max-w-md rounded-2xl border-border/60 shadow-lg p-5 sm:p-6 space-y-4">
         <DialogHeader>
           <div className="flex items-center gap-2">
             <div className="flex size-8 items-center justify-center rounded-xl bg-primary/10 text-primary">

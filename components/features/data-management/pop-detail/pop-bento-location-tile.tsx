@@ -42,7 +42,7 @@ export function PopBentoLocationTile({
   }
 
   return (
-    <Card className="flex flex-col justify-between rounded-2xl border-border/60 shadow-xs glass-inset transition-all duration-300">
+    <Card className="flex flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
       <CardContent className="p-5 sm:p-6 space-y-4">
         {/* Header */}
         <div className="flex items-center justify-between">
@@ -50,12 +50,12 @@ export function PopBentoLocationTile({
             <Compass className="size-4 text-sky-500" />
             <span>{t("locationTile.title")}</span>
           </div>
-          <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">WGS84</span>
+          <span className="text-xs font-medium text-muted-foreground">WGS84</span>
         </div>
 
         {/* Address / Regional description */}
         <div className="space-y-1.5">
-          <p className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">{t("locationTile.addressLabel")}</p>
+          <p className="text-xs font-medium text-muted-foreground">{t("locationTile.addressLabel")}</p>
           <p className="text-sm font-medium text-foreground leading-relaxed">
             {address || (popName ? t("locationTile.sitePop", { name: popName }) : t("locationTile.addressEmpty"))}
           </p>
@@ -70,7 +70,7 @@ export function PopBentoLocationTile({
         <div className="rounded-xl border border-border/60 bg-muted/20 p-3">
           <div className="flex items-center justify-between">
             <div>
-              <p className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">{t("locationTile.coordsLabel")}</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("locationTile.coordsLabel")}</p>
               <p className="font-mono tabular-nums text-sm font-semibold text-foreground mt-0.5">
                 {coordString}
               </p>

@@ -90,7 +90,7 @@ export function PopBentoPropertyTile({ property }: PopBentoPropertyTileProps) {
   const leaseStatus = isOwned ? null : getLeaseRemainingDays(leaseEnd, t);
 
   return (
-    <Card className="rounded-2xl border-border/60 shadow-xs glass-inset transition-all duration-300">
+    <Card className="rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
       <CardContent className="p-5 sm:p-6 space-y-4">
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/40 pb-3">
@@ -100,7 +100,7 @@ export function PopBentoPropertyTile({ property }: PopBentoPropertyTileProps) {
             </div>
             <div>
               <h2 className="text-sm font-bold text-foreground">{t("propertyTile.title")}</h2>
-              <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{t("propertyTile.eyebrow")}</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("propertyTile.eyebrow")}</p>
             </div>
           </div>
 
@@ -125,7 +125,7 @@ export function PopBentoPropertyTile({ property }: PopBentoPropertyTileProps) {
           {/* PBB / NOP */}
           <div className="rounded-xl border border-border/60 bg-muted/20 p-3 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">PBB / NOP</span>
+              <span className="text-xs font-medium text-muted-foreground">PBB / NOP</span>
               {pbbNop ? (
                 <Button
                   type="button"
@@ -147,7 +147,7 @@ export function PopBentoPropertyTile({ property }: PopBentoPropertyTileProps) {
 
           {/* Periode Kontrak Sewa */}
           <div className="rounded-xl border border-border/60 bg-muted/20 p-3 space-y-1">
-            <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">{t("propertyTile.leasePeriod")}</span>
+            <span className="text-xs font-medium text-muted-foreground">{t("propertyTile.leasePeriod")}</span>
             <p className="font-mono tabular-nums text-sm font-bold text-foreground truncate">
               {property?.lease_end_date ? formatDate(property.lease_end_date) : isOwned ? t("propertyTile.permanent") : "-"}
             </p>
@@ -158,7 +158,7 @@ export function PopBentoPropertyTile({ property }: PopBentoPropertyTileProps) {
 
           {/* Pemilik Lahan (Landlord) */}
           <div className="rounded-xl border border-border/60 bg-muted/20 p-3 space-y-1">
-            <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">{t("propertyTile.landlord")}</span>
+            <span className="text-xs font-medium text-muted-foreground">{t("propertyTile.landlord")}</span>
             <p className="text-sm font-bold text-foreground truncate" title={property?.landlord_name || "-"}>
               {property?.landlord_name || "-"}
             </p>
@@ -169,7 +169,7 @@ export function PopBentoPropertyTile({ property }: PopBentoPropertyTileProps) {
 
           {/* Biaya Sewa Tahunan */}
           <div className="rounded-xl border border-border/60 bg-muted/20 p-3 space-y-1">
-            <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">{t("propertyTile.leaseCost")}</span>
+            <span className="text-xs font-medium text-muted-foreground">{t("propertyTile.leaseCost")}</span>
             <p className="font-mono tabular-nums text-sm font-bold text-foreground truncate">
               {isOwned ? t("propertyTile.ownedCost") : formatRupiah(property?.annual_lease_cost)}
             </p>
@@ -180,19 +180,19 @@ export function PopBentoPropertyTile({ property }: PopBentoPropertyTileProps) {
         {/* Secondary Info: Status Lahan & Izin PBG/IMB */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-border/40 text-xs">
           <div className="space-y-0.5">
-            <p className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">{t("propertyTile.landStatus")}</p>
+            <p className="text-xs font-medium text-muted-foreground">{t("propertyTile.landStatus")}</p>
             <p className="font-semibold text-foreground truncate">{buildingStatus}</p>
           </div>
 
           <div className="space-y-0.5">
-            <p className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">{t("propertyTile.permit")}</p>
+            <p className="text-xs font-medium text-muted-foreground">{t("propertyTile.permit")}</p>
             <p className="font-mono tabular-nums font-semibold text-foreground truncate">
               {property?.permit_number || "-"}
             </p>
           </div>
 
           <div className="space-y-0.5">
-            <p className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">{t("propertyTile.legalNotes")}</p>
+            <p className="text-xs font-medium text-muted-foreground">{t("propertyTile.legalNotes")}</p>
             <p className="text-muted-foreground truncate italic">
               {property?.legal_notes || t("propertyTile.legalNotesEmpty")}
             </p>

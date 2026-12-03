@@ -57,16 +57,16 @@ export function DataBulkActions({
 
   return (
     <div className="space-y-2">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border/60 bg-card p-2.5 shadow-xs glass-inset">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border/60 bg-card p-2.5 shadow-xs">
         {/* Left: Info and Select-All controls */}
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1.5">
-            <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
+            <span className="text-xs font-medium text-muted-foreground">
               <span className="font-mono text-[11px] tabular-nums font-semibold text-foreground">{selectedCount}</span>{" "}
               {t("deviceList.bulk.selected")}
             </span>
             {totalCount > 0 ? (
-              <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground/70">
+              <span className="text-xs font-medium text-muted-foreground/70">
                 / <span className="tabular-nums font-medium text-muted-foreground">{totalCount}</span>
               </span>
             ) : null}
@@ -82,7 +82,7 @@ export function DataBulkActions({
                 onClick={onSelectCurrentPage}
                 disabled={actionLoading || isSelectingAllDataset}
                 title={allCurrentPageSelected ? t("deviceList.bulk.clearPage") : t("deviceList.bulk.selectAllPage", { count: String(currentPageCount) })}
-                className="h-6 rounded-full px-2 font-mono text-[9px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                className="h-6 rounded-full px-2 text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
               >
                 <CheckSquare className="mr-1 size-3" />
                 {allCurrentPageSelected
@@ -99,7 +99,7 @@ export function DataBulkActions({
                 onClick={onSelectAllDataset}
                 disabled={actionLoading || isSelectingAllDataset || allDatasetSelected}
                 title={allDatasetSelected ? t("deviceList.bulk.allDataSelected", { count: String(totalCount) }) : t("deviceList.bulk.selectAllData", { count: String(totalCount) })}
-                className="h-6 rounded-full px-2 font-mono text-[9px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                className="h-6 rounded-full px-2 text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
               >
                 {isSelectingAllDataset ? (
                   <>
@@ -128,7 +128,7 @@ export function DataBulkActions({
               size="sm"
               onClick={onFilterBySelection}
               disabled={actionLoading}
-              className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+              className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
             >
               <Filter className="mr-1.5 size-3.5" />
               {t("deviceList.bulk.addToFilter")}
@@ -141,7 +141,7 @@ export function DataBulkActions({
               size="sm"
               onClick={onDownloadQr}
               disabled={selectedDownloadCount === 0 || downloadingQr || actionLoading}
-              className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+              className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
             >
               <Download className="mr-1.5 size-3.5" />
               {downloadingQr ? t("deviceList.bulk.qrDownloading") : t("deviceList.bulk.downloadQr")}
@@ -156,7 +156,7 @@ export function DataBulkActions({
                   size="sm"
                   onClick={onRestore}
                   disabled={actionLoading}
-                  className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                  className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                 >
                   <RotateCcw className="mr-1.5 size-3.5" />
                   {t("deviceList.bulk.restore")}
@@ -170,7 +170,7 @@ export function DataBulkActions({
                     size="sm"
                     onClick={onActivate}
                     disabled={actionLoading}
-                    className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                    className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                   >
                     {t("deviceList.bulk.activate")}
                   </Button>
@@ -180,7 +180,7 @@ export function DataBulkActions({
                     size="sm"
                     onClick={onDeactivate}
                     disabled={actionLoading}
-                    className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                    className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                   >
                     {t("deviceList.bulk.deactivate")}
                   </Button>
@@ -192,7 +192,7 @@ export function DataBulkActions({
                 size="sm"
                 onClick={onDelete}
                 disabled={actionLoading}
-                className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
               >
                 <Trash2 className="mr-1.5 size-3.5" />
                 {isSoftDeleteResource ? t("deviceList.bulk.archive") : t("deviceList.bulk.delete")}
@@ -205,7 +205,7 @@ export function DataBulkActions({
             size="sm"
             onClick={onClearSelection}
             disabled={selectedCount === 0 || actionLoading}
-            className="rounded-full border border-border/60 font-mono text-[10px] uppercase tracking-[0.06em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+            className="rounded-full border border-border/60 text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
           >
             <X className="mr-1.5 size-3.5" />
             {t("deviceList.bulk.clear")}
@@ -215,7 +215,7 @@ export function DataBulkActions({
 
       {/* Select all dataset banner prompt */}
       {allCurrentPageSelected && totalCount > currentPageCount && !allDatasetSelected && onSelectAllDataset ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-primary/30 bg-primary/5 px-3 py-1.5 text-xs text-foreground glass-inset">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-primary/30 bg-primary/5 px-3 py-1.5 text-xs text-foreground">
           <span className="font-mono text-[10px]">
             {t("deviceList.bulk.allPageSelected", { count: String(currentPageCount) })}{" "}
             <span className="text-muted-foreground font-normal">
@@ -228,7 +228,7 @@ export function DataBulkActions({
             size="sm"
             onClick={onSelectAllDataset}
             disabled={isSelectingAllDataset}
-            className="h-6 rounded-full px-2.5 font-mono text-[9px] uppercase tracking-[0.08em] text-primary hover:bg-primary/10 transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+            className="h-6 rounded-full px-2.5 text-xs font-medium text-primary hover:bg-primary/10 transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
           >
             {isSelectingAllDataset ? <Loader2 className="mr-1 size-3 animate-spin" /> : <Sparkles className="mr-1 size-3" />}
             {t("deviceList.bulk.selectAllMatching", { count: String(totalCount) })}
@@ -238,7 +238,7 @@ export function DataBulkActions({
 
       {/* All dataset selected confirmation banner */}
       {allDatasetSelected && totalCount > currentPageCount ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs text-foreground glass-inset">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs text-foreground">
           <span className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">
             ✓ {t("deviceList.bulk.allDataSelected", { count: String(totalCount) })}
           </span>
@@ -247,7 +247,7 @@ export function DataBulkActions({
             variant="ghost"
             size="sm"
             onClick={onClearSelection}
-            className="h-6 rounded-full px-2 font-mono text-[9px] uppercase tracking-[0.08em] text-muted-foreground hover:text-foreground hover:bg-emerald-500/10 transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+            className="h-6 rounded-full px-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-emerald-500/10 transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
           >
             {t("deviceList.bulk.clear")}
           </Button>

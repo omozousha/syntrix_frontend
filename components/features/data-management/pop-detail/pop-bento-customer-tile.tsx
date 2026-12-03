@@ -50,7 +50,7 @@ export function PopBentoCustomerTile({
   const listHref = `/data-management/list/customer?pop_id=${encodeURIComponent(popId)}`;
 
   return (
-    <Card className="rounded-2xl border-border/60 shadow-xs glass-inset transition-all duration-300">
+    <Card className="rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
       <CardContent className="p-5 sm:p-6 space-y-5">
         {/* Header */}
         <div className="flex flex-wrap items-start justify-between gap-3">
@@ -60,7 +60,7 @@ export function PopBentoCustomerTile({
             </div>
             <div>
               <h2 className="text-sm font-bold text-foreground">{t("customerTile.title")}</h2>
-              <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+              <p className="text-xs font-medium text-muted-foreground">
                 Active Service Endpoints
               </p>
             </div>
@@ -70,7 +70,7 @@ export function PopBentoCustomerTile({
             asChild
             variant="outline"
             size="sm"
-            className="rounded-full font-mono text-[11px] uppercase tracking-wider transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98] gap-1.5"
+            className="rounded-full font-mono text-[11px] uppercase tracking-wider transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none gap-1.5"
           >
             <Link href={listHref}>
               {t("customerTile.viewAll")}
@@ -82,8 +82,8 @@ export function PopBentoCustomerTile({
         {/* Metric Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {/* Total */}
-          <div className="rounded-xl border border-border/40 bg-muted/20 p-4 space-y-2 transition-all duration-300 hover:border-primary/40">
-            <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+          <div className="rounded-xl border border-border/40 bg-muted/20 p-4 space-y-2 transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none hover:border-primary/40">
+            <p className="text-xs font-medium text-muted-foreground">
               {t("customerTile.total")}
             </p>
             {loading ? (
@@ -103,8 +103,8 @@ export function PopBentoCustomerTile({
           </div>
 
           {/* Aktif */}
-          <div className="rounded-xl border border-border/40 bg-muted/20 p-4 space-y-2 transition-all duration-300 hover:border-emerald-500/40">
-            <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+          <div className="rounded-xl border border-border/40 bg-muted/20 p-4 space-y-2 transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none hover:border-emerald-500/40">
+            <p className="text-xs font-medium text-muted-foreground">
               {t("customerTile.active")}
             </p>
             {loading ? (
@@ -123,8 +123,8 @@ export function PopBentoCustomerTile({
           </div>
 
           {/* Non-Aktif */}
-          <div className="rounded-xl border border-border/40 bg-muted/20 p-4 space-y-2 transition-all duration-300 hover:border-border/60">
-            <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+          <div className="rounded-xl border border-border/40 bg-muted/20 p-4 space-y-2 transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none hover:border-border/60">
+            <p className="text-xs font-medium text-muted-foreground">
               {t("customerTile.inactive")}
             </p>
             {loading ? (
@@ -147,14 +147,14 @@ export function PopBentoCustomerTile({
         {/* Status Breakdown (if more than 2 status types) */}
         {statusSummary.length > 0 && (
           <div className="flex flex-wrap items-center gap-2">
-            <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground shrink-0">
+            <p className="text-xs font-medium text-muted-foreground shrink-0">
               {t("customerTile.breakdown")}
             </p>
             {statusSummary.map((s) => (
               <Link key={s.status} href={`${listHref}&status=${encodeURIComponent(s.status)}`}>
                 <Badge
                   variant="outline"
-                  className={`rounded-full font-mono text-[10px] uppercase tracking-wide cursor-pointer transition-all duration-200 hover:border-primary/60 ${STATUS_TONE_MAP[s.status] ?? "text-muted-foreground"}`}
+                  className={`rounded-full font-mono text-[10px] uppercase tracking-wide cursor-pointer transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none hover:border-primary/60 ${STATUS_TONE_MAP[s.status] ?? "text-muted-foreground"}`}
                 >
                   {t(STATUS_LABEL_KEY[s.status] ?? "common.status.unknown")}:{" "}
                   <span className="tabular-nums ml-1 font-bold">{s.count.toLocaleString(numberLocale)}</span>
@@ -180,7 +180,7 @@ export function PopBentoCustomerTile({
               asChild
               size="sm"
               variant="outline"
-              className="rounded-full font-mono text-[11px] uppercase tracking-wider transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+              className="rounded-full font-mono text-[11px] uppercase tracking-wider transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
             >
               <Link href={listHref}>{t("customerTile.emptyAction")}</Link>
             </Button>

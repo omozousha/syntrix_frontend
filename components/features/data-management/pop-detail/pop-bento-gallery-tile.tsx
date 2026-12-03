@@ -66,7 +66,7 @@ export function PopBentoGalleryTile({
   }
 
   return (
-    <Card className="flex flex-col justify-between rounded-2xl border-border/60 shadow-xs glass-inset transition-all duration-300">
+    <Card className="flex flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
       <CardContent className="p-5 sm:p-6 space-y-4">
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/40 pb-3">
@@ -97,7 +97,7 @@ export function PopBentoGalleryTile({
                 return (
                   <div
                     key={attachment.id}
-                    className="group relative flex flex-col justify-between gap-1 rounded-xl border border-border/60 bg-card p-1.5 shadow-2xs glass-inset transition-all duration-200 hover:border-sky-500/50 hover:shadow-xs"
+                    className="group relative flex flex-col justify-between gap-1 rounded-xl border border-border/60 bg-card p-1.5 shadow-2xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none hover:border-sky-500/50 hover:shadow-xs"
                   >
                     <OptimizedImage
                       src={src}

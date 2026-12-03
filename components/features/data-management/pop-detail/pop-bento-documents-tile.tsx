@@ -152,7 +152,7 @@ export function PopBentoDocumentsTile({
   }
 
   return (
-    <Card className="rounded-2xl border-border/60 shadow-xs glass-inset transition-all duration-300">
+    <Card className="rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
       <CardContent className="p-5 sm:p-6 space-y-4">
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/40 pb-3">
@@ -162,7 +162,7 @@ export function PopBentoDocumentsTile({
             </div>
             <div>
               <h2 className="text-sm font-bold text-foreground">{t("documentsTile.title")}</h2>
-              <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+              <p className="text-xs font-medium text-muted-foreground">
                 {t("documentsTile.subtitle")}
               </p>
             </div>
@@ -192,7 +192,7 @@ export function PopBentoDocumentsTile({
           <div className="rounded-xl border border-primary/30 bg-primary/5 p-3.5 space-y-3">
             <div className="flex items-center justify-between">
               <p className="text-xs font-bold text-foreground">{t("documentsTile.uploadTitle")}</p>
-              <span className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">PDF / Word / Excel</span>
+              <span className="text-xs font-medium text-muted-foreground">PDF / Word / Excel</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -254,7 +254,7 @@ export function PopBentoDocumentsTile({
               return (
                 <div
                   key={doc.id}
-                  className="group flex flex-col justify-between rounded-xl border border-border/60 bg-muted/20 p-3 shadow-2xs hover:border-primary/40 hover:bg-muted/30 transition-all duration-200"
+                  className="group flex flex-col justify-between rounded-xl border border-border/60 bg-muted/20 p-3 shadow-2xs hover:border-primary/40 hover:bg-muted/30 transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none"
                 >
                   <div className="flex items-start gap-2.5 min-w-0">
                     <div className={`flex size-9 items-center justify-center rounded-xl shrink-0 ${fileInfo.bg} ${fileInfo.color}`}>
@@ -274,7 +274,7 @@ export function PopBentoDocumentsTile({
                   </div>
 
                   <div className="flex items-center justify-between pt-2.5 mt-2 border-t border-border/40">
-                    <span className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground truncate">
+                    <span className="text-xs font-medium text-muted-foreground truncate">
                       {getPopDocumentCategoryLabel(doc.document_tag, t)}
                     </span>
 

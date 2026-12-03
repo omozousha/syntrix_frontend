@@ -78,7 +78,7 @@ export function DataListFilterBar({
 }: DataListFilterBarProps) {
   const { t } = useTranslate();
   const cell = "flex flex-col gap-0.5 rounded-lg border border-border/60 bg-background/80 dark:bg-background/50 px-2 py-1.5";
-  const label = "font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground leading-none";
+  const label = "text-xs font-medium text-muted-foreground leading-none";
 
   const filters = [
     supportsPopFilter && (
@@ -207,7 +207,7 @@ export function DataListFilterBar({
           type="button"
           variant="outline"
           onClick={onResetFilters}
-          className="h-7 w-full rounded-full border-border/60 px-2 font-mono text-[9px] uppercase tracking-[0.06em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+          className="h-7 w-full rounded-full border-border/60 px-2 text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
         >
           {t("deviceList.filter.reset")}
         </Button>
@@ -236,7 +236,7 @@ export function DataListFilterBar({
           variant="ghost"
           size="sm"
           onClick={onResetFilters}
-          className="h-8 shrink-0 rounded-full px-2.5 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+          className="h-8 shrink-0 rounded-full px-2.5 text-xs font-medium text-muted-foreground transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
         >
           {t("deviceList.filter.reset")}
         </Button>

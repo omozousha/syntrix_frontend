@@ -57,14 +57,14 @@ export function PopDetailSummaryStrip({
         compact
       />
 
-      <Card className="rounded-2xl border border-border/60 bg-card shadow-2xs glass-inset transition-all duration-300 hover:border-emerald-500/40 hover:bg-muted/15 active:scale-[0.98]">
+      <Card className="rounded-2xl border border-border/60 bg-card shadow-2xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none hover:border-emerald-500/40 hover:bg-muted/15 active:scale-[0.98]">
         <CardContent className="flex flex-col items-stretch justify-between gap-1.5 p-2.5 h-full">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <div className="flex size-7 shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shadow-2xs">
                 <Users className="size-3.5" />
               </div>
-              <p className="font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-muted-foreground leading-tight">
+              <p className="text-xs font-medium text-muted-foreground leading-tight">
                 {t("popSummary.customer")}
               </p>
             </div>

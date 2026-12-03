@@ -41,14 +41,14 @@ export function ValidationReminderDialog({
   const resolvedDeviceTypeLabel = deviceTypeLabel || t("validationReminder.defaultDeviceType");
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent className="max-w-md rounded-2xl border-border/60 shadow-lg glass-inset p-5 sm:p-6">
+      <AlertDialogContent className="max-w-md rounded-2xl border-border/60 shadow-lg p-5 sm:p-6">
         <div className="flex items-center gap-2.5">
           <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
             <BellRing className="size-4" />
           </div>
           <div>
             <AlertDialogTitle className="text-base font-semibold">{t("validationReminder.title")}</AlertDialogTitle>
-            <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{resolvedDeviceTypeLabel}</p>
+            <p className="text-xs font-medium text-muted-foreground">{resolvedDeviceTypeLabel}</p>
           </div>
         </div>
 
@@ -88,7 +88,7 @@ export function ValidationReminderDialog({
           </Button>
           <Button
             type="button"
-            className="rounded-xl bg-primary text-primary-foreground text-xs font-semibold shadow-xs hover:bg-primary/90 active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]"
+            className="rounded-xl bg-primary text-primary-foreground text-xs font-semibold shadow-xs hover:bg-primary/90 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none ease-[cubic-bezier(0.32,0.72,0,1)]"
             onClick={onSend}
             disabled={!selectedValidatorId || sendingReminder}
           >

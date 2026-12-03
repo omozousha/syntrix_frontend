@@ -48,7 +48,7 @@ export function MasterDataQuickEditSheet({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="right" className="flex w-full flex-col sm:max-w-lg">
         <SheetHeader>
-          <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
+          <p className="text-xs font-medium text-muted-foreground">
             MASTER DATA / QUICK EDIT
           </p>
           <SheetTitle className="text-base font-semibold text-foreground">
@@ -63,7 +63,7 @@ export function MasterDataQuickEditSheet({
             {formContent}
             {showStatus ? (
               <div className="space-y-1.5">
-                <Label className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">
+                <Label className="text-xs font-medium text-muted-foreground">
                   Status
                 </Label>
                 <SimpleDropdown
@@ -77,7 +77,7 @@ export function MasterDataQuickEditSheet({
               </div>
             ) : null}
             {error ? (
-              <div className="rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive glass-inset">
+              <div className="rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive">
                 {error}
               </div>
             ) : null}
@@ -89,7 +89,7 @@ export function MasterDataQuickEditSheet({
             variant="outline"
             onClick={() => onOpenChange(false)}
             disabled={disabled}
-            className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+            className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
           >
             {t("common.cancel")}
           </Button>
@@ -97,7 +97,7 @@ export function MasterDataQuickEditSheet({
             type="button"
             onClick={onSave}
             disabled={disabled}
-            className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+            className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
           >
             {actionLoading ? t("common.saving") : t("common.save")}
           </Button>

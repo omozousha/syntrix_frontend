@@ -37,7 +37,7 @@ export function CustomerBentoConnectionTile({
   const hasConnections = Array.isArray(ports) && ports.length > 0;
 
   return (
-    <Card className="flex h-full flex-col justify-between rounded-2xl border-border/60 shadow-xs glass-inset transition-all duration-300">
+    <Card className="flex h-full flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
       <CardContent className="p-5 sm:p-6 space-y-4 flex flex-col justify-between h-full">
         <div className="space-y-3">
           {/* Header */}
@@ -46,7 +46,7 @@ export function CustomerBentoConnectionTile({
               <Network className="size-4 text-emerald-500" />
               <span>{t("detailPage.customerTile.connectionTitle")}</span>
             </div>
-            <Badge variant="outline" className="font-mono text-[9px] uppercase tracking-wider">
+            <Badge variant="outline" className="text-xs font-medium">
               {t("detailPage.customerTile.connectedPortsCount", { count: ports.length })}
             </Badge>
           </div>
@@ -76,7 +76,7 @@ export function CustomerBentoConnectionTile({
                 return (
                   <div
                     key={port.id}
-                    className="flex flex-col justify-between rounded-xl border border-border/50 bg-background/50 p-3 hover:border-border/80 transition-all shadow-2xs space-y-2"
+                    className="flex flex-col justify-between rounded-xl border border-border/50 bg-background/50 p-3 hover:border-border/80 transition-[color,background-color,border-color,box-shadow] shadow-2xs space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
@@ -84,7 +84,7 @@ export function CustomerBentoConnectionTile({
                           <Radio className="size-3.5" />
                         </div>
                         <div>
-                          <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                          <span className="text-xs font-medium text-muted-foreground">
                             {t("detailPage.customerTile.connectedOdp")}
                           </span>
                           {odp ? (
@@ -118,7 +118,7 @@ export function CustomerBentoConnectionTile({
                         )}
                         <Badge
                           variant="outline"
-                          className="font-mono text-[9px] uppercase tracking-wider py-0 px-1.5"
+                          className="text-xs font-medium py-0 px-1.5"
                         >
                           {port.status || "active"}
                         </Badge>

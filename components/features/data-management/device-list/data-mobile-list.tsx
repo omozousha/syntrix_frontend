@@ -63,7 +63,7 @@ export function DataMobileList({
     <div className="space-y-2 md:hidden">
       {rows.length > 0 && onSelectAllPage ? (
         <div className="space-y-1.5">
-          <div className="flex items-center justify-between rounded-xl border border-border/60 bg-muted/40 px-3 py-2 text-xs glass-inset">
+          <div className="flex items-center justify-between rounded-xl border border-border/60 bg-muted/40 px-3 py-2 text-xs">
             <label className="flex items-center gap-2 cursor-pointer select-none">
               <input
                 type="checkbox"
@@ -71,7 +71,7 @@ export function DataMobileList({
                 onChange={onSelectAllPage}
                 className="size-4 cursor-pointer rounded border-input bg-background text-primary"
               />
-              <span className="font-mono text-[10px] uppercase tracking-[0.08em] font-medium text-foreground">
+              <span className="text-xs font-medium font-medium text-foreground">
                 {allDatasetSelected
                   ? t("deviceList.bulk.clear")
                   : allCurrentPageSelected
@@ -85,7 +85,7 @@ export function DataMobileList({
           </div>
 
           {allCurrentPageSelected && totalCount && totalCount > rows.length && !allDatasetSelected && onSelectAllDataset ? (
-            <div className="flex items-center justify-between rounded-xl border border-primary/30 bg-primary/5 px-3 py-1.5 text-xs glass-inset">
+            <div className="flex items-center justify-between rounded-xl border border-primary/30 bg-primary/5 px-3 py-1.5 text-xs">
               <span className="font-mono text-[9px] text-muted-foreground">
                 {t("deviceList.bulk.allPageSelectedQuestion") || "Pilih semua data?"}
               </span>
@@ -93,7 +93,7 @@ export function DataMobileList({
                 type="button"
                 onClick={onSelectAllDataset}
                 disabled={isSelectingAllDataset}
-                className="font-mono text-[9px] uppercase tracking-[0.08em] text-primary font-medium hover:underline disabled:opacity-50"
+                className="text-xs font-medium text-primary font-medium hover:underline disabled:opacity-50"
               >
                 {isSelectingAllDataset ? t("deviceList.bulk.selectingAll") : t("deviceList.bulk.selectAllMatching", { count: String(totalCount) })}
               </button>
@@ -111,7 +111,7 @@ export function DataMobileList({
         return (
           <div
             key={row.id}
-            className={`rounded-2xl border bg-card p-3 shadow-2xs glass-inset transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98] ${
+            className={`rounded-2xl border bg-card p-3 shadow-2xs transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none ${
               isSelected ? "border-primary/60 bg-primary/5" : "border-border/60"
             }`}
           >
@@ -130,13 +130,13 @@ export function DataMobileList({
                 </div>
               </div>
               {showValidationBadge && validation ? (
-                <span title={validation.title} className={`inline-flex shrink-0 rounded-full border px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] leading-tight ${validation.className}`}>
+                <span title={validation.title} className={`inline-flex shrink-0 rounded-full border px-2 py-0.5 text-xs font-medium leading-tight ${validation.className}`}>
                   {validation.label}
                 </span>
               ) : null}
             </div>
             <div className="mt-2 flex items-center justify-between text-xs text-muted-foreground">
-              <span className="font-mono text-[9px] uppercase tracking-[0.08em]">
+              <span className="text-xs font-medium">
                 {t("deviceList.mobile.status")} <span className="font-semibold text-foreground">{getStatus(row) || "-"}</span>
               </span>
               <span className="font-mono text-[10px] tabular-nums">{getUpdatedAt(row)}</span>
@@ -153,7 +153,7 @@ export function DataMobileList({
                   variant="outline"
                   size="sm"
                   onClick={() => onOpenTrace(row)}
-                  className="h-7 rounded-full font-mono text-[9px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                  className="h-7 rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                 >
                   <Waypoints className="mr-1 size-3" />
                   {t("deviceList.mobile.trace")}
@@ -164,7 +164,7 @@ export function DataMobileList({
                 variant="outline"
                 size="sm"
                 onClick={() => onOpenDetail(row)}
-                className="h-7 rounded-full font-mono text-[9px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                className="h-7 rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
               >
                 <Eye className="mr-1 size-3" />
                 {t("deviceList.mobile.detail")}

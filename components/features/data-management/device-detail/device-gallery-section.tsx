@@ -75,7 +75,7 @@ export function DeviceGallerySection({
               return (
                 <div
                   key={attachment.id}
-                  className="flex flex-col gap-1 rounded-xl border border-border/60 bg-card p-1 shadow-2xs glass-inset"
+                  className="flex flex-col gap-1 rounded-xl border border-border/60 bg-card p-1 shadow-2xs"
                 >
                   <OptimizedImage
                     src={src}

@@ -54,7 +54,7 @@ export function DeviceBentoValidationHistoryTile({
   }
 
   return (
-    <Card className="flex flex-col justify-between rounded-2xl border-border/60 shadow-xs glass-inset transition-all duration-300">
+    <Card className="flex flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
       <CardContent className="p-5 sm:p-6 space-y-4">
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/40 pb-3">
@@ -106,7 +106,7 @@ export function DeviceBentoValidationHistoryTile({
                   {/* Actor Timeline Chips */}
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 text-xs">
                     <div className="rounded-lg bg-background/60 p-2 border border-border/40 space-y-0.5">
-                      <div className="flex items-center gap-1.5 text-muted-foreground font-mono text-[9px] uppercase tracking-wider">
+                      <div className="flex items-center gap-1.5 text-muted-foreground text-xs font-medium">
                         <User className="size-3" />
                         <span>{t("detailPage.validationHistoryTile.validator")}</span>
                       </div>
@@ -114,7 +114,7 @@ export function DeviceBentoValidationHistoryTile({
                     </div>
 
                     <div className="rounded-lg bg-background/60 p-2 border border-border/40 space-y-0.5">
-                      <div className="flex items-center gap-1.5 text-muted-foreground font-mono text-[9px] uppercase tracking-wider">
+                      <div className="flex items-center gap-1.5 text-muted-foreground text-xs font-medium">
                         <ShieldCheck className="size-3 text-sky-500" />
                         <span>{t("detailPage.validationHistoryTile.adminRegion")}</span>
                       </div>
@@ -122,7 +122,7 @@ export function DeviceBentoValidationHistoryTile({
                     </div>
 
                     <div className="rounded-lg bg-background/60 p-2 border border-border/40 space-y-0.5">
-                      <div className="flex items-center gap-1.5 text-muted-foreground font-mono text-[9px] uppercase tracking-wider">
+                      <div className="flex items-center gap-1.5 text-muted-foreground text-xs font-medium">
                         <ShieldCheck className="size-3 text-emerald-500" />
                         <span>{t("detailPage.validationHistoryTile.superadmin")}</span>
                       </div>

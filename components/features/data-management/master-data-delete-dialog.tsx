@@ -43,9 +43,9 @@ export function MasterDataUsageCheckDialog({
   const { t } = useTranslate();
   return (
     <AlertDialog open={usageCheck !== null && usageCheck.total > 0} onOpenChange={(open) => !open && onClose()}>
-      <AlertDialogContent className="rounded-2xl border border-border/60 shadow-lg glass-inset">
+      <AlertDialogContent className="rounded-2xl border border-border/60 shadow-lg">
         <AlertDialogHeader>
-          <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-amber-600 dark:text-amber-400">
+          <p className="text-xs font-medium text-amber-600 dark:text-amber-400">
             {t("masterData.usage.eyebrow")}
           </p>
           <AlertDialogTitle className="text-base font-semibold">
@@ -53,8 +53,8 @@ export function MasterDataUsageCheckDialog({
           </AlertDialogTitle>
           <AlertDialogDescription asChild>
             <div className="space-y-3">
-              <div className="rounded-2xl border border-amber-300/60 bg-amber-50/70 p-3.5 dark:bg-amber-950/20 glass-inset">
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-amber-700 dark:text-amber-400">
+              <div className="rounded-2xl border border-amber-300/60 bg-amber-50/70 p-3.5 dark:bg-amber-950/20">
+                <p className="font-mono text-[10px] font-semibold uppercase  text-amber-700 dark:text-amber-400">
                   {t("masterData.usage.count", { count: usageCheck?.total ?? 0 })}
                 </p>
                 {usageCheck?.by_type
@@ -66,7 +66,7 @@ export function MasterDataUsageCheckDialog({
                           </p>
                           <Badge
                             variant="outline"
-                            className="border-amber-400/50 font-mono text-[9px] tabular-nums tracking-[0.12em] text-amber-700 dark:text-amber-400"
+                            className="border-amber-400/50 font-mono text-[9px] tabular-nums  text-amber-700 dark:text-amber-400"
                           >
                             {info.count}
                           </Badge>
@@ -91,13 +91,13 @@ export function MasterDataUsageCheckDialog({
         <AlertDialogFooter>
           <AlertDialogCancel
             onClick={onClose}
-            className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+            className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
           >
             {t("common.cancel")}
           </AlertDialogCancel>
           <AlertDialogAction
             onClick={() => void onForceDelete()}
-            className="rounded-full bg-destructive font-mono text-[10px] uppercase tracking-[0.08em] text-destructive-foreground transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-destructive/90 active:scale-[0.98]"
+            className="rounded-full bg-destructive text-xs font-medium text-destructive-foreground transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-destructive/90 active:scale-[0.98]"
           >
             {t("masterData.usage.forceDelete")}
           </AlertDialogAction>
@@ -119,9 +119,9 @@ export function MasterDataDeleteConfirmDialog({
   const { t } = useTranslate();
   return (
     <AlertDialog open={Boolean(deleteTarget)} onOpenChange={(open) => !open && onClose()}>
-      <AlertDialogContent className="rounded-2xl border border-border/60 shadow-lg glass-inset">
+      <AlertDialogContent className="rounded-2xl border border-border/60 shadow-lg">
         <AlertDialogHeader>
-          <p className={`font-mono text-[9px] uppercase tracking-[0.18em] ${isSoftDeleteResource ? "text-amber-600 dark:text-amber-400" : "text-destructive"}`}>
+          <p className={`text-xs font-medium ${isSoftDeleteResource ? "text-amber-600 dark:text-amber-400" : "text-destructive"}`}>
             MASTER DATA / {isSoftDeleteResource ? t("masterData.delete.action.archive") : t("masterData.delete.action.deletePermanently")}
           </p>
           <AlertDialogTitle className="text-base font-semibold">
@@ -136,14 +136,14 @@ export function MasterDataDeleteConfirmDialog({
         <AlertDialogFooter>
           <AlertDialogCancel
             disabled={actionLoading || usageLoading}
-            className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+            className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
           >
             {t("common.cancel")}
           </AlertDialogCancel>
           <AlertDialogAction
             disabled={actionLoading || usageLoading}
             onClick={() => void onSubmitDelete()}
-            className={`rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98] ${
+            className={`rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none ${
               isSoftDeleteResource
                 ? ""
                 : "bg-destructive text-destructive-foreground hover:bg-destructive/90"

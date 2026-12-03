@@ -39,7 +39,7 @@ export function PopUnmountedTray({ devices, onSelectDeviceToMount, onClose }: Po
   }
 
   return (
-    <Card className="flex flex-col justify-between rounded-2xl border-border/60 shadow-xs glass-inset transition-all duration-300">
+    <Card className="flex flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
       <CardContent className="p-5 sm:p-6 space-y-3.5 flex flex-col h-full">
         {/* Header */}
         <div className="flex items-center justify-between">
@@ -85,7 +85,7 @@ export function PopUnmountedTray({ devices, onSelectDeviceToMount, onClose }: Po
                   key={device.id}
                   draggable
                   onDragStart={(e) => handleDragStart(e, device)}
-                  className="group flex items-center justify-between gap-2 rounded-xl border border-border/60 bg-muted/20 p-2.5 shadow-2xs hover:border-primary/50 hover:bg-muted/40 cursor-grab active:cursor-grabbing transition-all duration-200"
+                  className="group flex items-center justify-between gap-2 rounded-xl border border-border/60 bg-muted/20 p-2.5 shadow-2xs hover:border-primary/50 hover:bg-muted/40 cursor-grab active:cursor-grabbing transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none"
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     <GripVertical className="size-3.5 text-muted-foreground/60 group-hover:text-primary transition-colors shrink-0" />

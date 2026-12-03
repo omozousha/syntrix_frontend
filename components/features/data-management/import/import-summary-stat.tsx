@@ -45,7 +45,7 @@ export function ImportSummaryStat({
         </div>
         <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-muted">
           <div
-            className="relative h-full transition-all duration-300 bg-primary"
+            className="relative h-full transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none bg-primary"
             style={{ width: `${Math.min(100, Math.max(0, (value / (total || 1))) * 100)}%` }}
           />
         </div>

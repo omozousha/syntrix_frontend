@@ -75,7 +75,7 @@ export function CustomerBentoHeroTile({
   const isStatusActive = cleanStatus === "active";
 
   return (
-    <Card className="flex h-full flex-col justify-between rounded-2xl border-border/60 shadow-xs glass-inset transition-all duration-300">
+    <Card className="flex h-full flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
       <CardContent className="p-5 sm:p-6 space-y-4">
         {/* Eyebrow & Badges */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/40 pb-3">
@@ -83,7 +83,7 @@ export function CustomerBentoHeroTile({
             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-primary">
               <User className="size-4" />
             </div>
-            <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
+            <span className="text-xs font-medium text-muted-foreground">
               {t("detailPage.customerTile.eyebrow")}
             </span>
           </div>
@@ -91,7 +91,7 @@ export function CustomerBentoHeroTile({
           <div className="flex flex-wrap items-center gap-1.5">
             <Badge
               variant="outline"
-              className={`font-mono text-[9px] uppercase tracking-wider ${
+              className={`text-xs font-medium ${
                 isStatusActive
                   ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                   : "border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400"
@@ -101,13 +101,13 @@ export function CustomerBentoHeroTile({
             </Badge>
 
             {serviceType && (
-              <Badge variant="secondary" className="font-mono text-[9px] uppercase tracking-wider">
+              <Badge variant="secondary" className="text-xs font-medium">
                 {serviceType}
               </Badge>
             )}
 
             {regionName && (
-              <Badge variant="outline" className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+              <Badge variant="outline" className="text-xs font-medium text-muted-foreground">
                 {regionName}
               </Badge>
             )}
@@ -124,7 +124,7 @@ export function CustomerBentoHeroTile({
 
           <div className="flex items-center gap-2 pt-0.5">
             <div className="inline-flex items-center gap-1.5 rounded-lg border border-border/50 bg-muted/20 px-2.5 py-1">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">CID</span>
+              <span className="text-xs font-medium text-muted-foreground">CID</span>
               <span className="font-mono text-xs font-bold tracking-tight text-foreground tabular-nums">
                 {cleanCid}
               </span>
@@ -230,7 +230,7 @@ export function CustomerBentoHeroTile({
           <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-border/30">
             <Tag className="size-3 text-muted-foreground" />
             {tags.map((tag, i) => (
-              <Badge key={i} variant="outline" className="font-mono text-[9px] uppercase tracking-wider px-1.5 py-0">
+              <Badge key={i} variant="outline" className="text-xs font-medium px-1.5 py-0">
                 {tag}
               </Badge>
             ))}

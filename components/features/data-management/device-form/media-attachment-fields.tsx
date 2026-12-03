@@ -36,7 +36,7 @@ export function ImageAttachmentField({
       <div className="flex items-center gap-2 text-xs text-muted-foreground">
         <ImagePlus className="size-3.5" />
         <span>{t("createForm.maxFiles", { max: MAX_IMAGE_ATTACHMENTS })}</span>
-        <Badge variant="outline" className="font-mono text-[9px] uppercase tracking-[0.12em] text-emerald-600 border-emerald-500/30 bg-emerald-500/10">
+        <Badge variant="outline" className="text-xs font-medium text-emerald-600 border-emerald-500/30 bg-emerald-500/10">
           Auto WebP ~80% Compress
         </Badge>
       </div>

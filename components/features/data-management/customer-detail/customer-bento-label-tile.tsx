@@ -164,7 +164,7 @@ export function CustomerBentoLabelTile({
   }
 
   return (
-    <Card className="flex h-full flex-col justify-between rounded-2xl border-border/60 shadow-xs glass-inset transition-all duration-300">
+    <Card className="flex h-full flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
       <CardContent className="p-5 sm:p-6 space-y-4 flex flex-col justify-between h-full">
         {/* Header & Variant Switcher */}
         <div className="space-y-3">
@@ -173,14 +173,14 @@ export function CustomerBentoLabelTile({
               <QrCode className="size-4 text-primary" />
               <span>{t("detailPage.customerTile.labelTitle")}</span>
             </div>
-            <Badge variant="outline" className="font-mono text-[9px] uppercase tracking-wider">
+            <Badge variant="outline" className="text-xs font-medium">
               2-Panel 720×220
             </Badge>
           </div>
 
           {/* Switcher Variant */}
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+            <span className="text-xs font-medium text-muted-foreground">
               {t("detailPage.customerTile.labelVariant")}
             </span>
             <div className="inline-flex items-center rounded-lg border border-border/60 bg-muted/30 p-0.5 text-xs">
@@ -239,7 +239,7 @@ export function CustomerBentoLabelTile({
               size="sm"
               onClick={handleDownloadPng}
               disabled={generating || downloadingPng || !previewDataUrl}
-              className="h-8 rounded-full font-mono text-[10px] uppercase tracking-wider transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+              className="h-8 rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
             >
               {downloadingPng ? (
                 <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -255,7 +255,7 @@ export function CustomerBentoLabelTile({
               size="sm"
               onClick={handleDownloadPdf}
               disabled={generating || downloadingPdf}
-              className="h-8 rounded-full font-mono text-[10px] uppercase tracking-wider transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+              className="h-8 rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
             >
               {downloadingPdf ? (
                 <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -271,7 +271,7 @@ export function CustomerBentoLabelTile({
             variant="ghost"
             size="sm"
             onClick={handleCopyLink}
-            className="w-full h-7 rounded-full font-mono text-[10px] uppercase tracking-wider text-muted-foreground hover:text-foreground"
+            className="w-full h-7 rounded-full text-xs font-medium text-muted-foreground hover:text-foreground"
           >
             {copiedLink ? (
               <>

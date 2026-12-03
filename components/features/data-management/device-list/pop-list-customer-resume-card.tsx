@@ -42,7 +42,7 @@ export function PopListCustomerResumeCard({
 
   return (
     <div className="rounded-[1.5rem] border border-border/40 bg-muted/10 p-1 shadow-2xs dark:bg-white/[0.01]">
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card glass-inset p-4 transition-all duration-300">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card p-4 transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
         {/* Left Section: Info & Badge */}
         <div className="flex items-center gap-3 min-w-0">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary border border-primary/20">
@@ -50,12 +50,12 @@ export function PopListCustomerResumeCard({
           </div>
           <div className="min-w-0 space-y-0.5">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
+              <span className="text-xs font-medium text-muted-foreground">
                 {t("popResume.title")}
               </span>
               <Badge
                 variant="secondary"
-                className="font-mono text-[9px] uppercase tracking-[0.12em] rounded-full"
+                className="text-xs font-medium rounded-full"
               >
                 {isSpecificPop ? t("popResume.filterActive") : t("popResume.pageCatalog")}
               </Badge>
@@ -73,7 +73,7 @@ export function PopListCustomerResumeCard({
           {isSpecificPop ? (
             <>
               <div>
-                <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">
+                <p className="text-xs font-medium text-muted-foreground">
                   {t("popResume.connectedCustomers")}
                 </p>
                 <p className="font-mono text-xl font-bold tabular-nums text-foreground">
@@ -81,7 +81,7 @@ export function PopListCustomerResumeCard({
                 </p>
               </div>
               <div>
-                <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">
+                <p className="text-xs font-medium text-muted-foreground">
                   {t("popResume.networkStatus")}
                 </p>
                 <div className="flex items-center gap-1.5 mt-0.5">
@@ -95,7 +95,7 @@ export function PopListCustomerResumeCard({
           ) : (
             <>
               <div>
-                <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">
+                <p className="text-xs font-medium text-muted-foreground">
                   {t("popResume.totalCustomers")}
                 </p>
                 <p className="font-mono text-xl font-bold tabular-nums text-foreground">
@@ -103,7 +103,7 @@ export function PopListCustomerResumeCard({
                 </p>
               </div>
               <div>
-                <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">
+                <p className="text-xs font-medium text-muted-foreground">
                   {t("popResume.popsWithCustomers")}
                 </p>
                 <p className="font-mono text-xl font-bold tabular-nums text-foreground">
@@ -113,7 +113,7 @@ export function PopListCustomerResumeCard({
               </div>
               {topPop && topPopCount > 0 ? (
                 <div className="hidden md:block">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">
+                  <p className="text-xs font-medium text-muted-foreground">
                     {t("popResume.topPop")}
                   </p>
                   <p className="truncate font-mono text-xs font-semibold text-foreground max-w-[140px]">
@@ -131,7 +131,7 @@ export function PopListCustomerResumeCard({
           <Button
             asChild
             size="sm"
-            className="w-full sm:w-auto rounded-full font-mono text-[10px] uppercase tracking-[0.12em] gap-1.5 transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+            className="w-full sm:w-auto rounded-full text-xs font-medium gap-1.5 transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
           >
             <Link href={targetHref}>
               {isSpecificPop ? t("popResume.viewThisPop") : t("popResume.viewAll")}

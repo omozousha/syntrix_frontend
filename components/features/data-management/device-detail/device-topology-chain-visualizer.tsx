@@ -159,7 +159,7 @@ export function DeviceTopologyChainVisualizer({ deviceId, token }: DeviceTopolog
         <div className="relative grid grid-cols-1 md:grid-cols-4 gap-6 items-stretch">
           
           {/* COLUMN 1: OTB (Uplink / Source) */}
-          <div className="space-y-3 flex flex-col justify-center border rounded-lg p-3 bg-card/60 backdrop-blur-xs min-h-[150px]">
+          <div className="space-y-3 flex flex-col justify-center border rounded-lg p-3 bg-card/60 min-h-[150px]">
             <span className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase flex items-center gap-1.5 mb-1">
               <Cpu className="size-3 text-emerald-500" /> {t("chainVisualizer.feederSource")}
             </span>
@@ -188,7 +188,7 @@ export function DeviceTopologyChainVisualizer({ deviceId, token }: DeviceTopolog
           </div>
 
           {/* COLUMN 2: ODC (Transit / Mid) */}
-          <div className="space-y-3 flex flex-col justify-center border rounded-lg p-3 bg-card/60 backdrop-blur-xs min-h-[150px] relative">
+          <div className="space-y-3 flex flex-col justify-center border rounded-lg p-3 bg-card/60 min-h-[150px] relative">
             
             {/* Cable Info Left -> Middle (OTB -> ODC) */}
             {graph.edges.some((e) => e.connection_type === "feeder" || e.connection_type === "uplink") && (
@@ -238,7 +238,7 @@ export function DeviceTopologyChainVisualizer({ deviceId, token }: DeviceTopolog
           </div>
 
           {/* COLUMN 3: ODP (Distribution / Downlink) */}
-          <div className="space-y-3 flex flex-col justify-center border rounded-lg p-3 bg-card/60 backdrop-blur-xs min-h-[150px] relative">
+          <div className="space-y-3 flex flex-col justify-center border rounded-lg p-3 bg-card/60 min-h-[150px] relative">
             
             {/* Cable Info Middle -> Right (ODC -> ODP) */}
             {graph.edges.some((e) => e.connection_type === "distribution" || e.connection_type === "downstream") && (
@@ -289,7 +289,7 @@ export function DeviceTopologyChainVisualizer({ deviceId, token }: DeviceTopolog
           </div>
 
           {/* COLUMN 4: ONT (Drop / Customer) */}
-          <div className="space-y-3 flex flex-col justify-center border rounded-lg p-3 bg-card/60 backdrop-blur-xs min-h-[150px] relative">
+          <div className="space-y-3 flex flex-col justify-center border rounded-lg p-3 bg-card/60 min-h-[150px] relative">
 
             {graph.edges.some((e) => e.connection_type === "drop") && (
               <div className="hidden md:flex absolute -left-[14px] top-1/2 -translate-y-1/2 z-10 bg-primary/10 border border-primary/20 rounded-full p-1.5 shadow-xs text-primary">

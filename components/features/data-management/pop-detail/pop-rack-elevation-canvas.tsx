@@ -190,7 +190,7 @@ export function PopRackElevationCanvas({
   const uSlots = Array.from({ length: maxU }, (_, i) => maxU - i);
 
   return (
-    <Card className="rounded-2xl border-border/60 shadow-xs glass-inset transition-all duration-300">
+    <Card className="rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
       <CardContent className="p-5 sm:p-6 space-y-4">
         {/* Rack Selector Tabs, Action Menu, & Add Rack */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/40 pb-3">
@@ -421,7 +421,7 @@ export function PopRackElevationCanvas({
                       onDragLeave={handleDragLeave}
                       onDrop={(e) => handleDrop(e, u)}
                       onClick={() => onEmptySlotClick(u)}
-                      className={`group flex min-h-[36px] items-stretch transition-all duration-150 cursor-pointer ${
+                      className={`group flex min-h-[36px] items-stretch transition-[color,background-color,border-color,box-shadow] duration-150 cursor-pointer ${
                         isHovered
                           ? dragCollides
                             ? "bg-destructive/15 border-2 border-destructive"
@@ -439,7 +439,7 @@ export function PopRackElevationCanvas({
                         <span className="font-mono text-[10px] tracking-wide">
                           {isHovered ? (dragCollides ? t("rackElevation.slotBentrok") : t("rackElevation.slotDropHere")) : t("rackElevation.slotEmpty")}
                         </span>
-                        <span className="opacity-0 group-hover:opacity-100 font-mono text-[10px] uppercase tracking-wider text-primary font-semibold transition-opacity">
+                        <span className="opacity-0 group-hover:opacity-100 text-xs font-medium text-primary font-semibold transition-opacity">
                           {t("rackElevation.mountAction")}
                         </span>
                       </div>
@@ -460,7 +460,7 @@ export function PopRackElevationCanvas({
 
       {/* Alert Dialog: Confirm Reset Rack */}
       <AlertDialog open={confirmResetOpen} onOpenChange={setConfirmResetOpen}>
-        <AlertDialogContent className="max-w-md rounded-2xl border-border/60 shadow-lg glass-inset p-5 sm:p-6 space-y-4">
+        <AlertDialogContent className="max-w-md rounded-2xl border-border/60 shadow-lg p-5 sm:p-6 space-y-4">
           <AlertDialogHeader>
             <AlertDialogTitle className="text-base font-bold text-foreground">
               {t("rackElevation.resetTitle", { name: activeRack?.device_name ?? "" })}
@@ -484,7 +484,7 @@ export function PopRackElevationCanvas({
 
       {/* Alert Dialog: Confirm Delete Rack */}
       <AlertDialog open={confirmDeleteOpen} onOpenChange={setConfirmDeleteOpen}>
-        <AlertDialogContent className="max-w-md rounded-2xl border-border/60 shadow-lg glass-inset p-5 sm:p-6 space-y-4">
+        <AlertDialogContent className="max-w-md rounded-2xl border-border/60 shadow-lg p-5 sm:p-6 space-y-4">
           <AlertDialogHeader>
             <AlertDialogTitle className="text-base font-bold text-destructive">
               {t("rackElevation.deleteTitle", { name: activeRack?.device_name ?? "" })}

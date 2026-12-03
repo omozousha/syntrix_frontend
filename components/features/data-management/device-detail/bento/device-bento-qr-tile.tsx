@@ -37,7 +37,7 @@ export function DeviceBentoQrTile({
   }
 
   return (
-    <Card className="flex flex-col items-center justify-between rounded-2xl border-border/60 shadow-xs glass-inset text-center">
+    <Card className="flex flex-col items-center justify-between rounded-2xl border-border/60 shadow-xs text-center">
       <CardContent className="w-full p-5 sm:p-6 flex flex-col justify-between h-full">
         <div className="w-full space-y-3">
           <div className="flex items-center justify-between">
@@ -45,7 +45,7 @@ export function DeviceBentoQrTile({
               <QrCode className="size-4 text-primary" />
               <span>{t("qrBento.title")}</span>
             </div>
-            <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">ISO/IEC 18004</span>
+            <span className="text-xs font-medium text-muted-foreground">ISO/IEC 18004</span>
           </div>
 
           {/* QR Code Canvas with Double-Bezel effect */}
@@ -79,7 +79,7 @@ export function DeviceBentoQrTile({
           {onDownloadQrLabel ? (
             <Button
               type="button"
-              className="w-full h-10 rounded-xl bg-primary text-primary-foreground text-xs font-semibold shadow-xs transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98] hover:bg-primary/90"
+              className="w-full h-10 rounded-xl bg-primary text-primary-foreground text-xs font-semibold shadow-xs transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none hover:bg-primary/90"
               onClick={onDownloadQrLabel}
             >
               <Download className="mr-2 size-4" />
@@ -91,7 +91,7 @@ export function DeviceBentoQrTile({
             <Button
               type="button"
               variant="outline"
-              className="w-full h-9 rounded-xl border-border/60 bg-muted/20 text-xs font-medium hover:bg-muted/40 hover:border-primary/40 active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] disabled:opacity-50"
+              className="w-full h-9 rounded-xl border-border/60 bg-muted/20 text-xs font-medium hover:bg-muted/40 hover:border-primary/40 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none ease-[cubic-bezier(0.32,0.72,0,1)] disabled:opacity-50"
               onClick={onOpenReminder}
               disabled={reminderDisabled}
             >

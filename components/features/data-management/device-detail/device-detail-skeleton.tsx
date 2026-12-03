@@ -22,7 +22,7 @@ export function DeviceDetailSkeleton({
 
       {/* Double-Bezel Hero Header Skeleton */}
       <div className="rounded-[1.5rem] border border-border/40 bg-muted/10 p-1 shadow-2xs dark:bg-white/[0.01]">
-        <div className="rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card p-4 shadow-xs glass-inset md:p-5 space-y-4">
+        <div className="rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card p-4 shadow-xs md:p-5 space-y-4">
           {/* Eyebrow & Breadcrumbs */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/40 pb-3">
             <div className="flex items-center gap-2">
@@ -66,7 +66,7 @@ export function DeviceDetailSkeleton({
         {/* Technical Specs Cards (Identity & Hardware) */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {/* Spec Card 1 */}
-          <div className="rounded-2xl border border-border/60 bg-card p-4 shadow-xs glass-inset space-y-3">
+          <div className="rounded-2xl border border-border/60 bg-card p-4 shadow-xs space-y-3">
             <div className="flex items-center justify-between border-b border-border/40 pb-2.5">
               <Skeleton className="h-4 w-32 rounded" />
               <Skeleton className="h-4 w-12 rounded-full" />
@@ -82,7 +82,7 @@ export function DeviceDetailSkeleton({
           </div>
 
           {/* Spec Card 2 */}
-          <div className="rounded-2xl border border-border/60 bg-card p-4 shadow-xs glass-inset space-y-3">
+          <div className="rounded-2xl border border-border/60 bg-card p-4 shadow-xs space-y-3">
             <div className="flex items-center justify-between border-b border-border/40 pb-2.5">
               <Skeleton className="h-4 w-36 rounded" />
               <Skeleton className="h-4 w-16 rounded-full" />
@@ -100,7 +100,7 @@ export function DeviceDetailSkeleton({
 
         {/* Port Matrix Card (Simulates ODP/ODC/POP Ports Grid) */}
         {isOdp ? (
-          <div className="rounded-2xl border border-border/60 bg-card p-4 shadow-xs glass-inset space-y-4">
+          <div className="rounded-2xl border border-border/60 bg-card p-4 shadow-xs space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/40 pb-3">
               <div className="space-y-1">
                 <Skeleton className="h-4 w-32 rounded" />
@@ -117,7 +117,7 @@ export function DeviceDetailSkeleton({
               {Array.from({ length: 16 }).map((_, portIdx) => (
                 <div
                   key={`port-pill-${portIdx}`}
-                  className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-border/60 bg-muted/10 p-2.5 glass-inset"
+                  className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-border/60 bg-muted/10 p-2.5"
                 >
                   <Skeleton className="size-3 rounded-full" />
                   <Skeleton className="h-3 w-10 rounded" />
@@ -129,7 +129,7 @@ export function DeviceDetailSkeleton({
         ) : null}
 
         {/* Attachment / Photo Gallery Placeholder */}
-        <div className="rounded-2xl border border-border/60 bg-card p-4 shadow-xs glass-inset space-y-3">
+        <div className="rounded-2xl border border-border/60 bg-card p-4 shadow-xs space-y-3">
           <div className="flex items-center justify-between border-b border-border/40 pb-2.5">
             <Skeleton className="h-4 w-36 rounded" />
             <Skeleton className="h-4 w-16 rounded-full" />

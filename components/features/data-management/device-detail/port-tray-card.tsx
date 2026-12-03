@@ -68,7 +68,7 @@ export function PortTrayCard({
       onClick={() => onClick?.(port)}
       title={tooltipLines.join(" · ")}
       className={cn(
-        "group relative flex cursor-pointer flex-col items-center justify-center gap-1 rounded-md border bg-background p-1.5 text-center transition-all",
+        "group relative flex cursor-pointer flex-col items-center justify-center gap-1 rounded-md border bg-background p-1.5 text-center transition-[color,background-color,border-color,box-shadow]",
         // Fiber color stripe on the left via box-shadow or pseudo-element
         "hover:border-foreground/30 hover:shadow-sm",
         "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",

@@ -603,7 +603,7 @@ export function GenericBulkImportPage({ config }: Props) {
                   onClick={() => !isLocked && handleStepChange(s.value)}
                   disabled={isLocked}
                   aria-current={isActive ? "step" : undefined}
-                  className={`flex items-center justify-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium font-mono uppercase tracking-wider transition-all ${
+                  className={`flex items-center justify-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium font-mono uppercase tracking-wider transition-[color,background-color,border-color,box-shadow] ${
                     isActive
                       ? "bg-primary text-primary-foreground shadow-sm"
                       : isCompleted
@@ -688,7 +688,7 @@ export function GenericBulkImportPage({ config }: Props) {
 
             {!uploadFile ? (
               <div
-                className={`flex flex-col items-center justify-center border-2 border-dashed rounded-lg p-12 text-center transition-all ${
+                className={`flex flex-col items-center justify-center border-2 border-dashed rounded-lg p-12 text-center transition-[color,background-color,border-color,box-shadow] ${
                   isDragActive ? "border-primary bg-primary/5" : "border-border bg-muted/10 hover:bg-muted/20"
                 }`}
                 onDragEnter={handleDrag}

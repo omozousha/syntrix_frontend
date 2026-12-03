@@ -492,7 +492,7 @@ export function PopRackLayoutSection({
 
       {/* CREATE RACK MODAL */}
       {showCreateRack && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 animate-in fade-in duration-200">
           <div className="bg-background rounded-lg border max-w-sm w-full shadow-lg p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-sm flex items-center gap-1.5">
@@ -555,7 +555,7 @@ export function PopRackLayoutSection({
 
       {/* MOUNT DEVICE MODAL */}
       {showMountDevice && selectedDeviceToMount && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 animate-in fade-in duration-200">
           <div className="bg-background rounded-lg border max-w-sm w-full shadow-lg p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-sm flex items-center gap-1.5">
@@ -642,7 +642,7 @@ export function PopRackLayoutSection({
 
       {/* CONFIRM DELETE RACK MODAL */}
       {showConfirmDeleteRack && selectedRackToDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 animate-in fade-in duration-200">
           <div className="bg-background rounded-lg border max-w-sm w-full shadow-lg p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-sm text-destructive flex items-center gap-1.5">

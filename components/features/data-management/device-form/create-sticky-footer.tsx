@@ -38,7 +38,7 @@ export function CreateStickyFooter({
   return (
     <div className="sticky bottom-0 z-40 -mx-3 -mb-3 mt-4">
       {/* Backdrop blur + glass */}
-      <div className="absolute inset-0 bg-background/80 backdrop-blur-md border-t border-border/50" />
+      <div className="absolute inset-0 bg-background border-t border-border/50" />
 
       <div className="relative flex items-center justify-between gap-3 px-4 py-3">
         {/* Left: warning badge */}

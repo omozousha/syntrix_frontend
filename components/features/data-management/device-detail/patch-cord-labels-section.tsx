@@ -170,7 +170,7 @@ export function PatchCordLabelsSection({
 
   return (
     <>
-      <Card className="rounded-2xl border border-border/60 bg-card/60 p-0 shadow-xs backdrop-blur-xs">
+      <Card className="rounded-2xl border border-border/60 bg-card/60 p-0 shadow-xs">
         <CardHeader className="p-4 sm:p-5 pb-3 sm:pb-4 border-b border-border/40">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
@@ -183,7 +183,7 @@ export function PatchCordLabelsSection({
                     <CardTitle className="text-base font-semibold tracking-tight text-foreground">
                       {t("detailPage.customerTile.labelTitle")}
                     </CardTitle>
-                    <Badge variant="outline" className="font-mono text-[9px] uppercase tracking-wider">
+                    <Badge variant="outline" className="text-xs font-medium">
                       {t("detailPage.patchCord.connectedBadge", { count: customerPorts.length })}
                     </Badge>
                   </div>
@@ -270,7 +270,7 @@ export function PatchCordLabelsSection({
                 return (
                   <div
                     key={port.id}
-                    className="flex flex-col justify-between rounded-xl border border-border/50 bg-background/50 p-3 hover:border-border/80 transition-all shadow-2xs"
+                    className="flex flex-col justify-between rounded-xl border border-border/50 bg-background/50 p-3 hover:border-border/80 transition-[color,background-color,border-color,box-shadow] shadow-2xs"
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between gap-2">

@@ -43,7 +43,7 @@ export function CustomerBentoLocationTile({
   }
 
   return (
-    <Card className="flex h-full flex-col justify-between rounded-2xl border-border/60 shadow-xs glass-inset transition-all duration-300">
+    <Card className="flex h-full flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
       <CardContent className="p-5 sm:p-6 space-y-4 flex flex-col justify-between h-full">
         <div className="space-y-3">
           {/* Header */}
@@ -52,7 +52,7 @@ export function CustomerBentoLocationTile({
               <Compass className="size-4 text-sky-500" />
               <span>{t("detailPage.customer.locationTitle")}</span>
             </div>
-            <span className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">WGS84</span>
+            <span className="text-xs font-medium text-muted-foreground">WGS84</span>
           </div>
 
           {/* Address Box */}
@@ -74,7 +74,7 @@ export function CustomerBentoLocationTile({
           {/* Coordinates Box (Double-Bezel) */}
           <div className="flex flex-col justify-between rounded-xl border border-border/40 bg-muted/10 p-2.5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+              <span className="text-xs font-medium text-muted-foreground">
                 {t("detailPage.customerTile.gpsCoords")}
               </span>
               {hasCoords && (
@@ -115,7 +115,7 @@ export function CustomerBentoLocationTile({
                 variant="outline"
                 size="sm"
                 onClick={onOpenNavigation}
-                className="w-full min-w-0 h-8 rounded-full font-mono text-[10px] uppercase tracking-wider transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                className="w-full min-w-0 h-8 rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
               >
                 <Navigation className="mr-1.5 size-3.5 text-primary" />
                 <span className="truncate">{t("detailPage.ui.routeNavigation")}</span>
@@ -126,7 +126,7 @@ export function CustomerBentoLocationTile({
               variant="outline"
               size="sm"
               onClick={handleOpenGoogleMaps}
-              className="w-full min-w-0 h-8 rounded-full font-mono text-[10px] uppercase tracking-wider transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+              className="w-full min-w-0 h-8 rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
             >
               <MapPin className="mr-1.5 size-3.5 text-primary" />
               <span className="truncate">{t("detailPage.customerTile.googleMaps")}</span>

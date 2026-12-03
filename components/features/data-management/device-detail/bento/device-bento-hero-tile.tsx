@@ -81,7 +81,7 @@ export function DeviceBentoHeroTile({
       : "bg-muted text-muted-foreground border-border/60";
 
   return (
-    <Card className="flex flex-col justify-between rounded-2xl border-border/60 shadow-xs glass-inset transition-all duration-300">
+    <Card className="flex flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
       <CardContent className="p-5 sm:p-6 space-y-4">
         {/* Top Badges */}
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -115,7 +115,7 @@ export function DeviceBentoHeroTile({
                 {t("deviceDetail.hero.updated")} {formatDate(updatedAt)}
               </span>
             ) : null}
-            <Badge variant="outline" className={`rounded-full font-mono text-[10px] uppercase tracking-wider ${valUi.className}`}>
+            <Badge variant="outline" className={`rounded-full text-xs font-medium ${valUi.className}`}>
               <ShieldCheck className="mr-1 size-3" />
               {valUi.label}
             </Badge>
@@ -124,7 +124,7 @@ export function DeviceBentoHeroTile({
 
         {/* Title / Name */}
         <div className="space-y-1">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{t("deviceDetail.hero.deviceName")}</p>
+          <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.hero.deviceName")}</p>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground break-words">
             {deviceName || t("deviceDetail.hero.unnamed")}
           </h1>
@@ -134,7 +134,7 @@ export function DeviceBentoHeroTile({
         <div className="flex flex-wrap items-center gap-2">
           {inventoryId ? (
             <div className="flex items-center gap-1.5 rounded-xl border border-border/60 bg-muted/20 px-2.5 py-1 text-xs">
-              <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">INV:</span>
+              <span className="text-xs font-medium text-muted-foreground">INV:</span>
               <span className="font-mono tabular-nums font-semibold text-foreground">{inventoryId}</span>
               <Button
                 type="button"
@@ -151,7 +151,7 @@ export function DeviceBentoHeroTile({
 
           {deviceCode ? (
             <div className="flex items-center gap-1.5 rounded-xl border border-border/60 bg-muted/20 px-2.5 py-1 text-xs">
-              <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">Code:</span>
+              <span className="text-xs font-medium text-muted-foreground">Code:</span>
               <span className="font-mono tabular-nums font-semibold text-foreground">{deviceCode}</span>
               <Button
                 type="button"
@@ -166,7 +166,7 @@ export function DeviceBentoHeroTile({
             </div>
           ) : deviceId ? (
             <div className="flex items-center gap-1.5 rounded-xl border border-border/60 bg-muted/20 px-2.5 py-1 text-xs">
-              <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">ID:</span>
+              <span className="text-xs font-medium text-muted-foreground">ID:</span>
               <span className="font-mono tabular-nums font-semibold text-foreground">{deviceId}</span>
               <Button
                 type="button"
@@ -182,7 +182,7 @@ export function DeviceBentoHeroTile({
           ) : null}
 
           <div className="flex items-center gap-1.5 rounded-xl border border-border/60 bg-muted/20 px-2.5 py-1 text-xs">
-            <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">{t("deviceDetail.hero.installDate")}</span>
+            <span className="text-xs font-medium text-muted-foreground">{t("deviceDetail.hero.installDate")}</span>
             <span className="font-mono tabular-nums font-medium text-foreground">
               {installationDate ? formatDate(installationDate) : "-"}
             </span>
@@ -192,7 +192,7 @@ export function DeviceBentoHeroTile({
         {/* Device Notes if present */}
         {notes ? (
           <div className="rounded-xl border border-border/40 bg-muted/15 p-2.5 text-xs text-muted-foreground">
-            <span className="font-mono text-[9px] uppercase tracking-widest text-foreground font-semibold mr-1.5">{t("deviceDetail.hero.notes")}</span>
+            <span className="text-xs font-medium text-foreground font-semibold mr-1.5">{t("deviceDetail.hero.notes")}</span>
             <span className="italic">{notes}</span>
           </div>
         ) : null}
@@ -219,7 +219,7 @@ export function DeviceBentoHeroTile({
           <div className="flex items-center gap-2 rounded-xl bg-muted/15 p-2.5">
             <Building2 className="size-4 shrink-0 text-primary" />
             <div className="min-w-0">
-              <p className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">POP</p>
+              <p className="text-xs font-medium text-muted-foreground">POP</p>
               <p className="truncate font-semibold text-foreground" title={popName || "-"}>{popName || "-"}</p>
             </div>
           </div>
@@ -227,7 +227,7 @@ export function DeviceBentoHeroTile({
           <div className="flex items-center gap-2 rounded-xl bg-muted/15 p-2.5">
             <MapPin className="size-4 shrink-0 text-sky-500" />
             <div className="min-w-0">
-              <p className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">Region</p>
+              <p className="text-xs font-medium text-muted-foreground">Region</p>
               <p className="truncate font-semibold text-foreground" title={regionName || "-"}>{regionName || "-"}</p>
             </div>
           </div>
@@ -235,7 +235,7 @@ export function DeviceBentoHeroTile({
           <div className="flex items-center gap-2 rounded-xl bg-muted/15 p-2.5">
             <Briefcase className="size-4 shrink-0 text-amber-500" />
             <div className="min-w-0">
-              <p className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">Tenant</p>
+              <p className="text-xs font-medium text-muted-foreground">Tenant</p>
               <p className="truncate font-semibold text-foreground" title={tenantName || "-"}>{tenantName || "-"}</p>
             </div>
           </div>
@@ -243,7 +243,7 @@ export function DeviceBentoHeroTile({
           <div className="flex items-center gap-2 rounded-xl bg-muted/15 p-2.5">
             <FolderKanban className="size-4 shrink-0 text-violet-500" />
             <div className="min-w-0">
-              <p className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">Project</p>
+              <p className="text-xs font-medium text-muted-foreground">Project</p>
               <p className="truncate font-semibold text-foreground" title={projectName || "-"}>{projectName || "-"}</p>
             </div>
           </div>

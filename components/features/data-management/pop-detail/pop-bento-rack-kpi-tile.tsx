@@ -60,7 +60,7 @@ export function PopBentoRackKpiTile({
   }
 
   return (
-    <Card className="rounded-2xl border-border/60 shadow-xs glass-inset transition-all duration-300">
+    <Card className="rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
       <CardContent className="p-5 sm:p-6 space-y-5">
         {/* Top Header */}
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -70,7 +70,7 @@ export function PopBentoRackKpiTile({
             </div>
             <div>
               <h2 className="text-sm font-bold text-foreground">{t("rackKpi.title")}</h2>
-              <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">EIA-310 Cabinet Capacity</p>
+              <p className="text-xs font-medium text-muted-foreground">EIA-310 Cabinet Capacity</p>
             </div>
           </div>
 
@@ -87,7 +87,7 @@ export function PopBentoRackKpiTile({
                 <span>{t("rackKpi.configureDisplay", { count: visibleDeviceTypes.length })}</span>
               </Button>
             </PopoverTrigger>
-            <PopoverContent align="end" className="w-80 rounded-2xl border-border/60 bg-popover/95 p-4 shadow-lg backdrop-blur-xl space-y-3">
+            <PopoverContent align="end" className="w-80 rounded-2xl border-border/60 bg-popover p-4 shadow-lg space-y-3">
               <div className="space-y-1">
                 <p className="text-xs font-bold text-foreground">{t("rackKpi.filterTitle")}</p>
                 <p className="text-[11px] text-muted-foreground leading-relaxed">
@@ -155,13 +155,13 @@ export function PopBentoRackKpiTile({
         {/* Rack KPI Metric Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="rounded-xl border border-border/60 bg-muted/20 p-3 space-y-1">
-            <p className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">{t("rackKpi.totalRacksLabel")}</p>
+            <p className="text-xs font-medium text-muted-foreground">{t("rackKpi.totalRacksLabel")}</p>
             <p className="font-mono tabular-nums text-2xl font-bold text-foreground">{totalRacks}</p>
             <p className="text-[10px] text-muted-foreground">{t("rackKpi.totalRacksCaption")}</p>
           </div>
 
           <div className="rounded-xl border border-border/60 bg-muted/20 p-3 space-y-1">
-            <p className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">{t("rackKpi.totalCapacity")}</p>
+            <p className="text-xs font-medium text-muted-foreground">{t("rackKpi.totalCapacity")}</p>
             <p className="font-mono tabular-nums text-2xl font-bold text-foreground">
               {totalU} <span className="text-xs font-normal text-muted-foreground">U</span>
             </p>
@@ -169,7 +169,7 @@ export function PopBentoRackKpiTile({
           </div>
 
           <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 space-y-1">
-            <p className="font-mono text-[9px] uppercase tracking-widest text-emerald-600 dark:text-emerald-400">{t("rackKpi.usedSlots")}</p>
+            <p className="text-xs font-medium text-emerald-600 dark:text-emerald-400">{t("rackKpi.usedSlots")}</p>
             <p className="font-mono tabular-nums text-2xl font-bold text-emerald-600 dark:text-emerald-400">
               {usedU} <span className="text-xs font-normal">U</span>
             </p>
@@ -177,7 +177,7 @@ export function PopBentoRackKpiTile({
           </div>
 
           <div className="rounded-xl border border-sky-500/30 bg-sky-500/10 p-3 space-y-1">
-            <p className="font-mono text-[9px] uppercase tracking-widest text-sky-600 dark:text-sky-400">{t("rackKpi.availableSlots")}</p>
+            <p className="text-xs font-medium text-sky-600 dark:text-sky-400">{t("rackKpi.availableSlots")}</p>
             <p className="font-mono tabular-nums text-2xl font-bold text-sky-600 dark:text-sky-400">
               {availableU} <span className="text-xs font-normal">U</span>
             </p>
@@ -193,7 +193,7 @@ export function PopBentoRackKpiTile({
           </div>
           <div className="h-2 w-full overflow-hidden rounded-full bg-muted/60 border border-border/40">
             <div
-              className={`h-full rounded-full transition-all duration-500 ${
+              className={`h-full rounded-full transition-[width] duration-300 motion-reduce:transition-none ${
                 occupancyPercent > 85 ? "bg-amber-500" : "bg-emerald-500"
               }`}
               style={{ width: `${occupancyPercent}%` }}
@@ -203,7 +203,7 @@ export function PopBentoRackKpiTile({
 
         {/* Filtered Device Inventory Breakdown Chips */}
         <div className="pt-3 border-t border-border/40 space-y-2">
-          <p className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">
+          <p className="text-xs font-medium text-muted-foreground">
             {t("rackKpi.summaryLabel", { count: visibleDeviceTypes.length })}
           </p>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -214,7 +214,7 @@ export function PopBentoRackKpiTile({
                 <Link
                   key={type.key}
                   href={`/data-management/list/${slug}?pop_id=${encodeURIComponent(popId)}`}
-                  className="group flex items-center gap-1.5 rounded-xl border border-border/60 bg-muted/20 px-2.5 py-1 text-xs transition-all duration-200 hover:border-primary/50 hover:bg-muted/40 active:scale-[0.98]"
+                  className="group flex items-center gap-1.5 rounded-xl border border-border/60 bg-muted/20 px-2.5 py-1 text-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none hover:border-primary/50 hover:bg-muted/40 active:scale-[0.98]"
                 >
                   <span className="font-medium text-foreground group-hover:text-primary transition-colors">
                     {type.label}

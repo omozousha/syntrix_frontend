@@ -60,7 +60,7 @@ export function SwitchPortCard({
       onClick={() => onClick?.(port)}
       title={`${port.port_label || `#${port.port_index}`} · ${portTypeLabel} · ${t("portCard.statusTitle", { status: statusLabel })}${port.notes ? ` · ${port.notes}` : ""}`}
       className={cn(
-        "group relative flex cursor-pointer flex-col items-center justify-center gap-0.5 rounded-md border bg-background p-1.5 text-center transition-all",
+        "group relative flex cursor-pointer flex-col items-center justify-center gap-0.5 rounded-md border bg-background p-1.5 text-center transition-[color,background-color,border-color,box-shadow]",
         "hover:border-foreground/30 hover:shadow-sm",
         "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
         "disabled:cursor-default disabled:opacity-60",

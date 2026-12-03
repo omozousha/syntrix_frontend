@@ -60,7 +60,7 @@ export function OdpCreateModeDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[calc(100%-1.5rem)] sm:max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl border border-border/60 bg-card p-4 sm:p-6 shadow-xs glass-inset">
+      <DialogContent className="w-[calc(100%-1.5rem)] sm:max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl border border-border/60 bg-card p-4 sm:p-6 shadow-xs">
         <DialogHeader className="space-y-2">
           <DialogTitle className="text-base sm:text-lg font-semibold">
             {t("deviceCreate.title", { entity: ODP_CONFIG.createLabel })}
@@ -141,15 +141,15 @@ function OptionCard({
       aria-label={title}
       onClick={onSelect}
       className={cn(
-        "flex w-full items-start gap-3 sm:gap-4 rounded-xl border p-3 sm:p-4 text-left transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]",
+        "flex w-full items-start gap-3 sm:gap-4 rounded-xl border p-3 sm:p-4 text-left transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none",
         selected
           ? "border-primary/60 bg-primary/5 shadow-xs"
-          : "border-border/60 bg-background/80 dark:bg-white/[0.03] glass-inset",
+          : "border-border/60 bg-background/80 dark:bg-white/[0.03]",
       )}
     >
       <div
         className={cn(
-          "flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl border transition-all duration-300",
+          "flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl border transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none",
           selected
             ? "border-primary bg-primary text-primary-foreground"
             : "border-input bg-muted text-muted-foreground dark:bg-white/10",
@@ -162,7 +162,7 @@ function OptionCard({
           <span className="text-sm font-medium text-foreground">{title}</span>
           <span
             className={cn(
-              "inline-flex h-5 items-center rounded-full px-2 font-mono text-[9px] uppercase tracking-[0.12em]",
+              "inline-flex h-5 items-center rounded-full px-2 text-xs font-medium",
               selected
                 ? "bg-primary text-primary-foreground"
                 : "bg-muted text-muted-foreground dark:bg-white/10 dark:text-white/70",

@@ -77,7 +77,7 @@ export function PopBentoHeroTile({
       : "bg-muted text-muted-foreground border-border/60";
 
   return (
-    <Card className="flex flex-col justify-between rounded-2xl border-border/60 shadow-xs glass-inset transition-all duration-300">
+    <Card className="flex flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
       <CardContent className="p-5 sm:p-6 space-y-4">
         {/* Top Badges */}
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -112,7 +112,7 @@ export function PopBentoHeroTile({
                 {t("heroTile.updatedAt", { date: formatDate(updatedAt) })}
               </span>
             ) : null}
-            <Badge variant="outline" className={`rounded-full font-mono text-[10px] uppercase tracking-wider ${valUi.className}`}>
+            <Badge variant="outline" className={`rounded-full text-xs font-medium ${valUi.className}`}>
               <ShieldCheck className="mr-1 size-3" />
               {valUi.label}
             </Badge>
@@ -121,7 +121,7 @@ export function PopBentoHeroTile({
 
         {/* Title / Name */}
         <div className="space-y-1">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{t("heroTile.eyebrow")}</p>
+          <p className="text-xs font-medium text-muted-foreground">{t("heroTile.eyebrow")}</p>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground break-words">
             {popName || t("heroTile.unnamed")}
           </h1>
@@ -131,7 +131,7 @@ export function PopBentoHeroTile({
         <div className="flex flex-wrap items-center gap-2">
           {popCode ? (
             <div className="flex items-center gap-1.5 rounded-xl border border-border/60 bg-muted/20 px-2.5 py-1 text-xs">
-              <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">{t("heroTile.codeLabel")}</span>
+              <span className="text-xs font-medium text-muted-foreground">{t("heroTile.codeLabel")}</span>
               <span className="font-mono tabular-nums font-semibold text-foreground">{popCode}</span>
               <Button
                 type="button"
@@ -148,14 +148,14 @@ export function PopBentoHeroTile({
 
           {regionName ? (
             <div className="flex items-center gap-1.5 rounded-xl border border-border/60 bg-muted/20 px-2.5 py-1 text-xs">
-              <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">{t("heroTile.regionLabel")}</span>
+              <span className="text-xs font-medium text-muted-foreground">{t("heroTile.regionLabel")}</span>
               <span className="font-semibold text-foreground">{regionName}</span>
             </div>
           ) : null}
 
           <div className="flex items-center gap-1.5 rounded-xl border border-border/60 bg-muted/20 px-2.5 py-1 text-xs">
             <Calendar className="size-3 text-muted-foreground" />
-            <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">{t("heroTile.activeLabel")}</span>
+            <span className="text-xs font-medium text-muted-foreground">{t("heroTile.activeLabel")}</span>
             <span className="font-mono tabular-nums font-medium text-foreground">
               {tanggalPopAktif ? formatDate(tanggalPopAktif) : "-"}
             </span>
@@ -163,7 +163,7 @@ export function PopBentoHeroTile({
 
           {tenant ? (
             <div className="flex items-center gap-1.5 rounded-xl border border-border/60 bg-muted/20 px-2.5 py-1 text-xs">
-              <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">{t("heroTile.tenantLabel")}</span>
+              <span className="text-xs font-medium text-muted-foreground">{t("heroTile.tenantLabel")}</span>
               <span className="font-medium text-foreground">{tenant}</span>
             </div>
           ) : null}
@@ -191,14 +191,14 @@ export function PopBentoHeroTile({
               <Zap className="size-3.5" />
               <span>{t("heroTile.powerInfrastructure")}</span>
             </div>
-            <span className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+            <span className="text-xs font-medium text-muted-foreground">
               {plnPaymentMethod || t("heroTile.paymentFallback")}
             </span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 border-t border-amber-500/20 text-[11px]">
             <div>
-              <p className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">{t("heroTile.cidLabel")}</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("heroTile.cidLabel")}</p>
               <div className="flex items-center gap-1">
                 <span className="font-mono tabular-nums font-semibold text-foreground">
                   {plnCidNumber || "-"}
@@ -219,21 +219,21 @@ export function PopBentoHeroTile({
             </div>
 
             <div>
-              <p className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">{t("heroTile.wattageLabel")}</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("heroTile.wattageLabel")}</p>
               <p className="font-mono tabular-nums font-semibold text-foreground">
                 {plnWattage ? `${plnWattage} VA` : "-"}
               </p>
             </div>
 
             <div>
-              <p className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">{t("heroTile.phaseLabel")}</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("heroTile.phaseLabel")}</p>
               <p className="font-semibold text-foreground">
                 {plnPhase ? `${plnPhase} Phase` : t("heroTile.phaseFallback")}
               </p>
             </div>
 
             <div>
-              <p className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">{t("heroTile.paymentLabel")}</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("heroTile.paymentLabel")}</p>
               <p className="font-semibold text-foreground truncate">
                 {plnPaymentMethod || "-"}
               </p>
