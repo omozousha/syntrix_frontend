@@ -532,7 +532,7 @@ export default function AccountManagementPage() {
       <div className="space-y-4 px-3 pb-3 md:px-4 md:pb-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">{t("accountPage.badge")}</p>
+            <p className="text-xs font-medium text-muted-foreground">{t("accountPage.badge")}</p>
             <h2 className="mt-0.5 text-2xl font-semibold tracking-tight">{t("accountPage.title")}</h2>
             <p className="mt-0.5 text-sm text-muted-foreground">
               {isSuperadmin
@@ -543,7 +543,7 @@ export default function AccountManagementPage() {
           <Button
             size="sm"
             onClick={openCreateDrawer}
-            className="gap-2 rounded-full transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+            className="gap-2 rounded-full transition-colors duration-200 active:translate-y-px motion-reduce:transform-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <UserPlus className="size-4" />
             {t("accountPage.createButton")}

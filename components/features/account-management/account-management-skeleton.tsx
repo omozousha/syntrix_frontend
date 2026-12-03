@@ -29,7 +29,7 @@ export function AccountManagementSkeleton() {
         {Array.from({ length: 4 }).map((_, i) => (
           <div
             key={`account-stat-${i}`}
-            className="rounded-2xl border border-border/60 bg-card p-3 shadow-xs glass-inset space-y-2"
+            className="rounded-2xl border border-border/60 bg-card p-3 shadow-xs space-y-2"
           >
             <div className="flex items-center justify-between">
               <Skeleton className="h-2.5 w-16 rounded" />
@@ -41,7 +41,7 @@ export function AccountManagementSkeleton() {
       </div>
 
       {/* Card Container for Filter & Table */}
-      <div className="rounded-2xl border border-border/60 bg-card p-4 shadow-xs glass-inset space-y-4">
+      <div className="rounded-2xl border border-border/60 bg-card p-4 shadow-xs space-y-4">
         <div className="space-y-1 border-b border-border/40 pb-3">
           <Skeleton className="h-5 w-32 rounded" />
           <Skeleton className="h-3.5 w-64 rounded" />

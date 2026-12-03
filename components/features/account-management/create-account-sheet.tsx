@@ -57,7 +57,7 @@ export function CreateAccountSheet({
 
         <div className="space-y-4 p-4">
           <div className="space-y-1.5">
-            <Label htmlFor="create_full_name" className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">{t("accountForm.fullName")}</Label>
+            <Label htmlFor="create_full_name" className="text-xs font-medium text-muted-foreground">{t("accountForm.fullName")}</Label>
             <Input
               id="create_full_name"
               value={form.full_name}
@@ -67,7 +67,7 @@ export function CreateAccountSheet({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="create_email" className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">Email</Label>
+            <Label htmlFor="create_email" className="text-xs font-medium text-muted-foreground">Email</Label>
             <Input
               id="create_email"
               type="email"
@@ -78,7 +78,7 @@ export function CreateAccountSheet({
           </div>
 
           <div className="space-y-1.5">
-            <Label className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">Role</Label>
+            <Label className="text-xs font-medium text-muted-foreground">Role</Label>
             <Combobox
               value={form.role_name}
               onValueChange={(value) => onFormChange({ ...form, role_name: value })}
@@ -90,7 +90,7 @@ export function CreateAccountSheet({
           </div>
 
           <div className="space-y-1.5">
-            <Label className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">Default Region</Label>
+            <Label className="text-xs font-medium text-muted-foreground">Default Region</Label>
             <Combobox
               value={form.default_region_id}
               onValueChange={(value) => onFormChange({ ...form, default_region_id: value })}
@@ -127,13 +127,13 @@ export function CreateAccountSheet({
         <SheetFooter className="gap-2 sm:space-x-0">
           <Button
             variant="outline"
-            className="rounded-full transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+            className="rounded-full transition-colors duration-200 focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
             onClick={() => onOpenChange(false)}
           >
             {t("accountForm.cancel")}
           </Button>
           <Button
-            className="rounded-full transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+            className="rounded-full transition-colors duration-200 focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
             onClick={onSubmit}
             disabled={saving}
           >

@@ -121,18 +121,18 @@ export function AccountTable({
           )}
         </button>,
         <VerificationBadge key={`${item.id}-verified`} user={item} />,
-        <Badge key={`${item.id}-role`} variant="outline" className="font-mono text-[9px] uppercase tracking-[0.12em]">
+        <Badge key={`${item.id}-role`} variant="outline" className="text-xs font-medium">
           {roleLabels[String(item.role_name || "")] || item.role_name}
         </Badge>,
         <span key={`${item.id}-reg`} className="text-xs">
           {getRegionLabel({ fallback: item.default_region_id ? regionMap.get(item.default_region_id) : "", optional: true })}
         </span>,
         item.is_active ? (
-          <Badge key="active" className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 font-mono text-[9px] uppercase tracking-[0.12em]">
+          <Badge key="active" className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-xs font-medium">
             {t("accountTable.active")}
           </Badge>
         ) : (
-          <Badge key="inactive" variant="secondary" className="font-mono text-[9px] uppercase tracking-[0.12em]">
+          <Badge key="inactive" variant="secondary" className="text-xs font-medium">
             {t("accountTable.inactive")}
           </Badge>
         ),
@@ -141,7 +141,7 @@ export function AccountTable({
             <Button
               size="sm"
               variant="outline"
-              className="h-7 gap-1 rounded-full px-2.5 font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+              className="h-7 gap-1 rounded-full px-2.5 text-xs font-medium transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
               onClick={() => onResendVerification(item)}
               disabled={!canManageUser(item) || resendLoadingId === item.id || coolingDown}
               title={coolingDown ? t("accountTable.resendCooldown", { seconds: Math.ceil(remainingMs / 1000) }) : undefined}
@@ -157,7 +157,7 @@ export function AccountTable({
           <Button
             size="sm"
             variant="outline"
-            className="h-7 rounded-full px-2.5 font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+            className="h-7 rounded-full px-2.5 text-xs font-medium transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
             onClick={() => onEdit(item)}
             disabled={!canManageUser(item)}
           >
@@ -166,7 +166,7 @@ export function AccountTable({
           <Button
             size="sm"
             variant="destructive"
-            className="h-7 rounded-full px-2.5 font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+            className="h-7 rounded-full px-2.5 text-xs font-medium transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
             onClick={() => onDelete(item)}
             disabled={!canManageUser(item)}
           >
@@ -183,7 +183,7 @@ function VerificationBadge({ user }: { user: AccountUserRow }) {
   const state = getVerificationState(user);
   if (state === "verified") {
     return (
-      <Badge className="gap-1 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 font-mono text-[9px] uppercase tracking-[0.12em]">
+      <Badge className="gap-1 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-xs font-medium">
         <MailCheck className="size-3" />
         Verified
       </Badge>
@@ -191,14 +191,14 @@ function VerificationBadge({ user }: { user: AccountUserRow }) {
   }
   if (state === "pending") {
     return (
-      <Badge variant="secondary" className="gap-1 bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 font-mono text-[9px] uppercase tracking-[0.12em]">
+      <Badge variant="secondary" className="gap-1 bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-xs font-medium">
         <MailWarning className="size-3" />
         Pending
       </Badge>
     );
   }
   return (
-    <Badge variant="destructive" className="gap-1 font-mono text-[9px] uppercase tracking-[0.12em]">
+    <Badge variant="destructive" className="gap-1 text-xs font-medium">
       <MailWarning className="size-3" />
       Unverified
     </Badge>

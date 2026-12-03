@@ -31,7 +31,7 @@ export function AccountFilterBar({
   return (
     <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
       <div className="space-y-1.5">
-        <Label htmlFor="search_user" className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">{t("accountFilter.search")}</Label>
+        <Label htmlFor="search_user" className="text-xs font-medium text-muted-foreground">{t("accountFilter.search")}</Label>
         <Input
           id="search_user"
           value={searchTerm}
@@ -41,7 +41,7 @@ export function AccountFilterBar({
       </div>
 
       <div className="space-y-1.5">
-        <Label className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">Region</Label>
+        <Label className="text-xs font-medium text-muted-foreground">Region</Label>
         <Combobox
           value={filterRegion}
           onValueChange={onFilterRegionChange}
@@ -52,7 +52,7 @@ export function AccountFilterBar({
       </div>
 
       <div className="space-y-1.5">
-        <Label className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">Role</Label>
+        <Label className="text-xs font-medium text-muted-foreground">Role</Label>
         <Combobox
           value={filterRole}
           onValueChange={onFilterRoleChange}
@@ -67,7 +67,7 @@ export function AccountFilterBar({
         <Button
           type="button"
           variant="outline"
-          className="w-full rounded-full transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+          className="w-full rounded-full transition-colors duration-200 active:translate-y-px motion-reduce:transform-none focus-visible:ring-3 focus-visible:ring-ring/50"
           onClick={onReset}
         >
           {t("accountFilter.reset")}
