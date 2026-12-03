@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart";
@@ -49,7 +50,7 @@ export function DashboardDonutChartCard({
   );
 
   return (
-    <Card className="flex min-w-0 flex-col rounded-2xl border-border/60 shadow-xs glass-inset">
+    <Card className="flex min-w-0 flex-col rounded-2xl border-border/60 shadow-xs">
       <CardHeader className="p-3 pb-2">
         <CardTitle className="text-base font-semibold tracking-tight">{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
@@ -84,15 +85,12 @@ export function DashboardDonutChartCard({
                       <Cell key={`cell-${index}`} fill={entry.color} />
                     ))}
                   </Pie>
-                  <ChartTooltip
-                    cursor={false}
-                    content={<ChartTooltipContent indicator="dot" />}
-                  />
+                  <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
                 </PieChart>
               </ChartContainer>
               <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
                 <span className="text-xl font-bold leading-none tabular-nums">{total}</span>
-                <span className="text-xs uppercase leading-none text-muted-foreground">{t("dashboard.chart.total")}</span>
+                <span className="text-xs text-muted-foreground">{t("dashboard.chart.total")}</span>
               </div>
             </div>
             <ChartLegend data={normalized} total={total} />
@@ -125,7 +123,7 @@ export function DashboardBarChartCard({
   const maxValue = Math.max(...normalized.map((item) => item.value), 0);
 
   return (
-    <Card className="flex min-w-0 flex-col rounded-2xl border-border/60 shadow-xs glass-inset">
+    <Card className="flex min-w-0 flex-col rounded-2xl border-border/60 shadow-xs">
       <CardHeader className="p-3 pb-2">
         <CardTitle className="text-base font-semibold tracking-tight">{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
@@ -140,13 +138,10 @@ export function DashboardBarChartCard({
             return (
               <div
                 key={item.label}
-                className="flex flex-1 flex-col justify-center gap-1"
+                className={`flex flex-1 flex-col justify-center gap-1 ${item.href ? "cursor-pointer hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none" : ""}`}
                 onClick={() => item.href && router.push(item.href)}
                 role={item.href ? "button" : undefined}
                 tabIndex={item.href ? 0 : undefined}
-                onKeyDown={(e) => {
-                  if (item.href && (e.key === "Enter" || e.key === " ")) router.push(item.href);
-                }}
                 style={{ cursor: item.href ? "pointer" : "default" }}
               >
                 <div className="flex items-center justify-between gap-2 text-xs">
@@ -154,7 +149,7 @@ export function DashboardBarChartCard({
                   <span className="font-mono text-[10px] tabular-nums text-muted-foreground">{item.value}</span>
                 </div>
                 <div className="h-2 overflow-hidden rounded-full bg-muted">
-                  <div className="h-full rounded-full transition-all" style={{ width: `${percent}%`, backgroundColor: color }} />
+                  <div className="h-full rounded-full bg-primary touch-manipulation" style={{ width: `${percent}%` }} />
                 </div>
               </div>
             );
@@ -177,18 +172,24 @@ function ChartLegend({ data, total }: { data: DashboardChartDatum[]; total: numb
         return (
           <div
             key={item.label}
-            className="flex min-h-7 items-center justify-between gap-2 rounded-md border bg-background px-2 py-1 text-xs"
+            className={`flex min-h-7 items-center justify-between gap-2 rounded-md border bg-background px-2 py-1 text-xs ${item.href ? "cursor-pointer hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none" : ""}`}
             onClick={() => item.href && router.push(item.href)}
             role={item.href ? "button" : undefined}
             tabIndex={item.href ? 0 : undefined}
-            onKeyDown={(e) => {
-              if (item.href && (e.key === "Enter" || e.key === " ")) router.push(item.href);
-            }}
-            style={{ cursor: item.href ? "pointer" : "default" }}
           >
             <div className="flex min-w-0 items-center gap-2">
               <span className="size-2 shrink-0 rounded-full" style={{ backgroundColor: color }} />
-              <span className={`truncate ${item.href ? "text-primary underline-offset-2 hover:underline" : ""}`}>{item.label}</span>
+              {item.href ? (
+                <Link
+                  href={item.href}
+                  className="truncate text-primary underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+                  onClick={() => {}}
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <span className="truncate">{item.label}</span>
+              )}
             </div>
             <span className="shrink-0 font-mono text-[10px] tabular-nums text-muted-foreground">{item.value} ({percent}%)</span>
           </div>
@@ -203,7 +204,7 @@ function ChartLegendSkeleton() {
     <div className="space-y-2">
       <Skeleton className="h-7 w-full" />
       <Skeleton className="h-7 w-full" />
-      <Skeleton className="h-7 w-3/4" />
+      <Skeleton className="h-3 w-3/4" />
     </div>
   );
 }
