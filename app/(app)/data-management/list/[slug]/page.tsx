@@ -2066,12 +2066,12 @@ export default function DataManagementListPage() {
           </>
         ) : null}
 
-        <Card className="rounded-[calc(2rem-0.5rem)] border border-border/60 bg-card shadow-xs glass-inset">
+        <Card className="rounded-[calc(2rem-0.5rem)] border border-border/60 bg-card shadow-xs">
           <CardHeader className="pb-3">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
               <div className="min-w-0 space-y-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="font-mono text-[9px] uppercase tracking-[0.2em] rounded-full px-2.5 py-0.5 font-medium border border-border/60 bg-muted/60 text-muted-foreground">
+                  <span className="text-xs font-medium rounded-full px-2.5 py-0.5 font-medium border border-border/60 bg-muted/60 text-muted-foreground">
                     {t("dataList.inventoryBadge")}
                   </span>
                 </div>
@@ -2088,7 +2088,7 @@ export default function DataManagementListPage() {
                   size="sm"
                   onClick={toggleFilterVisibility}
                   aria-expanded={isFilterVisible}
-                  className="h-8 rounded-full border-border/60 font-mono text-[10px] uppercase tracking-[0.08em] gap-1.5 transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                  className="h-8 rounded-full border-border/60 text-xs font-medium gap-1.5 transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                 >
                   <Filter className="size-3.5" />
                   <span>{isFilterVisible ? t("deviceList.filter.toggleHide") : t("deviceList.filter.toggleShow")}</span>
@@ -2104,7 +2104,7 @@ export default function DataManagementListPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div
-              className={`grid transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+              className={`grid transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none ${
                 isFilterVisible ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
               }`}
             >
@@ -2206,21 +2206,21 @@ export default function DataManagementListPage() {
             ) : null}
             {supportsPopFilter && popQueryParam !== "__all" && selectedPopLabel ? (
               <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="outline" className="font-mono text-[9px] uppercase tracking-[0.08em] border-border/60 bg-background/50">
+                <Badge variant="outline" className="text-xs font-medium border-border/60 bg-background/50">
                   POP: {selectedPopLabel}
                 </Badge>
               </div>
             ) : null}
             {supportsProjectFilter && projectQueryParam !== "__all" && selectedProjectLabel ? (
               <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="outline" className="font-mono text-[9px] uppercase tracking-[0.08em] border-border/60 bg-background/50">
+                <Badge variant="outline" className="text-xs font-medium border-border/60 bg-background/50">
                   Project: {selectedProjectLabel}
                 </Badge>
               </div>
             ) : null}
             {idsFilter.length > 0 ? (
               <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="outline" className="font-mono text-[9px] uppercase tracking-[0.08em] border-border/60 bg-background/50">
+                <Badge variant="outline" className="text-xs font-medium border-border/60 bg-background/50">
                   Filter: {idsFilter.length} item
                 </Badge>
                 {supportsQrBulkDownload ? (
@@ -2230,13 +2230,13 @@ export default function DataManagementListPage() {
                     size="sm"
                     onClick={() => void handleDownloadFilteredQr()}
                     disabled={downloadingQr}
-                    className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                    className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                   >
                     <Download className="mr-1.5 size-3.5" />
                     {downloadingQr ? "QR..." : `QR (${idsFilter.length})`}
                   </Button>
                 ) : null}
-                <Button type="button" variant="ghost" size="sm" onClick={clearSelectionFilter} className="rounded-full font-mono text-[10px] uppercase tracking-[0.06em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]">
+                <Button type="button" variant="ghost" size="sm" onClick={clearSelectionFilter} className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none">
                   Clear
                 </Button>
               </div>
@@ -2410,11 +2410,11 @@ export default function DataManagementListPage() {
                   size="sm"
                   disabled={page <= 1 || loading}
                   onClick={() => navigateToPage(page - 1)}
-                  className="rounded-full border-border/60 font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                  className="rounded-full border-border/60 text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                 >
                   {t("dataList.prev")}
                 </Button>
-                <span className="rounded-full border border-border/60 bg-muted/30 px-2.5 py-1 font-mono text-sm tabular-nums glass-inset">
+                <span className="rounded-full border border-border/60 bg-muted/30 px-2.5 py-1 font-mono text-sm tabular-nums">
                   {page} / {Math.max(1, Math.ceil(total / limit))}
                 </span>
                 <Button
@@ -2422,7 +2422,7 @@ export default function DataManagementListPage() {
                   size="sm"
                   disabled={loading || page * limit >= total}
                   onClick={() => navigateToPage(page + 1)}
-                  className="rounded-full border-border/60 font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                  className="rounded-full border-border/60 text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                 >
                   {t("dataList.next")}
                 </Button>

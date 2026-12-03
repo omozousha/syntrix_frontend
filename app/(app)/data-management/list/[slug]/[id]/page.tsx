@@ -2707,7 +2707,7 @@ if (!category) {
             {category.resource === "devices" ? (
               <div className="space-y-4">
                 {editable && isEditing ? (
-                  <Card className="rounded-2xl border border-border/60 bg-card p-4 sm:p-6 shadow-xs glass-inset">
+                  <Card className="rounded-2xl border border-border/60 bg-card p-4 sm:p-6 shadow-xs">
                     <CardHeader className="p-0 pb-4 border-b border-border/40">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
@@ -2907,7 +2907,7 @@ if (!category) {
             ) : category.resource === "pops" ? (
               <div className="space-y-4">
                 {editable && isEditing ? (
-                  <Card className="rounded-2xl border border-border/60 bg-card p-4 sm:p-6 shadow-xs glass-inset">
+                  <Card className="rounded-2xl border border-border/60 bg-card p-4 sm:p-6 shadow-xs">
                     <CardHeader className="p-0 pb-4 border-b border-border/40">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
@@ -2968,13 +2968,13 @@ if (!category) {
                       <TabsList className="mb-4 rounded-full border border-border/50 bg-muted/20 p-1 h-auto gap-1">
                         <TabsTrigger
                           value="overview"
-                          className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-[state=active]:bg-card data-[state=active]:shadow-xs px-4 py-1.5"
+                          className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none data-[state=active]:bg-card data-[state=active]:shadow-xs px-4 py-1.5"
                         >
                           {t("detailPage.ui.tabOverview")}
                         </TabsTrigger>
                         <TabsTrigger
                           value="rack"
-                          className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-[state=active]:bg-card data-[state=active]:shadow-xs px-4 py-1.5"
+                          className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none data-[state=active]:bg-card data-[state=active]:shadow-xs px-4 py-1.5"
                         >
                           {t("detailPage.ui.tabRackInventory")}
                         </TabsTrigger>
@@ -3144,7 +3144,7 @@ if (!category) {
             ) : category.resource === "customers" ? (
               <div className="space-y-4">
                 {editable && isEditing ? (
-                  <Card className="rounded-2xl border border-border/60 bg-card p-4 sm:p-6 shadow-xs glass-inset">
+                  <Card className="rounded-2xl border border-border/60 bg-card p-4 sm:p-6 shadow-xs">
                     <CardHeader className="p-0 pb-4 border-b border-border/40">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
@@ -3246,7 +3246,7 @@ if (!category) {
             ) : (
               /* Non-device forms (projects, routes) */
               <div className="rounded-[2rem] border border-border/40 bg-muted/10 p-2 sm:p-3 shadow-xs">
-                <Card className="rounded-[calc(2rem-0.5rem)] border-border/60 shadow-xs glass-inset">
+                <Card className="rounded-[calc(2rem-0.5rem)] border-border/60 shadow-xs">
                   <CardHeader>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <CardTitle>{t("detailPage.ui.categoryInfoTitle", { label: category.label })}</CardTitle>
@@ -3307,7 +3307,7 @@ if (!category) {
       <Dialog open={galleryOpen} onOpenChange={setGalleryOpen}>
         <DialogContent
           showCloseButton={false}
-          className="!w-[min(96vw,1200px)] !max-w-[min(96vw,1200px)] p-3 sm:p-4 rounded-2xl border-border/60 glass-inset"
+          className="!w-[min(96vw,1200px)] !max-w-[min(96vw,1200px)] p-3 sm:p-4 rounded-2xl border-border/60"
         >
           <DialogTitle className="sr-only">{t("detailPage.ui.galleryDialogTitle")}</DialogTitle>
           <DialogDescription className="sr-only">
@@ -3365,7 +3365,7 @@ if (!category) {
                     onClick={handlePrevImage}
                     aria-label={t("detailPage.ui.prevSlide")}
                     style={{ transform: "none", transition: "none" }}
-                    className="no-press pointer-events-auto flex size-9 sm:size-10 items-center justify-center rounded-full border border-border/80 bg-background/90 text-foreground shadow-md backdrop-blur-sm cursor-pointer hover:bg-muted select-none"
+                    className="no-press pointer-events-auto flex size-9 sm:size-10 items-center justify-center rounded-full border border-border/80 bg-background/90 text-foreground shadow-md  cursor-pointer hover:bg-muted select-none"
                   >
                     <ArrowLeft className="size-4 sm:size-5" />
                     <span className="sr-only">{t("detailPage.ui.prevSlide")}</span>
@@ -3375,7 +3375,7 @@ if (!category) {
                     onClick={handleNextImage}
                     aria-label={t("detailPage.ui.nextSlide")}
                     style={{ transform: "none", transition: "none" }}
-                    className="no-press pointer-events-auto flex size-9 sm:size-10 items-center justify-center rounded-full border border-border/80 bg-background/90 text-foreground shadow-md backdrop-blur-sm cursor-pointer hover:bg-muted select-none"
+                    className="no-press pointer-events-auto flex size-9 sm:size-10 items-center justify-center rounded-full border border-border/80 bg-background/90 text-foreground shadow-md  cursor-pointer hover:bg-muted select-none"
                   >
                     <ArrowRight className="size-4 sm:size-5" />
                     <span className="sr-only">{t("detailPage.ui.nextSlide")}</span>
