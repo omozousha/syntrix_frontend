@@ -73,7 +73,7 @@ export function DashboardMiniMap({
   const mapKey = `map:${markers.length}:${isDark ? "d" : "l"}`;
 
   return (
-    <Card className="min-w-0 overflow-hidden rounded-2xl border-border/60 shadow-xs glass-inset">
+    <Card className="min-w-0 overflow-hidden rounded-2xl border-border/60 shadow-xs">
       <CardHeader className="p-3 pb-2">
         <CardTitle className="text-base font-semibold tracking-tight">{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
@@ -85,8 +85,8 @@ export function DashboardMiniMap({
           <div
             className={
               isDark
-                ? "h-[240px] w-full relative [&_.leaflet-tile]:brightness-[0.6] [&_.leaflet-tile]:invert [&_.leaflet-tile]:contrast-[3] [&_.leaflet-tile]:hue-rotate-[200deg] [&_.leaflet-tile]:saturate-[0.3] bg-[#18181b]"
-                : "h-[240px] w-full relative bg-muted/20"
+                ? "relative h-[240px] w-full bg-card [&_.leaflet-tile]:brightness-[0.6] [&_.leaflet-tile]:invert [&_.leaflet-tile]:contrast-[3] [&_.leaflet-tile]:hue-rotate-[200deg] [&_.leaflet-tile]:saturate-[0.3]"
+                : "relative h-[240px] w-full bg-muted/20"
             }
           >
             <MapContainer
@@ -94,7 +94,7 @@ export function DashboardMiniMap({
               center={defaultCenter}
               zoom={defaultZoom}
               scrollWheelZoom={false}
-              style={{ height: "100%", width: "100%", background: isDark ? "#18181b" : "#f8fafc" }}
+              style={{ height: "100%", width: "100%", background: isDark ? "var(--card)" : "var(--muted)" }}
               attributionControl={false}
             >
               <FitBounds positions={positions} />

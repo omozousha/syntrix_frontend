@@ -343,34 +343,33 @@ function DashboardHeader({
   const copy = getRoleCopy(role, t);
   const regionOptions = regions ? [{ value: "__all__", label: t("dashboard.regionFilterPlaceholder") }, ...regions.map((r) => ({ value: r.id, label: r.label }))] : [];
   return (
-    <div className="rounded-[2rem] border border-border/40 bg-gradient-to-br from-muted/10 to-muted/5 p-2 shadow-[0_1px_3px_rgba(0,0,0,0.04)] dark:bg-gradient-to-br dark:from-white/[0.02] dark:to-transparent">
-      <div className="flex flex-col gap-3 rounded-[calc(2rem-0.5rem)] border border-border/60 bg-background/80 p-3.5 sm:p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-xl dark:bg-background/40 md:flex-row md:items-center md:justify-between">
-        <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <Badge variant="secondary" className="font-mono text-[9px] uppercase tracking-[0.18em]">{copy.badge}</Badge>
-            <Badge variant="outline" className="font-mono text-[9px] uppercase tracking-[0.18em]">{regionCount ? t("dashboard.regionScope", { count: regionCount }) : t("dashboard.globalScope")}</Badge>
-          </div>
-          <h2 className="text-xl sm:text-2xl font-semibold tracking-tight">{copy.title}</h2>
-          <p className="max-w-3xl text-xs sm:text-sm text-muted-foreground">{copy.description}</p>
+    <div className="rounded-2xl border border-border/60 bg-card p-3.5 shadow-xs sm:p-4 md:flex md:items-center md:justify-between md:gap-3">
+      <div className="space-y-1.5">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <Badge variant="secondary" className="text-xs font-medium">{copy.badge}</Badge>
+          <Badge variant="outline" className="text-xs font-medium">{regionCount ? t("dashboard.regionScope", { count: regionCount }) : t("dashboard.globalScope")}</Badge>
         </div>
-        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
-          <span className="hidden font-mono text-xs tabular-nums text-muted-foreground sm:inline">
-            {lastUpdated ? formatTimeAgo(lastUpdated, t) : ""}
-          </span>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            disabled={refreshing}
-            onClick={onRefresh}
-            className="h-9 px-2 text-xs"
-            aria-label={t("dashboard.refresh")}
-          >
-            {refreshing ? t("dashboard.refreshing") : "⟳"}
-          </Button>
+        <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">{copy.title}</h2>
+        <p className="max-w-3xl text-xs text-muted-foreground sm:text-sm">{copy.description}</p>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-2 sm:flex-nowrap md:mt-0">
+        <span className="hidden font-mono text-xs tabular-nums text-muted-foreground sm:inline">
+          {lastUpdated ? formatTimeAgo(lastUpdated, t) : ""}
+        </span>
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          disabled={refreshing}
+          onClick={onRefresh}
+          className="h-9 px-2 text-xs transition-colors duration-200 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transform-none"
+          aria-label={t("dashboard.refresh")}
+        >
+          {refreshing ? t("dashboard.refreshing") : "⟳"}
+        </Button>
           {regions && onRegionFilterChange && (role === "superadmin" || regions.length > 1) ? (
             <Select value={regionFilter || "__all__"} onValueChange={(v) => onRegionFilterChange(v === "__all__" ? "" : v)} disabled={refreshing || loading}>
-              <SelectTrigger className="h-9 w-full sm:w-[180px] text-xs sm:text-sm">
+              <SelectTrigger className="h-9 w-full text-xs sm:w-[180px] sm:text-sm">
                 <SelectValue placeholder={t("dashboard.regionFilterPlaceholder")} />
               </SelectTrigger>
               <SelectContent>
@@ -385,7 +384,6 @@ function DashboardHeader({
           </Button>
         </div>
       </div>
-    </div>
   );
 }
 
@@ -861,7 +859,7 @@ function RegionHealthCard({ data, loading }: { data: DashboardData; loading: boo
     { label: t("dashboard.regionHealth.portIssue"), value: portStats.problem },
   ];
   return (
-    <Card className="rounded-2xl border-border/60 shadow-xs glass-inset">
+    <Card className="rounded-2xl border-border/60 shadow-xs ">
       <CardHeader className="p-3 pb-2">
         <CardTitle className="flex items-center gap-2 text-base font-semibold tracking-tight">
           <Users className="size-4" />
@@ -872,7 +870,7 @@ function RegionHealthCard({ data, loading }: { data: DashboardData; loading: boo
       <CardContent className="grid grid-cols-2 gap-2 p-3 pt-0">
         {rows.map((row) => (
           <div key={row.label} className="rounded-lg border border-border/60 bg-background p-3 shadow-2xs">
-            <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">{row.label}</p>
+            <p className="text-xs font-medium text-muted-foreground">{row.label}</p>
             {loading ? <Skeleton className="mt-2 h-6 w-14" /> : <p className="mt-1 font-mono text-xl font-semibold tabular-nums">{row.value}</p>}
           </div>
         ))}
@@ -885,7 +883,7 @@ function ValidationProgressCard({ odpStats, loading }: { odpStats: { total: numb
   const { t } = useTranslate();
   const percent = odpStats.total ? Math.round((odpStats.validated / odpStats.total) * 100) : 0;
   return (
-    <Card className="rounded-2xl border-border/60 shadow-xs glass-inset">
+    <Card className="rounded-2xl border-border/60 shadow-xs ">
       <CardHeader className="p-3 pb-2">
         <CardTitle className="text-base font-semibold tracking-tight">{t("dashboard.odpValidationProgress.title")}</CardTitle>
         <CardDescription>{t("dashboard.odpValidationProgress.description")}</CardDescription>
@@ -898,12 +896,12 @@ function ValidationProgressCard({ odpStats, loading }: { odpStats: { total: numb
                 <p className="font-mono text-3xl font-semibold tabular-nums">{percent}%</p>
                 <p className="text-xs text-muted-foreground">{t("dashboard.odpValidationProgress.validated", { validated: odpStats.validated, total: odpStats.total })}</p>
               </div>
-              <Badge variant={percent >= 80 ? "secondary" : "outline"} className="font-mono text-[9px] uppercase tracking-[0.15em]">
+              <Badge variant={percent >= 80 ? "secondary" : "outline"} className="text-xs font-medium">
                 {percent >= 80 ? t("dashboard.odpValidationProgress.healthy") : t("dashboard.odpValidationProgress.needsWork")}
               </Badge>
             </div>
             <div className="h-2 overflow-hidden rounded-full bg-muted">
-              <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${percent}%` }} />
+              <div className="h-full rounded-full bg-primary" style={{ width: `${percent}%` }} />
             </div>
           </>
         )}

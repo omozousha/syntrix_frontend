@@ -35,7 +35,7 @@ export function DashboardTrendLine({
   };
 
   return (
-    <Card className="min-w-0 rounded-2xl border-border/60 shadow-xs glass-inset">
+    <Card className="min-w-0 rounded-2xl border-border/60 shadow-xs">
       <CardHeader className="p-3 pb-2">
         <CardTitle className="text-base font-semibold tracking-tight">{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
