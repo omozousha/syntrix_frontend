@@ -3799,7 +3799,7 @@ const id = {
   "login.showPassword": "Tampilkan password",
   "login.submitting": "Memproses...",
   "login.submit": "Login",
-      "login.footerHint": "Gunakan akun admin untuk masuk ke workspace Syntrix. Lupa password? Hubungi tim Asset Inventory. Akun validator akan diarahkan ke aplikasi Syntrix-One.",
+      "login.footerHint": "Lupa password? Hubungi tim Asset Inventory. Akun validator akan diarahkan ke aplikasi Syntrix-One.",
   "login.acknowledge": "Mengerti",
   // Batch Y — Field Public QR Portal & Access Denied
   "fieldQr.notFoundOrArchived": "Informasi rinci perangkat tidak ditemukan atau telah diarsipkan.",
@@ -8056,7 +8056,7 @@ const en: Messages = {
   "login.showPassword": "Show password",
   "login.submitting": "Signing in...",
   "login.submit": "Sign In",
-      "login.footerHint": "Use an admin account to access the Syntrix workspace. Forgot your password? Contact the Asset Inventory team. Validator accounts will be redirected to the Syntrix-One app.",
+      "login.footerHint": "Forgot your password? Contact the Asset Inventory team. Validator accounts will be redirected to the Syntrix-One app.",
   "login.acknowledge": "Got it",
   // Batch Y — Field Public QR Portal & Access Denied
   "fieldQr.notFoundOrArchived": "Detailed device information was not found or has been archived.",
