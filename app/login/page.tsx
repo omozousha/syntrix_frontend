@@ -5,7 +5,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff, LockKeyhole, Network, Radar, ShieldCheck } from "lucide-react";
 import { AppLoading, ButtonLoader } from "@/components/app-loading-new";
 import { ResponseDialog } from "@/components/response-dialog";
-import { apiFetch } from "@/lib/api";
 import { clearStoredToken, fetchCurrentUser, getStoredToken, loginWithPassword, storeSessionTokens } from "@/lib/session";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -28,7 +27,6 @@ export default function LoginPage() {
   const [statusType, setStatusType] = useState<"default" | "destructive" | "success">("default");
   const [statusDialogOpen, setStatusDialogOpen] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [resetLoading, setResetLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [isCheckingSession, setIsCheckingSession] = useState(true);
   const [inlineError, setInlineError] = useState<string | null>(null);
@@ -103,37 +101,6 @@ export default function LoginPage() {
       setInlineError((error as Error).message);
     } finally {
       setLoading(false);
-    }
-  }
-
-  async function onResetPassword() {
-    if (!email.trim()) {
-      setStatusType("destructive");
-      setStatusTitle(t("login.emailRequiredTitle"));
-      setStatus(t("login.emailRequiredDesc"));
-      setStatusDialogOpen(true);
-      return;
-    }
-
-    setResetLoading(true);
-    setStatusDialogOpen(true);
-    setStatusTitle(t("login.sendingResetTitle"));
-    setStatusType("default");
-    setStatus(t("login.sendingResetDesc"));
-    try {
-      await apiFetch("/auth/reset-password", {
-        method: "POST",
-        body: JSON.stringify({ email: email.trim() }),
-      });
-      setStatusTitle(t("login.resetSentTitle"));
-      setStatusType("success");
-      setStatus(t("login.resetSentDesc"));
-    } catch (error) {
-      setStatusTitle(t("login.resetFailedTitle"));
-      setStatusType("destructive");
-      setStatus(t("login.resetFailedDesc", { error: (error as Error).message }));
-    } finally {
-      setResetLoading(false);
     }
   }
 
@@ -267,7 +234,7 @@ export default function LoginPage() {
                         <FieldDescription className="text-destructive">{inlineError}</FieldDescription>
                       ) : null}
 
-                      <div className="space-y-2 pt-1">
+                      <div className="pt-1">
                         <Button
                           type="submit"
                           disabled={loading}
@@ -275,17 +242,6 @@ export default function LoginPage() {
                         >
                           {loading ? <ButtonLoader className="mr-2" /> : null}
                           {loading ? t("login.submitting") : t("login.submit")}
-                        </Button>
-
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          onClick={() => void onResetPassword()}
-                          disabled={resetLoading}
-                          className="h-10 w-full rounded-lg text-xs text-muted-foreground transition-[color,background-color] duration-200 ease-out hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transform-none"
-                        >
-                          {resetLoading ? <ButtonLoader className="mr-2" /> : null}
-                          {resetLoading ? t("login.sendingReset") : t("login.resetPassword")}
                         </Button>
                       </div>
                     </FieldGroup>
@@ -308,11 +264,11 @@ export default function LoginPage() {
         title={statusTitle}
         description={status}
         variant={statusType === "destructive" ? "error" : statusType === "success" ? "success" : "info"}
-        loading={loading || resetLoading}
-        showAction={!loading && !resetLoading}
+        loading={loading}
+        showAction={!loading}
         actionLabel={t("login.acknowledge")}
         onOpenChange={(open) => {
-          if (loading || resetLoading) return;
+          if (loading) return;
           setStatusDialogOpen(open);
         }}
         onAction={() => setStatusDialogOpen(false)}
