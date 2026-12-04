@@ -78,7 +78,7 @@ export function OdcDeviceCreate({
         onChange={onChange}
       />
 
-      <div className="col-span-full text-[11px] font-semibold uppercase tracking-wide text-muted-foreground rounded-md border bg-muted/40 px-3 py-1.5">
+      <div className="col-span-full text-[11px] font-semibold text-muted-foreground rounded-md border bg-muted/40 px-3 py-1.5">
         {t("createForm.odcSpecsSection")}
       </div>
 
@@ -119,7 +119,7 @@ export function OdcDeviceCreate({
         />
       </div>
 
-      <div className="col-span-full text-[11px] font-semibold uppercase tracking-wide text-muted-foreground rounded-md border bg-muted/40 px-3 py-1.5">
+      <div className="col-span-full text-[11px] font-semibold text-muted-foreground rounded-md border bg-muted/40 px-3 py-1.5">
         {t("createForm.deviceVendorSection")}
       </div>
 

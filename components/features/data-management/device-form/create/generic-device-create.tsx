@@ -115,7 +115,7 @@ export function GenericDeviceCreate({
       {/* ── SPESIFIKASI KHUSUS: OLT (Optical Line Terminal) ── */}
       {dtk === "OLT" ? (
         <>
-          <div className="col-span-full text-[11px] font-semibold uppercase tracking-wide text-muted-foreground rounded-md border bg-muted/40 px-3 py-1.5">
+          <div className="col-span-full text-[11px] font-semibold text-muted-foreground rounded-md border bg-muted/40 px-3 py-1.5">
             {t("createForm.oltSpecsSection")}
           </div>
 
@@ -164,7 +164,7 @@ export function GenericDeviceCreate({
       {/* ── SPESIFIKASI KHUSUS: OTB (Optical Termination Box) ── */}
       {dtk === "OTB" ? (
         <>
-          <div className="col-span-full text-[11px] font-semibold uppercase tracking-wide text-muted-foreground rounded-md border bg-muted/40 px-3 py-1.5">
+          <div className="col-span-full text-[11px] font-semibold text-muted-foreground rounded-md border bg-muted/40 px-3 py-1.5">
             {t("createForm.otbSpecsSection")}
           </div>
 
@@ -210,7 +210,7 @@ export function GenericDeviceCreate({
       {/* ── SPESIFIKASI KHUSUS: JC (Joint Closure) ── */}
       {dtk === "JC" ? (
         <>
-          <div className="col-span-full text-[11px] font-semibold uppercase tracking-wide text-muted-foreground rounded-md border bg-muted/40 px-3 py-1.5">
+          <div className="col-span-full text-[11px] font-semibold text-muted-foreground rounded-md border bg-muted/40 px-3 py-1.5">
             {t("createForm.jcSpecsSection")}
           </div>
 
@@ -269,7 +269,7 @@ export function GenericDeviceCreate({
 
       {/* ── HARDWARE CATALOG (Brand, Model, Serial Number) ── */}
       {!isMinimal && (
-        <div className="col-span-full text-[11px] font-semibold uppercase tracking-wide text-muted-foreground rounded-md border bg-muted/40 px-3 py-1.5">
+        <div className="col-span-full text-[11px] font-semibold text-muted-foreground rounded-md border bg-muted/40 px-3 py-1.5">
           {t("createForm.deviceVendorSection")}
         </div>
       )}

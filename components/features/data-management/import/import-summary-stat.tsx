@@ -34,7 +34,7 @@ export function ImportSummaryStat({
           borderColor: "var(--border)",
         }}
       >
-        <span className="text-xs uppercase tracking-wider text-muted-foreground">
+        <span className="text-xs r text-muted-foreground">
           {label}
         </span>
         <div className="flex items-baseline gap-2 flex-wrap">

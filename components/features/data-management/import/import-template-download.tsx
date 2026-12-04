@@ -173,7 +173,7 @@ export function ImportTemplateDownload({
 
   return (
     <div className="space-y-2">
-      <Label className="text-xs uppercase tracking-wide text-muted-foreground">
+      <Label className="text-xs text-muted-foreground">
         {t("import.template.title")}
       </Label>
       <div className="flex flex-wrap items-center gap-2">

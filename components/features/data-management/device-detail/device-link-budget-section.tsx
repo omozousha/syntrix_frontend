@@ -356,7 +356,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
     <Card className="border-visible bg-card text-card-foreground shadow-none">
       <CardHeader className="flex flex-row items-center justify-between border-b border-visible px-4 py-3">
         <div className="space-y-0.5">
-          <CardTitle className="font-sans text-sm font-semibold uppercase tracking-wider flex items-center gap-1.5">
+          <CardTitle className="font-sans text-sm font-semibold r flex items-center gap-1.5">
             <Calculator className="size-4 text-text-secondary" />
             Link Budget & Optical Power
           </CardTitle>
@@ -369,7 +369,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
             variant="outline"
             size="xs"
             onClick={() => setIsEditing(true)}
-            className="font-mono text-[11px] uppercase tracking-wide border-visible hover:bg-surface-raised"
+            className="font-mono text-[11px] border-visible hover:bg-surface-raised"
           >
             <Edit3 className="mr-1 size-3" /> {t("linkBudget.editButton")}
           </Button>
@@ -382,7 +382,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
           <div className="border border-red-500 bg-red-500/10 p-3 text-xs font-mono text-red-500 flex items-start gap-2 rounded-none">
             <AlertTriangle className="size-4 shrink-0 mt-0.5" />
             <div>
-              <p className="font-semibold uppercase tracking-wider text-[10px]">[ERROR]</p>
+              <p className="font-semibold r text-[10px]">[ERROR]</p>
               <p className="mt-0.5 leading-relaxed">{error}</p>
             </div>
           </div>
@@ -391,7 +391,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
           <div className="border border-success bg-success/10 p-3 text-xs font-mono text-success flex items-start gap-2 rounded-none">
             <CheckCircle2 className="size-4 shrink-0 mt-0.5" />
             <div>
-              <p className="font-semibold uppercase tracking-wider text-[10px]">[SUCCESS]</p>
+              <p className="font-semibold r text-[10px]">[SUCCESS]</p>
               <p className="mt-0.5 leading-relaxed">{success}</p>
             </div>
           </div>
@@ -400,7 +400,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
         {/* Warnings Display */}
         {estimate?.warnings && estimate.warnings.length > 0 && !isEditing && (
           <div className="space-y-1.5">
-            <p className="font-mono text-[10px] text-text-secondary uppercase tracking-wider">[STATUS PERINGATAN]</p>
+            <p className="font-mono text-[10px] text-text-secondary r">[STATUS PERINGATAN]</p>
             <div className="space-y-1">
               {estimate.warnings.map((w, idx) => (
                 <div
@@ -432,7 +432,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-3">
                 <div className="border border-visible p-3 rounded-none bg-surface/50">
-                  <span className="font-mono text-[10px] text-text-secondary uppercase tracking-wider block">GPON Class</span>
+                  <span className="font-mono text-[10px] text-text-secondary r block">GPON Class</span>
                   <span className="font-sans font-bold text-sm text-text-primary block mt-0.5">
                     Class {estimate.gpon_class === "C_plus" ? "C+" : "B+"}
                   </span>
@@ -443,7 +443,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
 
                 <div className="grid grid-cols-2 gap-2">
                   <div className="border border-visible p-3 rounded-none bg-surface/50">
-                    <span className="font-mono text-[10px] text-text-secondary uppercase tracking-wider block">Calculated Loss</span>
+                    <span className="font-mono text-[10px] text-text-secondary r block">Calculated Loss</span>
                     <span className="font-mono font-bold text-lg text-text-primary block mt-0.5">
                       {estimate.calculated_loss_db != null ? `${safeToFixed(estimate.calculated_loss_db, 2)} dB` : "-"}
                     </span>
@@ -453,7 +453,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
                   </div>
 
                   <div className="border border-visible p-3 rounded-none bg-surface/50">
-                    <span className="font-mono text-[10px] text-text-secondary uppercase tracking-wider block">Measured Loss</span>
+                    <span className="font-mono text-[10px] text-text-secondary r block">Measured Loss</span>
                     <span className={`font-mono font-bold text-lg block mt-0.5 ${
                       estimate.measured_loss_db != null 
                         ? (estimate.calculated_loss_db != null && Math.abs(Number(estimate.measured_loss_db) - Number(estimate.calculated_loss_db)) >= 3.0
@@ -473,14 +473,14 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
 
                 <div className="grid grid-cols-2 gap-2">
                   <div className="border border-visible p-3 rounded-none bg-surface/50">
-                    <span className="font-mono text-[10px] text-text-secondary uppercase tracking-wider block">ONT Rx Power</span>
+                    <span className="font-mono text-[10px] text-text-secondary r block">ONT Rx Power</span>
                     <span className="font-mono font-semibold text-sm text-text-primary block mt-0.5">
                       {estimate.ont_rx_power_dbm != null ? `${safeToFixed(estimate.ont_rx_power_dbm, 2)} dBm` : "-"}
                     </span>
                   </div>
 
                   <div className="border border-visible p-3 rounded-none bg-surface/50">
-                    <span className="font-mono text-[10px] text-text-secondary uppercase tracking-wider block">OLT Tx Power</span>
+                    <span className="font-mono text-[10px] text-text-secondary r block">OLT Tx Power</span>
                     <span className="font-mono font-semibold text-sm text-text-primary block mt-0.5">
                       {estimate.olt_tx_power_dbm != null ? `${safeToFixed(estimate.olt_tx_power_dbm, 2)} dBm` : "-"}
                     </span>
@@ -491,7 +491,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
               <div className="space-y-3">
                 <div className="border border-visible p-3 rounded-none bg-surface/50 space-y-2">
                   <div>
-                    <span className="font-mono text-[10px] text-text-secondary uppercase tracking-wider block">{t("linkBudget.measurementMethod")}</span>
+                    <span className="font-mono text-[10px] text-text-secondary r block">{t("linkBudget.measurementMethod")}</span>
                     <span className="font-sans text-xs text-text-primary font-medium block mt-0.5">
                       {estimate.measurement_method === "otdr" && t("linkBudget.methodOtdr")}
                       {estimate.measurement_method === "power_meter" && t("linkBudget.methodOpm")}
@@ -501,14 +501,14 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
                     </span>
                   </div>
                   <div>
-                    <span className="font-mono text-[10px] text-text-secondary uppercase tracking-wider block">{t("linkBudget.measurementDate")}</span>
+                    <span className="font-mono text-[10px] text-text-secondary r block">{t("linkBudget.measurementDate")}</span>
                     <span className="font-mono text-xs text-text-primary block mt-0.5">
                       {estimate.measurement_date || "-"}
                     </span>
                   </div>
                   {estimate.evidence_attachment_id && (
                     <div>
-                      <span className="font-mono text-[10px] text-text-secondary uppercase tracking-wider block">{t("linkBudget.evidenceFile")}</span>
+                      <span className="font-mono text-[10px] text-text-secondary r block">{t("linkBudget.evidenceFile")}</span>
                       <span className="text-xs text-interactive flex items-center gap-1 mt-0.5">
                         <FileText className="size-3.5" />
                         ID Attachment: {estimate.evidence_attachment_id.substring(0, 8)}...
@@ -518,7 +518,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
                 </div>
 
                 <div className="border border-visible p-3 rounded-none bg-surface/50">
-                  <span className="font-mono text-[10px] text-text-secondary uppercase tracking-wider block">{t("linkBudget.techNotes")}</span>
+                  <span className="font-mono text-[10px] text-text-secondary r block">{t("linkBudget.techNotes")}</span>
                   <p className="font-sans text-xs text-text-primary block mt-1 leading-relaxed whitespace-pre-wrap">
                     {estimate.notes || t("linkBudget.noNotes")}
                   </p>
@@ -543,7 +543,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
           /* Editing Form & Calculator */
           <form onSubmit={handleSave} className="space-y-4">
             <div className="flex justify-between items-center pb-2 border-b border-visible">
-              <span className="font-mono text-xs text-text-primary uppercase tracking-wide">{t("linkBudget.formTitle")}</span>
+              <span className="font-mono text-xs text-text-primary ">{t("linkBudget.formTitle")}</span>
               <Button
                 type="button"
                 variant="ghost"
@@ -552,7 +552,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
                   setIsEditing(false);
                   setIsCalculatorOpen(false);
                 }}
-                className="font-mono text-[11px] uppercase tracking-wide hover:bg-surface-raised"
+                className="font-mono text-[11px] hover:bg-surface-raised"
               >
                 <X className="mr-1 size-3" /> {t("linkBudget.cancel")}
               </Button>
@@ -561,7 +561,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
             {/* Config & Targets */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div className="space-y-1.5">
-                <Label htmlFor="gponClass" className="font-mono text-[10px] text-text-secondary uppercase tracking-wider">GPON Wavelength Class</Label>
+                <Label htmlFor="gponClass" className="font-mono text-[10px] text-text-secondary r">GPON Wavelength Class</Label>
                 <Select
                   value={gponClass}
                   onValueChange={(val: "B_plus" | "C_plus") => setGponClass(val)}
@@ -577,7 +577,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="calculatedLoss" className="font-mono text-[10px] text-text-secondary uppercase tracking-wider">Calculated Loss (dB)</Label>
+                <Label htmlFor="calculatedLoss" className="font-mono text-[10px] text-text-secondary r">Calculated Loss (dB)</Label>
                 <div className="flex gap-1.5">
                   <Input
                     id="calculatedLoss"
@@ -600,7 +600,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="engineeringMargin" className="font-mono text-[10px] text-text-secondary uppercase tracking-wider">Engineering Margin (dB)</Label>
+                <Label htmlFor="engineeringMargin" className="font-mono text-[10px] text-text-secondary r">Engineering Margin (dB)</Label>
                 <Input
                   id="engineeringMargin"
                   type="number"
@@ -625,7 +625,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="splitterRatios" className="font-mono text-[10px] text-text-secondary uppercase tracking-wider">
+                  <Label htmlFor="splitterRatios" className="font-mono text-[10px] text-text-secondary r">
                     {t("linkBudget.splitterRatios")}
                   </Label>
                   <Input
@@ -642,7 +642,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
 
                 <div className="space-y-2">
                   <div className="flex justify-between items-center">
-                    <Label className="font-mono text-[10px] text-text-secondary uppercase tracking-wider">{t("linkBudget.fiberSegments")}</Label>
+                    <Label className="font-mono text-[10px] text-text-secondary r">{t("linkBudget.fiberSegments")}</Label>
                     <Button
                       type="button"
                       variant="outline"
@@ -714,7 +714,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
                     type="button"
                     onClick={runCalculation}
                     disabled={calculating}
-                    className="font-mono text-xs uppercase tracking-wider rounded-none bg-primary text-primary-foreground hover:bg-primary/90"
+                    className="font-mono text-xs r rounded-none bg-primary text-primary-foreground hover:bg-primary/90"
                   >
                     {calculating ? t("linkBudget.calculating") : t("linkBudget.calculateLoss")}
                   </Button>
@@ -722,7 +722,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
 
                 {calcResult && (
                   <div className="border border-visible p-3 bg-surface font-mono text-xs space-y-2 rounded-none">
-                    <p className="font-bold text-[10px] text-text-secondary uppercase tracking-wider">[{t("linkBudget.breakdownTitle")}]</p>
+                    <p className="font-bold text-[10px] text-text-secondary r">[{t("linkBudget.breakdownTitle")}]</p>
                     <div className="grid grid-cols-2 gap-2 text-[11px] leading-normal text-text-primary">
                       <div>{t("linkBudget.splitterLoss")}: {calcResult.splitter_loss_db} dB</div>
                       <div>{t("linkBudget.fiberLoss")}: {calcResult.fiber_loss_db} dB</div>
@@ -758,7 +758,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-3">
                   <div className="space-y-1.5">
-                    <Label htmlFor="measuredLoss" className="font-mono text-[10px] text-text-secondary uppercase tracking-wider">Measured Loss (dB)</Label>
+                    <Label htmlFor="measuredLoss" className="font-mono text-[10px] text-text-secondary r">Measured Loss (dB)</Label>
                     <Input
                       id="measuredLoss"
                       type="number"
@@ -771,7 +771,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label htmlFor="ontRxPower" className="font-mono text-[10px] text-text-secondary uppercase tracking-wider">ONT Rx Power (dBm)</Label>
+                    <Label htmlFor="ontRxPower" className="font-mono text-[10px] text-text-secondary r">ONT Rx Power (dBm)</Label>
                     <Input
                       id="ontRxPower"
                       type="number"
@@ -784,7 +784,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label htmlFor="oltTxPower" className="font-mono text-[10px] text-text-secondary uppercase tracking-wider">OLT Tx Power (dBm)</Label>
+                    <Label htmlFor="oltTxPower" className="font-mono text-[10px] text-text-secondary r">OLT Tx Power (dBm)</Label>
                     <Input
                       id="oltTxPower"
                       type="number"
@@ -799,7 +799,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
 
                 <div className="space-y-3">
                   <div className="space-y-1.5">
-                    <Label htmlFor="measurementMethod" className="font-mono text-[10px] text-text-secondary uppercase tracking-wider">{t("linkBudget.measurementMethod")}</Label>
+                    <Label htmlFor="measurementMethod" className="font-mono text-[10px] text-text-secondary r">{t("linkBudget.measurementMethod")}</Label>
                     <Select
                       value={measurementMethod}
                       onValueChange={(val: "otdr" | "power_meter" | "manual" | "estimate") => setMeasurementMethod(val)}
@@ -817,7 +817,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label htmlFor="measurementDate" className="font-mono text-[10px] text-text-secondary uppercase tracking-wider">{t("linkBudget.measurementDate")}</Label>
+                    <Label htmlFor="measurementDate" className="font-mono text-[10px] text-text-secondary r">{t("linkBudget.measurementDate")}</Label>
                     <Input
                       id="measurementDate"
                       type="date"
@@ -828,7 +828,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label className="font-mono text-[10px] text-text-secondary uppercase tracking-wider block">{t("linkBudget.measurementEvidence")}</Label>
+                    <Label className="font-mono text-[10px] text-text-secondary r block">{t("linkBudget.measurementEvidence")}</Label>
                     <div className="flex gap-2 items-center">
                       <Input
                         type="file"
@@ -840,7 +840,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
                       />
                       <Label
                         htmlFor="evidence-file-upload"
-                        className="font-mono text-xs uppercase tracking-wide px-3 py-2 border border-visible bg-surface hover:bg-surface-raised cursor-pointer flex items-center gap-1.5 rounded-none shrink-0"
+                        className="font-mono text-xs px-3 py-2 border border-visible bg-surface hover:bg-surface-raised cursor-pointer flex items-center gap-1.5 rounded-none shrink-0"
                       >
                         <Upload className="size-3.5 text-text-secondary" />
                         {uploadingFile ? t("linkBudget.uploading") : t("linkBudget.uploadEvidence")}
@@ -854,7 +854,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
               </div>
 
               <div className="space-y-1.5 mt-2">
-                <Label htmlFor="notes" className="font-mono text-[10px] text-text-secondary uppercase tracking-wider">{t("linkBudget.fieldNotes")}</Label>
+                <Label htmlFor="notes" className="font-mono text-[10px] text-text-secondary r">{t("linkBudget.fieldNotes")}</Label>
                 <Textarea
                   id="notes"
                   placeholder={t("linkBudget.notesPlaceholder")}
@@ -873,14 +873,14 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
                   setIsEditing(false);
                   setIsCalculatorOpen(false);
                 }}
-                className="font-mono text-xs uppercase tracking-wider border-visible rounded-none hover:bg-surface-raised"
+                className="font-mono text-xs r border-visible rounded-none hover:bg-surface-raised"
               >
                 {t("linkBudget.cancel")}
               </Button>
               <Button
                 type="submit"
                 disabled={saving}
-                className="font-mono text-xs uppercase tracking-wider rounded-none bg-primary text-primary-foreground hover:bg-primary/90"
+                className="font-mono text-xs r rounded-none bg-primary text-primary-foreground hover:bg-primary/90"
               >
                 <Save className="mr-1.5 size-3.5" />
                 {saving ? t("linkBudget.saving") : t("linkBudget.saveEstimate")}

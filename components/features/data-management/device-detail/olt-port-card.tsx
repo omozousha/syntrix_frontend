@@ -76,7 +76,7 @@ export function OltPortCard({
       {/* Status label - bottom */}
       <span
         className={cn(
-          "text-[8px] leading-tight uppercase tracking-wide",
+          "text-[8px] leading-tight ",
           statusLabel === "up" && "text-emerald-600",
           statusLabel === "down" && "text-rose-600",
           statusLabel === "disabled" && "text-slate-500",

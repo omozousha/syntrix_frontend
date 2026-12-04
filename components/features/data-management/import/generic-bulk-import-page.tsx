@@ -603,7 +603,7 @@ export function GenericBulkImportPage({ config }: Props) {
                   onClick={() => !isLocked && handleStepChange(s.value)}
                   disabled={isLocked}
                   aria-current={isActive ? "step" : undefined}
-                  className={`flex items-center justify-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium font-mono uppercase tracking-wider transition-[color,background-color,border-color,box-shadow] ${
+                  className={`flex items-center justify-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium font-mono r transition-[color,background-color,border-color,box-shadow] ${
                     isActive
                       ? "bg-primary text-primary-foreground shadow-sm"
                       : isCompleted
@@ -641,7 +641,7 @@ export function GenericBulkImportPage({ config }: Props) {
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="rounded-lg border border-border p-4 bg-muted/10 space-y-4">
-              <h4 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground font-mono">
+              <h4 className="text-sm font-semibold r text-muted-foreground font-mono">
                 {t("import.page.columnList", { count: templateColumns.length })}
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-mono">
@@ -697,7 +697,7 @@ export function GenericBulkImportPage({ config }: Props) {
                 onDrop={handleDrop}
               >
                 <Upload className="size-10 text-muted-foreground mb-4" />
-                <h3 className="text-sm font-semibold uppercase tracking-wider font-mono">{t("import.page.dragDrop")}</h3>
+                <h3 className="text-sm font-semibold r font-mono">{t("import.page.dragDrop")}</h3>
                 <p className="text-xs text-muted-foreground mt-1 mb-4">
                   {t("import.page.dragDropHint")}
                 </p>
@@ -742,7 +742,7 @@ export function GenericBulkImportPage({ config }: Props) {
             )}
 
             <div className="rounded-lg border border-border p-4 bg-muted/5 space-y-2">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground font-mono">
+              <h4 className="text-xs font-semibold r text-muted-foreground font-mono">
                 {t("import.page.checklist", { entity: successEntityLabel })}
               </h4>
               <ul className="text-xs space-y-1 text-muted-foreground">
@@ -917,7 +917,7 @@ export function GenericBulkImportPage({ config }: Props) {
           {applyState === "idle" && (
             <div className="space-y-4 py-2">
               <div className="rounded-lg border border-border p-3 bg-muted/10 space-y-2.5 text-xs font-mono">
-                <h3 className="font-semibold uppercase tracking-wider text-muted-foreground">{t("import.page.dialog.summaryTitle")}</h3>
+                <h3 className="font-semibold r text-muted-foreground">{t("import.page.dialog.summaryTitle")}</h3>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <span className="text-muted-foreground">{t("import.page.dialog.fileName")}</span>
@@ -960,7 +960,7 @@ export function GenericBulkImportPage({ config }: Props) {
                 <div className="p-2.5 bg-blue-500/10 rounded-full animate-pulse">
                   <Loader2 className="size-6 text-blue-500 animate-spin" />
                 </div>
-                <p className="text-sm font-semibold uppercase tracking-wider font-mono text-blue-600">{t("import.page.dialog.saving")}</p>
+                <p className="text-sm font-semibold r font-mono text-blue-600">{t("import.page.dialog.saving")}</p>
               </div>
               <div className="rounded-lg border border-border p-3 bg-muted/10 space-y-2.5 font-mono text-xs">
                 <Skeleton className="h-3.5 w-40 rounded" />
@@ -979,13 +979,13 @@ export function GenericBulkImportPage({ config }: Props) {
                 <div className="p-2.5 bg-green-500/10 text-green-500 rounded-full">
                   <CheckCircle2 className="size-6" />
                 </div>
-                <h3 className="text-sm font-semibold text-green-600 uppercase tracking-wider font-mono">
+                <h3 className="text-sm font-semibold text-green-600 r font-mono">
                   {t("import.page.dialog.completeTitle")}
                 </h3>
               </div>
 
               <div className="rounded-lg border border-border p-3 bg-muted/10 space-y-2.5 font-mono text-xs">
-                <h4 className="font-semibold uppercase tracking-wider text-muted-foreground">{t("import.page.dialog.executionTitle")}</h4>
+                <h4 className="font-semibold r text-muted-foreground">{t("import.page.dialog.executionTitle")}</h4>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <span className="text-muted-foreground">{t("import.page.dialog.successCount")}</span>
@@ -1000,7 +1000,7 @@ export function GenericBulkImportPage({ config }: Props) {
 
               {importResult.errors.length > 0 && (
                 <div className="space-y-1.5">
-                  <Label className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground font-mono">
+                  <Label className="text-[10px] font-semibold r text-muted-foreground font-mono">
                     {t("import.page.dialog.errorListTitle", { count: importResult.errors.length })}
                   </Label>
                   <div className="border border-border rounded-md bg-card max-h-[140px] overflow-y-auto p-2.5 space-y-2 font-mono text-[10px]">
@@ -1064,7 +1064,7 @@ export function GenericBulkImportPage({ config }: Props) {
                     setApplyState("idle");
                     setImportResult(null);
                   }}
-                  className="w-full sm:flex-1 font-mono text-xs uppercase tracking-wider"
+                  className="w-full sm:flex-1 font-mono text-xs r"
                 >
                   {t("import.page.dialog.newImport")}
                 </Button>
@@ -1074,7 +1074,7 @@ export function GenericBulkImportPage({ config }: Props) {
                     setApplyDialogOpen(false);
                     router.push(`/data-management/list/${deviceTypeKey?.toLowerCase() || entityType}`);
                   }}
-                  className="w-full sm:flex-1 font-mono text-xs uppercase tracking-wider"
+                  className="w-full sm:flex-1 font-mono text-xs r"
                 >
                   {t("import.page.dialog.viewList", { entity: successEntityLabel })}
                 </Button>

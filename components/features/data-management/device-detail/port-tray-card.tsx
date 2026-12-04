@@ -119,7 +119,7 @@ export function PortTrayCard({
       {/* Status label */}
       <span
         className={cn(
-          "text-[8px] leading-tight uppercase tracking-wide",
+          "text-[8px] leading-tight ",
           status === "used" && "text-emerald-600",
           status === "reserved" && "text-amber-600",
           status === "down" && "text-rose-600",

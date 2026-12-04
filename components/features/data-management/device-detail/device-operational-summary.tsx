@@ -35,7 +35,7 @@ export function DeviceOperationalSummary({
         <InfoField label="POP" value={display.pop} />
         <InfoField label="Installation Date" value={formatDate(display.installationDate)} />
         <div className="rounded-xl border bg-card p-3 text-card-foreground shadow-xs xl:col-span-2">
-          <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Validation Status</p>
+          <p className="text-[11px] font-medium text-muted-foreground">Validation Status</p>
           <Badge variant="outline" className={`mt-1 ${validationUi.className}`}>
             {validationUi.label}
           </Badge>

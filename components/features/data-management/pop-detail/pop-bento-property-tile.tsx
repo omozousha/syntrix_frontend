@@ -106,7 +106,7 @@ export function PopBentoPropertyTile({ property }: PopBentoPropertyTileProps) {
 
           <Badge
             variant="outline"
-            className={`font-mono text-[10px] uppercase tracking-wide rounded-full px-2.5 py-0.5 ${
+            className={`font-mono text-[10px] rounded-full px-2.5 py-0.5 ${
               isOwned
                 ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                 : leaseStatus?.tone === "expired"

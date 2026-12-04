@@ -145,7 +145,7 @@ export function CustomerBentoHeroTile({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1">
           {/* POP */}
           <div className="flex flex-col justify-between rounded-xl border border-border/40 bg-muted/10 p-2.5">
-            <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-mono uppercase tracking-wider">
+            <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-mono r">
               <Building2 className="size-3" />
               <span>{t("detailPage.customer.popGateway")}</span>
             </div>
@@ -167,7 +167,7 @@ export function CustomerBentoHeroTile({
 
           {/* Project */}
           <div className="flex flex-col justify-between rounded-xl border border-border/40 bg-muted/10 p-2.5">
-            <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-mono uppercase tracking-wider">
+            <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-mono r">
               <FolderKanban className="size-3" />
               <span>{t("detailPage.customer.projectLabel")}</span>
             </div>
@@ -189,7 +189,7 @@ export function CustomerBentoHeroTile({
 
           {/* Tanggal Instalasi */}
           <div className="flex flex-col justify-between rounded-xl border border-border/40 bg-muted/10 p-2.5">
-            <div className="text-muted-foreground text-[10px] font-mono uppercase tracking-wider">
+            <div className="text-muted-foreground text-[10px] font-mono r">
               {t("detailPage.customer.installationDate")}
             </div>
             <span className="mt-1 font-mono text-xs font-medium text-foreground tabular-nums">
@@ -200,7 +200,7 @@ export function CustomerBentoHeroTile({
           {/* Kontak / Telepon */}
           {(contactName || contactPhone) && (
             <div className="flex flex-col justify-between rounded-xl border border-border/40 bg-muted/10 p-2.5">
-              <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-mono uppercase tracking-wider">
+              <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-mono r">
                 <Phone className="size-3" />
                 <span>{t("detailPage.customerTile.picContact")}</span>
               </div>
@@ -214,7 +214,7 @@ export function CustomerBentoHeroTile({
           {/* Email */}
           {email && (
             <div className="flex flex-col justify-between rounded-xl border border-border/40 bg-muted/10 p-2.5">
-              <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-mono uppercase tracking-wider">
+              <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-mono r">
                 <Mail className="size-3" />
                 <span>{t("detailPage.customer.email")}</span>
               </div>

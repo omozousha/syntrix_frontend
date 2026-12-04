@@ -70,7 +70,7 @@ export function PopBentoCustomerTile({
             asChild
             variant="outline"
             size="sm"
-            className="rounded-full font-mono text-[11px] uppercase tracking-wider transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none gap-1.5"
+            className="rounded-full font-mono text-[11px] r transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none gap-1.5"
           >
             <Link href={listHref}>
               {t("customerTile.viewAll")}
@@ -95,7 +95,7 @@ export function PopBentoCustomerTile({
             )}
             <Badge
               variant="secondary"
-              className="rounded-full font-mono text-[10px] uppercase tracking-wide"
+              className="rounded-full font-mono text-[10px] "
             >
               <Users className="size-2.5 mr-1" />
               {t("customerTile.allStatus")}
@@ -115,7 +115,7 @@ export function PopBentoCustomerTile({
               </p>
             )}
             <Badge
-              className="rounded-full font-mono text-[10px] uppercase tracking-wide bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20"
+              className="rounded-full font-mono text-[10px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20"
             >
               <CheckCircle2 className="size-2.5 mr-1" />
               {t("common.status.active")}
@@ -136,7 +136,7 @@ export function PopBentoCustomerTile({
             )}
             <Badge
               variant="secondary"
-              className="rounded-full font-mono text-[10px] uppercase tracking-wide"
+              className="rounded-full font-mono text-[10px] "
             >
               <XCircle className="size-2.5 mr-1" />
               {t("customerTile.inactiveBadge")}
@@ -154,7 +154,7 @@ export function PopBentoCustomerTile({
               <Link key={s.status} href={`${listHref}&status=${encodeURIComponent(s.status)}`}>
                 <Badge
                   variant="outline"
-                  className={`rounded-full font-mono text-[10px] uppercase tracking-wide cursor-pointer transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none hover:border-primary/60 ${STATUS_TONE_MAP[s.status] ?? "text-muted-foreground"}`}
+                  className={`rounded-full font-mono text-[10px] cursor-pointer transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none hover:border-primary/60 ${STATUS_TONE_MAP[s.status] ?? "text-muted-foreground"}`}
                 >
                   {t(STATUS_LABEL_KEY[s.status] ?? "common.status.unknown")}:{" "}
                   <span className="tabular-nums ml-1 font-bold">{s.count.toLocaleString(numberLocale)}</span>
@@ -180,7 +180,7 @@ export function PopBentoCustomerTile({
               asChild
               size="sm"
               variant="outline"
-              className="rounded-full font-mono text-[11px] uppercase tracking-wider transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
+              className="rounded-full font-mono text-[11px] r transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
             >
               <Link href={listHref}>{t("customerTile.emptyAction")}</Link>
             </Button>

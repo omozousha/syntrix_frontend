@@ -57,7 +57,7 @@ export function CustomerBentoLocationTile({
 
           {/* Address Box */}
           <div className="space-y-1">
-            <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-mono uppercase tracking-wider">
+            <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-mono r">
               <MapPin className="size-3 text-red-500" />
               <span>{t("detailPage.customerTile.installAddress")}</span>
             </div>

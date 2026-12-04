@@ -455,7 +455,7 @@ export function SplitterRatioField({
     <div className="space-y-1">
       <div className="flex flex-wrap items-center gap-1.5">
         <Label>{displayLabel}</Label>
-        <Badge variant="outline" className="h-4 rounded px-1.5 text-[9px] uppercase tracking-normal text-blue-700 dark:text-blue-300">
+        <Badge variant="outline" className="h-4 rounded px-1.5 text-[9px] text-blue-700 dark:text-blue-300">
           {t("fieldLabel.autoFilled")}
         </Badge>
       </div>

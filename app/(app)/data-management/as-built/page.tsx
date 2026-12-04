@@ -885,7 +885,7 @@ function formatDateTimeString(value: string, locale = "id") {
 function InfoTile({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border bg-muted/20 px-3 py-2">
-      <p className="text-[11px] uppercase tracking-wide text-muted-foreground">{label}</p>
+      <p className="text-[11px] text-muted-foreground">{label}</p>
       <p className="truncate text-sm font-medium">{value || "-"}</p>
     </div>
   );
@@ -1105,7 +1105,7 @@ function AsBuiltCorePathSummary({
 function SummaryField({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border bg-background px-2 py-1.5">
-      <p className="text-[10px] uppercase tracking-wide text-muted-foreground">{label}</p>
+      <p className="text-[10px] text-muted-foreground">{label}</p>
       <p className="truncate font-medium">{value || "-"}</p>
     </div>
   );

@@ -143,7 +143,7 @@ export function AutoFilledBadge({ label }: { label?: string }) {
   const { t } = useTranslate();
   const resolved = !label || label === "Auto-filled" || label === "Auto-fill" ? t("fieldLabel.autoFilled") : label;
   return (
-    <Badge variant="outline" className="h-4 rounded px-1.5 text-[9px] font-medium uppercase tracking-normal text-blue-700 dark:text-blue-300">
+    <Badge variant="outline" className="h-4 rounded px-1.5 text-[9px] font-medium text-blue-700 dark:text-blue-300">
       {resolved}
     </Badge>
   );

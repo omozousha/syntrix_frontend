@@ -127,7 +127,7 @@ export function OdpPortSection({
       </div>
       <div className="rounded-md border border-blue-200 bg-blue-50/70 px-3 py-2 text-xs text-blue-950 dark:border-blue-900/60 dark:bg-blue-950/25 dark:text-blue-100">
         <div className="mb-1 flex flex-wrap items-center gap-2 font-medium">
-          <Badge variant="outline" className="h-4 rounded px-1.5 text-[9px] uppercase tracking-normal">
+          <Badge variant="outline" className="h-4 rounded px-1.5 text-[9px] ">
             Auto-fill
           </Badge>
           {t("odpPortSection.relationTitle")}

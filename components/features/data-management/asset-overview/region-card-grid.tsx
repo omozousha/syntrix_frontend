@@ -57,7 +57,7 @@ export function RegionCardGrid({
     <section className="space-y-3">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("regionGrid.title")}</h3>
+          <h3 className="text-xs font-semibold r text-muted-foreground">{t("regionGrid.title")}</h3>
           <p className="mt-0.5 text-xs font-medium text-muted-foreground">
             {t("regionGrid.showingPrefix")} <span className="font-mono font-semibold tabular-nums text-foreground">{regions.length}</span> {t("regionGrid.showingMid")} <span className="font-mono tabular-nums">{allRegionsCount}</span> {t("regionGrid.showingSuffix")}
           </p>

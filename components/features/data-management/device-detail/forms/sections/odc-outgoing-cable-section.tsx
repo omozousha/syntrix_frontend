@@ -156,7 +156,7 @@ export function OdcOutgoingCableSection({
         {/* Summary Stats */}
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           <div className="rounded-md border bg-muted/20 p-2">
-            <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+            <p className="text-[10px] font-medium r text-muted-foreground">
               {t("odcOut.distributionPorts")}
             </p>
             <p className="mt-1 text-lg font-semibold text-amber-600">
@@ -164,7 +164,7 @@ export function OdcOutgoingCableSection({
             </p>
           </div>
           <div className="rounded-md border bg-muted/20 p-2">
-            <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+            <p className="text-[10px] font-medium r text-muted-foreground">
               {t("odcOut.portActive")}
             </p>
             <p className="mt-1 text-lg font-semibold text-emerald-600">
@@ -172,7 +172,7 @@ export function OdcOutgoingCableSection({
             </p>
           </div>
           <div className="rounded-md border bg-muted/20 p-2">
-            <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+            <p className="text-[10px] font-medium r text-muted-foreground">
               {t("odcOut.distributionCables")}
             </p>
             <p className="mt-1 text-lg font-semibold">
@@ -180,7 +180,7 @@ export function OdcOutgoingCableSection({
             </p>
           </div>
           <div className="rounded-md border bg-muted/20 p-2">
-            <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+            <p className="text-[10px] font-medium r text-muted-foreground">
               {t("odcOut.coresUsed")}
             </p>
             <p className="mt-1 text-lg font-semibold">

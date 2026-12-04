@@ -98,7 +98,7 @@ export function SwitchPortCard({
       {/* Status label */}
       <span
         className={cn(
-          "text-[7px] leading-tight uppercase tracking-wide",
+          "text-[7px] leading-tight ",
           statusLabel === "up" && "text-emerald-600",
           statusLabel === "down" && "text-rose-600",
           statusLabel === "disabled" && "text-slate-500",

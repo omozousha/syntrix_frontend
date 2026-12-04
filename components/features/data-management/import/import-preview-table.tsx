@@ -125,7 +125,7 @@ export function ImportPreviewTable({
       <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-border/60 pb-3">
         <div className="flex items-center gap-2">
           <Filter className="size-3.5 text-muted-foreground" />
-          <span className="text-xs uppercase tracking-wider text-muted-foreground font-mono">
+          <span className="text-xs r text-muted-foreground font-mono">
             {t("import.preview.filterLabel", { filtered: filteredRows.length, total: rows.length })}
           </span>
         </div>
@@ -182,7 +182,7 @@ export function ImportPreviewTable({
 
       {/* Overflow state description */}
       {overflow > 0 && (
-        <div className="text-xs text-amber-600 bg-amber-50 dark:bg-amber-950/20 dark:text-amber-400 border border-amber-200 dark:border-amber-950/30 p-2.5 rounded font-mono uppercase tracking-wider text-center">
+        <div className="text-xs text-amber-600 bg-amber-50 dark:bg-amber-950/20 dark:text-amber-400 border border-amber-200 dark:border-amber-950/30 p-2.5 rounded font-mono r text-center">
           {t("import.preview.overflow", { overflow, maxRows })}
         </div>
       )}
@@ -196,7 +196,7 @@ export function ImportPreviewTable({
                 className="px-3 py-2 text-right border-r border-border/50 bg-muted/20"
                 style={{ width: 64 }}
               >
-                <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold font-mono">
+                <span className="text-[10px] r text-muted-foreground font-semibold font-mono">
                   {t("import.preview.colRow")}
                 </span>
               </th>
@@ -207,7 +207,7 @@ export function ImportPreviewTable({
                   onClick={() => handleSort(col)}
                 >
                   <div className="flex items-center gap-1">
-                    <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">
+                    <span className="text-[10px] r text-muted-foreground font-semibold">
                       {col}
                     </span>
                     {renderSortIcon(col)}
@@ -215,7 +215,7 @@ export function ImportPreviewTable({
                 </th>
               ))}
               <th className="px-3 py-2 text-left" style={{ width: 140 }}>
-                <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold font-mono">
+                <span className="text-[10px] r text-muted-foreground font-semibold font-mono">
                   {t("import.preview.colStatus")}
                 </span>
               </th>
@@ -262,7 +262,7 @@ export function ImportPreviewTable({
                   className="px-3 py-16 text-center"
                 >
                   <CircleDot className="size-6 text-muted-foreground/30 mx-auto mb-2" />
-                  <span className="text-xs text-muted-foreground uppercase tracking-wider font-mono">
+                  <span className="text-xs text-muted-foreground r font-mono">
                     {t("import.preview.empty")}
                   </span>
                 </td>
@@ -273,7 +273,7 @@ export function ImportPreviewTable({
       </div>
 
       {filteredRows.length > maxRows && (
-        <p className="text-xs text-muted-foreground uppercase tracking-wider font-mono text-right">
+        <p className="text-xs text-muted-foreground r font-mono text-right">
           {t("import.preview.counting", { maxRows, total: filteredRows.length })}
         </p>
       )}

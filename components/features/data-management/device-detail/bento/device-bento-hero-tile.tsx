@@ -88,13 +88,13 @@ export function DeviceBentoHeroTile({
           <div className="flex flex-wrap items-center gap-2">
             <Badge
               variant="outline"
-              className="rounded-full px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider border-primary/40 bg-primary/10 text-primary"
+              className="rounded-full px-3 py-1 font-mono text-[11px] font-bold r border-primary/40 bg-primary/10 text-primary"
             >
               {deviceTypeLabel || deviceTypeKey}
             </Badge>
             <Badge
               variant="outline"
-              className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wide border ${statusColorClass}`}
+              className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] border ${statusColorClass}`}
             >
               <span
                 className={`mr-1.5 size-1.5 rounded-full ${

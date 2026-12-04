@@ -430,7 +430,7 @@ function OdcRelationSummary({ relations, coreOverlapConflicts = [] }: { relation
       {/* Port & Core Summary Cards */}
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         <div className="rounded-md border bg-background p-2.5">
-          <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+          <p className="text-[10px] font-medium r text-muted-foreground">
             {t("deviceSummary.odc.portSummary")}
           </p>
           <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-2">
@@ -453,7 +453,7 @@ function OdcRelationSummary({ relations, coreOverlapConflicts = [] }: { relation
           </div>
         </div>
         <div className="rounded-md border bg-background p-2.5">
-          <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+          <p className="text-[10px] font-medium r text-muted-foreground">
             {t("deviceSummary.odc.coreUsage")}
           </p>
           <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-2">

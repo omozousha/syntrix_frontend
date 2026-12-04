@@ -1301,7 +1301,7 @@ export default function TopologyWorkspacePage() {
             <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
               <div className="rounded-md border bg-muted/20 p-3">
                 <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("topology.endpointOccupancyTitle")}</p>
+                  <p className="text-xs font-semibold text-muted-foreground">{t("topology.endpointOccupancyTitle")}</p>
                   <div className="flex flex-wrap gap-1">
                     <StatusCountBadge label={t("topology.fromUsed")} value={fromPortStatusCounts.used || 0} tone="used" />
                     <StatusCountBadge label={t("topology.toUsed")} value={toPortStatusCounts.used || 0} tone="used" />
@@ -1324,7 +1324,7 @@ export default function TopologyWorkspacePage() {
               <div className="rounded-md border bg-muted/20 p-3">
                 <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("topology.cableCoreMatrixTitle")}</p>
+                    <p className="text-xs font-semibold text-muted-foreground">{t("topology.cableCoreMatrixTitle")}</p>
                     <p className="truncate text-xs text-muted-foreground">{selectedCableLabel || t("topology.pickCableForMatrix")}</p>
                   </div>
                   <div className="flex flex-wrap gap-1">
@@ -1463,7 +1463,7 @@ function TopologyRoleNotice({ role, compact = false, t }: { role: string; compac
 
   return (
     <div className={`rounded-md border bg-muted/20 ${compact ? "px-3 py-2" : "px-3 py-3"}`}>
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{copy.title}</p>
+      <p className="text-xs font-semibold text-muted-foreground">{copy.title}</p>
       <p className="mt-1 text-sm text-muted-foreground">{copy.description}</p>
     </div>
   );
@@ -1699,7 +1699,7 @@ function ConnectionPreview({
 function PreviewCell({ label, value, detail }: { label: string; value: string; detail: string }) {
   return (
     <div className="min-w-0 rounded-md border bg-background px-3 py-2">
-      <p className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">{label}</p>
+      <p className="text-[10px] font-medium text-muted-foreground">{label}</p>
       <p className="mt-1 truncate text-sm font-semibold">{value || "-"}</p>
       <p className="mt-1 truncate text-xs text-muted-foreground">{detail || "-"}</p>
     </div>

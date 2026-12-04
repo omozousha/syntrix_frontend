@@ -104,7 +104,7 @@ export function CableDeviceCreate({
       />
 
       {/* ═══ 2. INFORMASI ROUTE ═══ */}
-      <div className="col-span-full text-[11px] font-semibold uppercase tracking-wide text-muted-foreground rounded-md border bg-muted/40 px-3 py-1.5">
+      <div className="col-span-full text-[11px] font-semibold text-muted-foreground rounded-md border bg-muted/40 px-3 py-1.5">
         {t("createForm.routeInfoSection")}
       </div>
 
@@ -172,7 +172,7 @@ export function CableDeviceCreate({
 
       {/* ═══ 3. UPLOAD ROUTE FILE ═══ */}
       <div className="col-span-full space-y-2">
-        <div className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground rounded-md border bg-muted/40 px-3 py-1.5">
+        <div className="text-[11px] font-semibold text-muted-foreground rounded-md border bg-muted/40 px-3 py-1.5">
           {t("createForm.uploadRouteFileLabel")}
         </div>
         <RouteFileUploadField
@@ -196,7 +196,7 @@ export function CableDeviceCreate({
       />
 
       {/* ═══ 4. SPESIFIKASI KABEL ═══ */}
-      <div className="col-span-full text-[11px] font-semibold uppercase tracking-wide text-muted-foreground rounded-md border bg-muted/40 px-3 py-1.5">
+      <div className="col-span-full text-[11px] font-semibold text-muted-foreground rounded-md border bg-muted/40 px-3 py-1.5">
         {t("createForm.cableSpecsSection")}
       </div>
 
@@ -214,7 +214,7 @@ export function CableDeviceCreate({
       />
 
       {/* ═══ 5. DOKUMENTASI ═══ */}
-      <div className="col-span-full text-[11px] font-semibold uppercase tracking-wide text-muted-foreground rounded-md border border-dashed bg-muted/20 px-3 py-1.5">
+      <div className="col-span-full text-[11px] font-semibold text-muted-foreground rounded-md border border-dashed bg-muted/20 px-3 py-1.5">
         {t("createForm.documentationTitle")}
         <span className="ml-2 font-normal normal-case text-muted-foreground">{t("createForm.cableDocHint")}</span>
       </div>

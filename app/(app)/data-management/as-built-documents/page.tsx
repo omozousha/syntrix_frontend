@@ -437,7 +437,7 @@ export default function AsBuiltDocumentsPage() {
 
         {isRegionScoped ? (
           <div className="rounded-md border bg-muted/20 px-3 py-2">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("asBuiltDocs.regionalScope")}</p>
+            <p className="text-xs font-semibold text-muted-foreground">{t("asBuiltDocs.regionalScope")}</p>
             <p className="mt-1 text-sm text-muted-foreground">
               {t("asBuiltDocs.regionScopeDesc", { region: regionNameMap.get(scopedRegionId) || t("asBuiltDocs.regionFallback") })}
             </p>

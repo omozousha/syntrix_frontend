@@ -793,7 +793,7 @@ export default function CreateDataManagementPage() {
   const showDeviceImageField = isDevice;
   const sectionSpanClass = "md:col-span-2 xl:col-span-3";
   const sectionLabelClass =
-    "rounded-md border bg-muted/40 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground";
+    "rounded-md border bg-muted/40 px-3 py-1.5 text-[11px] font-semibold text-muted-foreground";
   const formGridClass = isPop || isProject || isCustomer
     ? "grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3 lg:gap-4"
     : "grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-3 lg:gap-3";
@@ -1446,7 +1446,7 @@ export default function CreateDataManagementPage() {
       {autoFillNotice ? (
         <Alert className="border-blue-200 bg-blue-50/70 py-2 text-blue-950 dark:border-blue-900/60 dark:bg-blue-950/25 dark:text-blue-100">
           <AlertTitle className="flex items-center gap-2 text-xs">
-            <Badge variant="outline" className="h-4 rounded px-1.5 text-[9px] uppercase tracking-normal">Auto-fill</Badge>
+            <Badge variant="outline" className="h-4 rounded px-1.5 text-[9px] ">Auto-fill</Badge>
             {t("createPage.autoFillReviewTitle")}
           </AlertTitle>
           <AlertDescription className="text-xs">{autoFillNotice}</AlertDescription>
@@ -1591,7 +1591,7 @@ export default function CreateDataManagementPage() {
                       {autoFillNotice ? (
                         <Alert className="border-blue-200 bg-blue-50/70 py-2 text-blue-950 dark:border-blue-900/60 dark:bg-blue-950/25 dark:text-blue-100">
                           <AlertTitle className="flex items-center gap-2 text-xs">
-                            <Badge variant="outline" className="h-4 rounded px-1.5 text-[9px] uppercase tracking-normal">
+                            <Badge variant="outline" className="h-4 rounded px-1.5 text-[9px] ">
                               Auto-fill
                             </Badge>
                             {t("createPage.autoFillReviewTitle")}
