@@ -24,9 +24,9 @@ export function MapStatusDock({
 }: MapStatusDockProps) {
   const { t } = useTranslate();
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/60 bg-card/90 px-3 py-2 text-xs shadow-2xs backdrop-blur-md glass-inset">
+    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/60 bg-card/90 px-3 py-2 text-xs shadow-2xs">
       <div className="flex items-center gap-3">
-        <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
+        <span className="font-mono text-xs font-medium text-muted-foreground">
           Active Layer:
         </span>
         <div className="flex items-center gap-2 font-mono tabular-nums text-[10px]">
@@ -64,7 +64,7 @@ export function MapStatusDock({
             onClick={onHide}
             title={t("mapStatusDock.hide")}
             aria-label={t("mapStatusDock.hide")}
-            className="flex size-6 shrink-0 items-center justify-center rounded-full border border-border/60 text-muted-foreground transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-muted/50 hover:text-foreground active:scale-[0.95]"
+            className="flex size-6 shrink-0 items-center justify-center rounded-full border border-border/60 text-muted-foreground transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none hover:bg-muted/50 hover:text-foreground active:scale-[0.95]"
           >
             <ChevronDown className="size-3.5" />
           </button>

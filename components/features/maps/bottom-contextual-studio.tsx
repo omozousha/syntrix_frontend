@@ -86,7 +86,7 @@ export function BottomContextualStudio({
   if (isMinimized) {
     return (
       <div className="pointer-events-auto">
-        <div className="rounded-full border border-border/40 bg-background/85 p-1 shadow-lg backdrop-blur-xl glass-inset dark:bg-background/60">
+        <div className="rounded-full border border-border/40 bg-background/85 p-1 shadow-lg dark:bg-background/60">
           <div className="flex items-center gap-2.5 rounded-full border border-border/60 bg-card/90 px-3.5 py-1.5 shadow-xs">
             <div className="flex items-center gap-2">
               {isHomepassed ? (
@@ -94,7 +94,7 @@ export function BottomContextualStudio({
               ) : (
                 <Cable className="size-4 text-red-500" />
               )}
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em]">
+              <span className="font-mono text-[10px] ">
                 {isHomepassed ? t("mapStudio.spatialCoverage") : t("mapStudio.fiberCutStudio")}
               </span>
             </div>
@@ -154,7 +154,7 @@ export function BottomContextualStudio({
   return (
     <div className="pointer-events-auto w-full">
       {/* Outer Bezel */}
-      <div className="rounded-2xl border border-border/40 bg-background/85 p-1.5 shadow-2xl backdrop-blur-xl glass-inset dark:bg-background/60 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]">
+      <div className="rounded-2xl border border-border/40 bg-background/85 p-1.5 shadow-2xl dark:bg-background/60 transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-out motion-reduce:transform-none">
         {/* Inner Bezel */}
         <div className="rounded-[calc(1rem-0.125rem)] border border-border/60 bg-card/95 p-3 shadow-xs space-y-3">
           {/* Header Bar */}
@@ -172,14 +172,14 @@ export function BottomContextualStudio({
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">
+                  <span className="text-xs font-semibold text-foreground">
                     {isHomepassed ? t("mapStudio.spatialCoverageStudio") : t("mapStudio.fiberCutSimulator")}
                   </span>
                   {isHomepassed ? (
                     <Badge
                       variant="outline"
                       className={cn(
-                        "h-4 rounded-full px-1.5 font-mono text-[8px] uppercase tracking-wider font-semibold",
+                        "h-4 rounded-full px-1.5 font-semibold",
                         homepassedEnabled
                           ? "border-cyan-500/30 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400"
                           : "border-border/60 text-muted-foreground"
@@ -191,7 +191,7 @@ export function BottomContextualStudio({
                     <Badge
                       variant="outline"
                       className={cn(
-                        "h-4 rounded-full px-1.5 font-mono text-[8px] uppercase tracking-wider font-semibold",
+                        "h-4 rounded-full px-1.5 font-semibold",
                         impactData?.active
                           ? "border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400 animate-pulse"
                           : "border-border/60 text-muted-foreground"
@@ -214,7 +214,7 @@ export function BottomContextualStudio({
               {isHomepassed && (
                 <>
                   <div className="flex items-center gap-1.5 pr-2 border-r border-border/40">
-                    <span className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+                    <span className="text-xs font-medium text-muted-foreground">
                       {t("mapStudio.gisActive")}
                     </span>
                     <Switch
@@ -228,7 +228,7 @@ export function BottomContextualStudio({
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="h-7 rounded-full px-2.5 font-mono text-[9px] uppercase tracking-wider shadow-2xs"
+                    className="h-7 rounded-full px-2.5 text-xs font-medium shadow-2xs"
                     disabled={!homepassedResult?.mergedPolygonFeature}
                     onClick={handleDownloadGeoJson}
                   >
@@ -263,7 +263,7 @@ export function BottomContextualStudio({
               {/* Column 1: Parameters (5 Cols) */}
               <div className="md:col-span-5 space-y-2.5 border-b md:border-b-0 md:border-r border-border/40 pb-2 md:pb-0 md:pr-3">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground font-semibold flex items-center gap-1">
+                  <span className="font-mono text-xs font-medium flex items-center gap-1">
                     <Sliders className="size-3 text-primary" />
                     {t("mapStudio.radiusParameters")}
                   </span>
@@ -291,7 +291,7 @@ export function BottomContextualStudio({
                     {/* ODP Radius Slider */}
                     <div className="rounded-xl border border-border/40 bg-muted/20 p-2 space-y-1">
                       <div className="flex items-center justify-between">
-                        <label className="font-mono text-[9px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5 cursor-pointer">
+                        <label className="text-xs font-medium text-muted-foreground flex items-center gap-1.5 cursor-pointer">
                           <input
                             type="checkbox"
                             checked={homepassedConfig.includeOdp}
@@ -329,7 +329,7 @@ export function BottomContextualStudio({
                     {/* Cable Corridor Slider */}
                     <div className="rounded-xl border border-border/40 bg-muted/20 p-2 space-y-1">
                       <div className="flex items-center justify-between">
-                        <label className="font-mono text-[9px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5 cursor-pointer">
+                        <label className="text-xs font-medium text-muted-foreground flex items-center gap-1.5 cursor-pointer">
                           <input
                             type="checkbox"
                             checked={homepassedConfig.includeCables}
@@ -369,12 +369,12 @@ export function BottomContextualStudio({
 
               {/* Column 2: Live GIS Telemetry Metrics (4 Cols) */}
               <div className="md:col-span-4 space-y-2 border-b md:border-b-0 md:border-r border-border/40 pb-2 md:pb-0 md:pr-3">
-                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground font-semibold block">
+                <span className="font-mono text-xs font-medium block">
                   {t("mapStudio.spatialTelemetry")}
                 </span>
                 <div className="grid grid-cols-2 gap-2 font-mono tabular-nums">
                   <div className="rounded-xl border border-border/40 bg-muted/15 p-2.5">
-                    <span className="text-[8px] uppercase tracking-wider text-muted-foreground block">
+                    <span className="text-[8px] text-muted-foreground block">
                       {t("mapStudio.totalArea")}
                     </span>
                     <span className="text-base font-bold text-foreground">
@@ -385,7 +385,7 @@ export function BottomContextualStudio({
 
                   <div className="rounded-xl border border-cyan-500/20 bg-cyan-500/5 p-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-[8px] uppercase tracking-wider text-muted-foreground">
+                      <span className="text-[8px] text-muted-foreground">
                         {homepassedResult && homepassedResult.exactHomepassedCount > 0
                           ? "Homepassed POI"
                           : "Est. Homepassed"}
@@ -424,7 +424,7 @@ export function BottomContextualStudio({
               {/* Column 3: GIS Intelligence / Notes (3 Cols) */}
               <div className="md:col-span-3 flex flex-col justify-between space-y-2">
                 <div>
-                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground font-semibold block mb-1">
+                  <span className="font-mono text-xs font-medium block mb-1">
                     {t("mapStudio.spatialMethodology")}
                   </span>
                   <p className="text-[10px] text-muted-foreground leading-relaxed">
@@ -442,7 +442,7 @@ export function BottomContextualStudio({
             <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
               {/* Column 1: Cut Target Selection (4 Cols) */}
               <div className="md:col-span-4 space-y-2 border-b md:border-b-0 md:border-r border-border/40 pb-2 md:pb-0 md:pr-3">
-                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground font-semibold flex items-center gap-1">
+                <span className="font-mono text-xs font-medium flex items-center gap-1">
                   <Cable className="size-3 text-red-500" />
                   {t("mapStudio.cutTarget")}
                 </span>
@@ -472,13 +472,13 @@ export function BottomContextualStudio({
 
               {/* Column 2: Blast Radius Metrics (5 Cols) */}
               <div className="md:col-span-5 space-y-2 border-b md:border-b-0 md:border-r border-border/40 pb-2 md:pb-0 md:pr-3">
-                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground font-semibold block">
+                <span className="font-mono text-xs font-medium block">
                   {t("mapStudio.blastRadius")}
                 </span>
 
                 <div className="grid grid-cols-4 gap-1.5 font-mono tabular-nums">
                   <div className="rounded-xl border border-red-500/20 bg-red-500/5 p-2 text-center">
-                    <span className="text-[8px] uppercase tracking-wider text-muted-foreground block">
+                    <span className="text-[8px] text-muted-foreground block">
                       {t("mapStudio.devices")}
                     </span>
                     <span className="text-sm font-bold text-red-600 dark:text-red-400">
@@ -487,7 +487,7 @@ export function BottomContextualStudio({
                   </div>
 
                   <div className="rounded-xl border border-red-500/20 bg-red-500/5 p-2 text-center">
-                    <span className="text-[8px] uppercase tracking-wider text-muted-foreground block">
+                    <span className="text-[8px] text-muted-foreground block">
                       {t("mapStudio.customers")}
                     </span>
                     <span className="text-sm font-bold text-red-600 dark:text-red-400">
@@ -496,7 +496,7 @@ export function BottomContextualStudio({
                   </div>
 
                   <div className="rounded-xl border border-border/40 bg-muted/15 p-2 text-center">
-                    <span className="text-[8px] uppercase tracking-wider text-muted-foreground block">
+                    <span className="text-[8px] text-muted-foreground block">
                       {t("mapStudio.connections")}
                     </span>
                     <span className="text-sm font-bold text-foreground">
@@ -505,7 +505,7 @@ export function BottomContextualStudio({
                   </div>
 
                   <div className="rounded-xl border border-border/40 bg-muted/15 p-2 text-center">
-                    <span className="text-[8px] uppercase tracking-wider text-muted-foreground block">
+                    <span className="text-[8px] text-muted-foreground block">
                       {t("mapStudio.routes")}
                     </span>
                     <span className="text-sm font-bold text-foreground">
@@ -518,7 +518,7 @@ export function BottomContextualStudio({
               {/* Column 3: Warning & Status (3 Cols) */}
               <div className="md:col-span-3 flex flex-col justify-between space-y-2">
                 <div>
-                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground font-semibold block mb-1">
+                  <span className="font-mono text-xs font-medium block mb-1">
                     {t("mapStudio.lineStatus")}
                   </span>
                   {impactData?.active ? (

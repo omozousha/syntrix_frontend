@@ -211,9 +211,9 @@ const DeviceMarker = React.memo(
               y: -95,
             })}
           >
-            <div className="pointer-events-none z-50 min-w-[170px] space-y-1 rounded-2xl border border-border/60 bg-card/95 p-2.5 shadow-lg backdrop-blur-md glass-inset">
+            <div className="pointer-events-none z-50 min-w-[170px] space-y-1 rounded-2xl border border-border/60 bg-card/95 p-2.5 shadow-lg">
               <div className="flex items-center justify-between gap-2 border-b border-border/40 pb-1">
-                <span className="font-mono text-[8px] font-bold uppercase tracking-wider text-rose-500">
+                <span className="text-rose-500">
                   {device.device_type_key || "DEVICE"}
                 </span>
                 {individualHomepassed.isOdp !== false && (
@@ -237,7 +237,7 @@ const DeviceMarker = React.memo(
               )}
               {individualHomepassed.isOdp !== false ? (
                 <div className="flex items-center justify-between pt-0.5 text-[10px] border-t border-border/30">
-                  <span className="font-mono text-[8px] font-bold uppercase tracking-wider text-muted-foreground">
+                  <span className="text-muted-foreground">
                     Homepassed:
                   </span>
                   <div className="flex items-center gap-1.5">
@@ -276,7 +276,7 @@ const DeviceMarker = React.memo(
               y: -42,
             })}
           >
-            <div className="pointer-events-none rounded-full border border-border/60 bg-card/95 px-2.5 py-0.5 font-mono text-[9px] font-medium tracking-wide text-foreground shadow-xs backdrop-blur-md glass-inset whitespace-nowrap">
+            <div className="pointer-events-none rounded-full border border-border/60 bg-card/95 px-2.5 py-0.5 font-mono text-[9px] font-medium tracking-wide text-foreground shadow-xs whitespace-nowrap">
               {labelText}
             </div>
           </OverlayViewF>
@@ -320,7 +320,7 @@ const DeviceMarker = React.memo(
                 y: -44,
               })}
             >
-              <div className="pointer-events-none flex items-center gap-1 rounded-full border border-cyan-400/80 bg-card/95 px-2.5 py-0.5 font-mono text-[9px] font-bold text-cyan-500 shadow-xl backdrop-blur-md glass-inset whitespace-nowrap animate-in zoom-in-75 ring-2 ring-cyan-400/30">
+              <div className="pointer-events-none flex items-center gap-1 rounded-full border border-cyan-400/80 bg-card/95 px-2.5 py-0.5 font-mono text-[9px] font-bold text-cyan-500 shadow-xl whitespace-nowrap animate-in zoom-in-75 ring-2 ring-cyan-400/30">
                 <span>🔍</span>
                 <span>{labelText}</span>
               </div>
@@ -734,14 +734,14 @@ export function GoogleMapsCanvas({
       )}
 
       {/* Floating Map Type Switcher */}
-      <div className="absolute right-3 top-3 z-10 flex flex-col gap-1 rounded-2xl border border-border/40 bg-muted/10 p-1.5 shadow-xs backdrop-blur-md glass-inset">
+      <div className="absolute right-3 top-3 z-10 flex flex-col gap-1 rounded-2xl border border-border/40 bg-muted/10 p-1.5 shadow-xs">
         {([["Roadmap", "roadmap"], ["Satellite", "satellite"], ["Terrain", "terrain"]] as const).map(
           ([label, type]) => (
           <button
             key={type}
             type="button"
             onClick={() => setMapType(type)}
-            className={`rounded-xl px-2.5 py-1 text-center font-mono text-[9px] uppercase tracking-[0.1em] transition-all duration-200 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98] ${
+            className={`rounded-xl px-2.5 py-1 text-center font-mono text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98] ${
               mapType === type
                 ? "bg-primary text-primary-foreground font-semibold shadow-2xs"
                 : "text-muted-foreground hover:text-foreground"

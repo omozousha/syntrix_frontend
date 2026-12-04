@@ -151,11 +151,11 @@ export function MapLeftSidebar({
         <button
           type="button"
           onClick={onToggleOpen}
-          className="absolute left-3 top-3 z-30 flex items-center gap-1.5 rounded-full border border-border/60 bg-card/90 px-3 py-2 text-xs shadow-md backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-muted active:scale-[0.98] glass-inset"
+          className="absolute left-3 top-3 z-30 flex items-center gap-1.5 rounded-full border border-border/60 bg-card/90 px-3 py-2 text-xs shadow-md transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none hover:bg-muted active:scale-[0.98]"
           title={t("mapSidebar.openNav")}
         >
           <Navigation className="size-3.5 text-primary" />
-          <span className="font-mono text-[10px] uppercase tracking-[0.12em] font-semibold">
+          <span className="font-mono text-xs font-medium">
             {t("mapSidebar.navAudit")}
           </span>
           {totalAuditIssues > 0 && (
@@ -173,18 +173,18 @@ export function MapLeftSidebar({
         )}
       >
         {/* Double-Bezel Container */}
-        <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-border/40 bg-card/95 p-1.5 shadow-lg backdrop-blur-md dark:bg-white/[0.02] glass-inset">
+        <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-border/40 bg-card/95 p-1.5 shadow-lg dark:bg-white/[0.02]">
           {/* Inner Content Shell */}
-          <div className="flex h-full flex-col overflow-hidden rounded-[calc(1.25rem-0.25rem)] border border-border/60 bg-card p-3 shadow-xs glass-inset space-y-3">
+          <div className="flex h-full flex-col overflow-hidden rounded-[calc(1.25rem-0.25rem)] border border-border/60 bg-card p-3 shadow-xs space-y-3">
             {/* Header Sidebar */}
             <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
               <div className="flex items-center gap-2 min-w-0">
                 <Radio className="size-4 text-primary animate-pulse shrink-0" />
                 <div className="min-w-0">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] font-bold text-foreground block truncate">
+                  <span className="font-mono text-xs font-medium text-foreground block truncate">
                     Spatial Command
                   </span>
-                  <span className="font-mono text-[8px] text-muted-foreground uppercase tracking-wider block">
+                  <span className="font-mono text-[8px] text-muted-foreground block">
                     Turn-by-Turn & Audit
                   </span>
                 </div>
@@ -218,7 +218,7 @@ export function MapLeftSidebar({
                   tabIndex={activeTab === "osrm" ? 0 : -1}
                   onClick={() => setActiveTab("osrm")}
                   className={cn(
-                    "flex-1 flex items-center justify-center gap-1.5 rounded-full py-1.5 text-center font-mono text-[9px] uppercase tracking-[0.1em] transition-all duration-200 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]",
+                    "flex-1 flex items-center justify-center gap-1.5 rounded-full py-1.5 text-center font-mono text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]",
                     activeTab === "osrm"
                       ? "bg-background text-foreground font-bold shadow-2xs"
                       : "text-muted-foreground hover:text-foreground",
@@ -237,7 +237,7 @@ export function MapLeftSidebar({
                   tabIndex={activeTab === "overview" ? 0 : -1}
                   onClick={() => setActiveTab("overview")}
                   className={cn(
-                    "flex-1 flex items-center justify-center gap-1.5 rounded-full py-1.5 text-center font-mono text-[9px] uppercase tracking-[0.1em] transition-all duration-200 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]",
+                    "flex-1 flex items-center justify-center gap-1.5 rounded-full py-1.5 text-center font-mono text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]",
                     activeTab === "overview"
                       ? "bg-background text-foreground font-bold shadow-2xs"
                       : "text-muted-foreground hover:text-foreground",
@@ -261,7 +261,7 @@ export function MapLeftSidebar({
                 <div className="rounded-xl border border-primary/40 bg-primary/5 p-2.5 space-y-1.5 text-xs">
                   <div className="flex items-center gap-1.5 text-primary font-bold">
                     <PieChart className="size-3.5" />
-                    <span className="font-mono text-[9px] uppercase tracking-wider">{t("mapSidebar.coverageActive")}</span>
+                    <span className="text-xs font-medium">{t("mapSidebar.coverageActive")}</span>
                   </div>
                   <p className="text-[10px] text-muted-foreground leading-snug">
                     {t("mapSidebar.coverageBanner")} <strong>Bottom Studio</strong> {t("mapSidebar.bannerTail")}
@@ -271,7 +271,7 @@ export function MapLeftSidebar({
                     variant="outline"
                     size="sm"
                     onClick={() => setActiveTab("overview")}
-                    className="w-full h-6 rounded-md font-mono text-[8px] uppercase tracking-wider"
+                    className="w-full h-6 rounded-md "
                   >
                     {t("mapSidebar.openAuditQueue")}
                   </Button>
@@ -282,7 +282,7 @@ export function MapLeftSidebar({
                 <div className="rounded-xl border border-rose-500/40 bg-rose-500/5 p-2.5 space-y-1.5 text-xs">
                   <div className="flex items-center gap-1.5 text-rose-500 font-bold">
                     <Cable className="size-3.5" />
-                    <span className="font-mono text-[9px] uppercase tracking-wider">{t("mapSidebar.fiberCutActive")}</span>
+                    <span className="text-xs font-medium">{t("mapSidebar.fiberCutActive")}</span>
                   </div>
                   <p className="text-[10px] text-muted-foreground leading-snug">
                     {t("mapSidebar.fiberCutBanner")} <strong>Bottom Studio</strong> {t("mapSidebar.bannerTail")}
@@ -292,7 +292,7 @@ export function MapLeftSidebar({
                     variant="outline"
                     size="sm"
                     onClick={() => setActiveTab("overview")}
-                    className="w-full h-6 rounded-md font-mono text-[8px] uppercase tracking-wider"
+                    className="w-full h-6 rounded-md "
                   >
                     {t("mapSidebar.openAuditQueue")}
                   </Button>

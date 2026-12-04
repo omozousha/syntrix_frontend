@@ -176,7 +176,7 @@ export function MapFloatingMenu({
           <DropdownMenuTrigger asChild>
             <button
               type="button"
-              className="flex size-9 items-center justify-center rounded-full border border-border/60 bg-card/90 shadow-2xs backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-muted hover:text-foreground active:scale-[0.95] glass-inset"
+              className="flex size-9 items-center justify-center rounded-full border border-border/60 bg-card/90 shadow-2xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none hover:bg-muted hover:text-foreground active:scale-[0.95]"
               title={t("mapFloatingMenu.menuTitle")}
               aria-label={t("mapFloatingMenu.menuTitle")}
             >
@@ -189,9 +189,9 @@ export function MapFloatingMenu({
             side="top"
             sideOffset={8}
             container={fullscreenRef.current}
-            className="w-56 rounded-2xl border border-border/40 bg-card/95 p-1.5 shadow-lg backdrop-blur-md glass-inset"
+            className="w-56 rounded-2xl border border-border/40 bg-card/95 p-1.5 shadow-lg"
           >
-            <DropdownMenuLabel className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground px-2 py-1">
+            <DropdownMenuLabel className="font-mono text-xs font-medium px-2 py-1">
               {t("mapFloatingMenu.actionsLabel")}
             </DropdownMenuLabel>
             <DropdownMenuSeparator className="my-1 bg-border/40" />
@@ -258,14 +258,14 @@ export function MapFloatingMenu({
       <Dialog open={shortcutOpen} onOpenChange={setShortcutOpen}>
         <DialogContent
           container={fullscreenRef.current}
-          className="max-w-md rounded-2xl border border-border/40 bg-card/95 p-5 shadow-xl backdrop-blur-md glass-inset"
+          className="max-w-md rounded-2xl border border-border/40 bg-card/95 p-5 shadow-xl"
         >
           <DialogHeader className="gap-1">
             <div className="flex items-center gap-2">
               <div className="flex size-7 items-center justify-center rounded-lg bg-primary/10 border border-primary/20">
                 <Keyboard className="size-4 text-primary" />
               </div>
-              <DialogTitle className="font-mono text-sm uppercase tracking-wider">
+              <DialogTitle className="font-mono text-sm">
                 {t("mapFloatingMenu.shortcutsTitle")}
               </DialogTitle>
             </div>

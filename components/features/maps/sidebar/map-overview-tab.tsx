@@ -105,30 +105,30 @@ export function MapOverviewTab({
     <div className="space-y-3 text-xs">
       {/* 1. Network Asset Telemetry Bento */}
       <div className="space-y-1.5">
-        <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground block">
+        <span className="font-mono text-xs font-medium block">
           {t("mapOverview.activeAssets")}
         </span>
         <div className="grid grid-cols-3 gap-1.5 font-mono tabular-nums">
-          <div className="rounded-xl border border-border/60 bg-muted/20 p-2 text-center shadow-2xs glass-inset">
+          <div className="rounded-xl border border-border/60 bg-muted/20 p-2 text-center shadow-2xs">
             <div className="flex items-center justify-center gap-1 text-muted-foreground mb-0.5">
               <Server className="size-3" />
-              <span className="text-[8px] uppercase tracking-wider">Device</span>
+              <span className="text-[8px]">Device</span>
             </div>
             <span className="text-sm font-bold text-foreground">{devices.length}</span>
           </div>
 
-          <div className="rounded-xl border border-border/60 bg-muted/20 p-2 text-center shadow-2xs glass-inset">
+          <div className="rounded-xl border border-border/60 bg-muted/20 p-2 text-center shadow-2xs">
             <div className="flex items-center justify-center gap-1 text-muted-foreground mb-0.5">
               <RouteIcon className="size-3" />
-              <span className="text-[8px] uppercase tracking-wider">{t("mapOverview.route")}</span>
+              <span className="text-[8px]">{t("mapOverview.route")}</span>
             </div>
             <span className="text-sm font-bold text-primary">{routesCount}</span>
           </div>
 
-          <div className="rounded-xl border border-border/60 bg-muted/20 p-2 text-center shadow-2xs glass-inset">
+          <div className="rounded-xl border border-border/60 bg-muted/20 p-2 text-center shadow-2xs">
             <div className="flex items-center justify-center gap-1 text-muted-foreground mb-0.5">
               <Cable className="size-3" />
-              <span className="text-[8px] uppercase tracking-wider">{t("mapOverview.connection")}</span>
+              <span className="text-[8px]">{t("mapOverview.connection")}</span>
             </div>
             <span className="text-sm font-bold text-foreground">{connectionsCount}</span>
           </div>
@@ -136,15 +136,15 @@ export function MapOverviewTab({
       </div>
 
       {/* 2. Spatial Health Progress Gauge */}
-      <div className="rounded-xl border border-border/60 bg-card p-2.5 shadow-2xs glass-inset space-y-2">
+      <div className="rounded-xl border border-border/60 bg-card p-2.5 shadow-2xs space-y-2">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground font-semibold">
+          <span className="font-mono text-xs font-medium">
             {t("mapOverview.geoHealth")}
           </span>
           <Badge
             variant="outline"
             className={cn(
-              "h-4 rounded-full px-1.5 font-mono text-[8px] uppercase tracking-wider font-bold",
+              "h-4 rounded-full px-1.5 font-bold",
               coordsRate >= 95
                 ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                 : coordsRate >= 80
@@ -160,7 +160,7 @@ export function MapOverviewTab({
           <div className="h-1.5 w-full rounded-full bg-muted/40 overflow-hidden">
             <div
               className={cn(
-                "h-full rounded-full transition-all duration-500",
+                "h-full rounded-full transition-colors duration-500",
                 coordsRate >= 95
                   ? "bg-emerald-500"
                   : coordsRate >= 80
@@ -182,7 +182,7 @@ export function MapOverviewTab({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             <AlertTriangle className="size-3.5 text-amber-500" />
-            <span className="font-mono text-[9px] uppercase tracking-[0.15em] font-bold text-foreground">
+            <span className="font-mono text-xs font-medium text-foreground">
               {t("mapOverview.auditQueue", { count: totalIssues })}
             </span>
           </div>
@@ -194,7 +194,7 @@ export function MapOverviewTab({
             type="button"
             onClick={() => setFilterMode("all")}
             className={cn(
-              "rounded-full px-2 py-0.5 font-mono text-[8px] uppercase tracking-wider transition-all whitespace-nowrap",
+              "rounded-full px-2 py-0.5 transition-colors whitespace-nowrap",
               filterMode === "all"
                 ? "bg-primary text-primary-foreground font-bold"
                 : "border border-border/60 bg-muted/20 text-muted-foreground hover:text-foreground",
@@ -206,7 +206,7 @@ export function MapOverviewTab({
             type="button"
             onClick={() => setFilterMode("no_coords")}
             className={cn(
-              "rounded-full px-2 py-0.5 font-mono text-[8px] uppercase tracking-wider transition-all whitespace-nowrap",
+              "rounded-full px-2 py-0.5 transition-colors whitespace-nowrap",
               filterMode === "no_coords"
                 ? "bg-rose-500 text-white font-bold"
                 : "border border-border/60 bg-muted/20 text-muted-foreground hover:text-foreground",
@@ -218,7 +218,7 @@ export function MapOverviewTab({
             type="button"
             onClick={() => setFilterMode("unvalidated")}
             className={cn(
-              "rounded-full px-2 py-0.5 font-mono text-[8px] uppercase tracking-wider transition-all whitespace-nowrap",
+              "rounded-full px-2 py-0.5 transition-colors whitespace-nowrap",
               filterMode === "unvalidated"
                 ? "bg-amber-500 text-white font-bold"
                 : "border border-border/60 bg-muted/20 text-muted-foreground hover:text-foreground",
@@ -231,7 +231,7 @@ export function MapOverviewTab({
               type="button"
               onClick={() => setFilterMode("routes")}
               className={cn(
-                "rounded-full px-2 py-0.5 font-mono text-[8px] uppercase tracking-wider transition-all whitespace-nowrap",
+                "rounded-full px-2 py-0.5 transition-colors whitespace-nowrap",
                 filterMode === "routes"
                   ? "bg-primary text-primary-foreground font-bold"
                   : "border border-border/60 bg-muted/20 text-muted-foreground hover:text-foreground",
@@ -293,7 +293,7 @@ export function MapOverviewTab({
               return (
                 <div
                   key={device.id}
-                  className="rounded-xl border border-border/60 bg-card/80 p-2 space-y-1.5 hover:border-primary/50 transition-all shadow-2xs glass-inset"
+                  className="rounded-xl border border-border/60 bg-card/80 p-2 space-y-1.5 hover:border-primary/50 transition-colors shadow-2xs"
                 >
                   <div className="flex items-center justify-between gap-1">
                     <div className="flex items-center gap-1.5 min-w-0">
@@ -311,7 +311,7 @@ export function MapOverviewTab({
 
                     <span
                       className={cn(
-                        "inline-flex items-center rounded-full border px-1.5 py-0.2 font-mono text-[7px] font-bold uppercase tracking-wider shrink-0",
+                        "inline-flex items-center rounded-full border px-1.5 py-0.2 shrink-0",
                         reason === "no_coords"
                           ? "border-rose-500/30 bg-rose-500/10 text-rose-500"
                           : "border-amber-500/30 bg-amber-500/10 text-amber-500",
@@ -333,7 +333,7 @@ export function MapOverviewTab({
                     <button
                       type="button"
                       onClick={() => onSelectDevice?.(device)}
-                      className="flex-1 flex items-center justify-center gap-1 rounded-md border border-primary/40 bg-primary/10 py-1 font-mono text-[8px] font-bold uppercase tracking-wider text-primary hover:bg-primary/20 transition-all active:scale-[0.98]"
+                      className="flex-1 flex items-center justify-center gap-1 rounded-md border border-primary/40 bg-primary/10 py-1 text-primary hover:bg-primary/20 transition-colors active:scale-[0.98]"
                     >
                       <span>{t("mapOverview.inspectDock")}</span>
                       <ChevronRight className="size-2.5" />
@@ -341,7 +341,7 @@ export function MapOverviewTab({
 
                     <Link
                       href={detailHref}
-                      className="flex items-center justify-center gap-1 rounded-md border border-border/60 bg-muted/30 px-2 py-1 font-mono text-[8px] font-bold uppercase tracking-wider text-foreground hover:bg-muted/60 transition-all"
+                      className="flex items-center justify-center gap-1 rounded-md border border-border/60 bg-muted/30 px-2 py-1 text-foreground hover:bg-muted/60 transition-colors"
                     >
                       <span>{t("mapOverview.editForm")}</span>
                       <ExternalLink className="size-2 text-muted-foreground" />

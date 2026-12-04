@@ -110,7 +110,7 @@ function renderPortUtilization(
       {hasUsed && (
         <div className="h-1.5 w-full rounded-full bg-muted/60 overflow-hidden border border-border/40">
           <div
-            className={cn("h-full rounded-full transition-all duration-300", barColor)}
+            className={cn("h-full rounded-full transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none", barColor)}
             style={{ width: `${percent}%` }}
           />
         </div>
@@ -161,18 +161,18 @@ export function MapDeviceInspectorDrawer({
     return (
       <div
         className={cn(
-          "absolute bottom-4 z-30 pointer-events-auto transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]",
+          "absolute bottom-4 z-30 pointer-events-auto transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none",
           isSidebarOpen ? "hidden sm:flex sm:left-[362px]" : "left-1/2 -translate-x-1/2",
         )}
       >
-        <div className="rounded-full border border-border/40 bg-background/90 p-1 shadow-xl backdrop-blur-xl glass-inset">
+        <div className="rounded-full border border-border/40 bg-background/90 p-1 shadow-xl">
           <div className="flex items-center gap-2 rounded-full border border-border/60 bg-card/95 px-3 py-1.5 shadow-xs">
             {isCompareMode ? (
               <Scale className="size-3.5 text-primary" />
             ) : (
               <Radio className="size-3.5 text-primary animate-pulse" />
             )}
-            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-foreground">
+            <span className="text-xs font-medium text-foreground">
               {isCompareMode ? t("mapInspector.compareCount", { count: devices.length }) : devices[0].device_name || t("mapInspector.inspectorFallback")}
             </span>
 
@@ -182,7 +182,7 @@ export function MapDeviceInspectorDrawer({
               type="button"
               onClick={() => setIsMinimized(false)}
               title={t("mapInspector.openPanel")}
-              className="flex items-center gap-1 font-mono text-[9px] uppercase tracking-wider text-primary hover:underline"
+              className="flex items-center gap-1 text-xs font-medium text-primary hover:underline"
             >
               <Maximize2 className="size-3" />
               <span>{t("mapInspector.open")}</span>
@@ -214,12 +214,12 @@ export function MapDeviceInspectorDrawer({
       role="complementary"
       aria-label={isCompareMode ? t("mapInspector.compareAria") : t("mapInspector.inspectorAria")}
       className={cn(
-        "absolute bottom-3 right-3 z-30 flex flex-col h-[350px] max-h-[46vh] pointer-events-auto transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]",
+        "absolute bottom-3 right-3 z-30 flex flex-col h-[350px] max-h-[46vh] pointer-events-auto transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none",
         isSidebarOpen ? "hidden sm:flex sm:left-[362px]" : "flex left-3",
         "animate-in fade-in slide-in-from-bottom-8",
       )}
     >
-      <div className="flex flex-col h-full w-full rounded-2xl border border-border/40 bg-card/95 p-1.5 shadow-2xl backdrop-blur-xl glass-inset">
+      <div className="flex flex-col h-full w-full rounded-2xl border border-border/40 bg-card/95 p-1.5 shadow-2xl">
         <div className="flex flex-col h-full w-full rounded-[calc(1rem-0.15rem)] border border-border/60 bg-card/85 p-3 overflow-hidden">
           {/* Header */}
           <div className="flex items-center justify-between gap-2 border-b border-border/40 pb-2 mb-2 shrink-0">
@@ -229,7 +229,7 @@ export function MapDeviceInspectorDrawer({
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-muted-foreground block truncate">
+                  <span className="font-mono text-[9px] text-muted-foreground block truncate">
                     {isCompareMode ? t("mapInspector.compare") : t("mapInspector.inspector")}
                   </span>
                   <Badge variant="outline" className="h-4 rounded-full px-1.5 font-mono text-[8px] font-bold border-primary/30 bg-primary/10 text-primary">
@@ -249,7 +249,7 @@ export function MapDeviceInspectorDrawer({
                 type="button"
                 onClick={() => setIsMinimized(true)}
                 title={t("mapInspector.minimize")}
-                className="size-7 flex items-center justify-center rounded-full border border-border/60 text-muted-foreground hover:bg-muted/60 hover:text-foreground transition-all active:scale-95"
+                className="size-7 flex items-center justify-center rounded-full border border-border/60 text-muted-foreground hover:bg-muted/60 hover:text-foreground transition-colors active:translate-y-px"
               >
                 <Minus className="size-3.5" />
               </button>
@@ -258,7 +258,7 @@ export function MapDeviceInspectorDrawer({
                 type="button"
                 onClick={onClose}
                 title={t("mapInspector.close")}
-                className="size-7 flex items-center justify-center rounded-full border border-border/60 text-muted-foreground hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30 transition-all active:scale-95"
+                className="size-7 flex items-center justify-center rounded-full border border-border/60 text-muted-foreground hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30 transition-colors active:translate-y-px"
               >
                 <X className="size-3.5" />
               </button>
@@ -272,7 +272,7 @@ export function MapDeviceInspectorDrawer({
               {isCompareMode ? (
                 <>
                   <div className="space-y-2.5">
-                    <span className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground block">
+                    <span className="text-xs font-medium text-muted-foreground block">
                       {t("mapInspector.spatialRelations")}:
                     </span>
 
@@ -298,7 +298,7 @@ export function MapDeviceInspectorDrawer({
                       <button
                         type="button"
                         onClick={() => onConnectDevicesRoute(dev1, dev2)}
-                        className="w-full flex items-center justify-center gap-1.5 rounded-lg border border-primary/40 bg-primary/20 py-2 font-mono text-[10px] font-bold uppercase tracking-wider text-primary hover:bg-primary/30 active:scale-[0.98] transition-all shadow-xs"
+                        className="w-full flex items-center justify-center gap-1.5 rounded-lg border border-primary/40 bg-primary/20 py-2 text-xs font-medium text-primary hover:bg-primary/30 active:scale-[0.98] transition-colors shadow-xs"
                         title={t("mapInspector.routeBetween")}
                       >
                         <Route className="size-3.5" />
@@ -314,12 +314,12 @@ export function MapDeviceInspectorDrawer({
               ) : (
                 <>
                   <div className="space-y-2.5">
-                    <span className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground block">
+                    <span className="text-xs font-medium text-muted-foreground block">
                       {t("mapInspector.selectionInfo")}:
                     </span>
 
                     <div className="rounded-lg border border-primary/20 bg-background/50 p-2 space-y-1">
-                      <span className="font-mono text-[8px] uppercase tracking-wider text-muted-foreground block font-bold">
+                      <span className="text-muted-foreground block font-bold">
                         Multi-Select
                       </span>
                       <p className="text-[10px] text-muted-foreground leading-snug">
@@ -333,7 +333,7 @@ export function MapDeviceInspectorDrawer({
                       <button
                         type="button"
                         onClick={() => onSetNavigationDestination(dev1)}
-                        className="w-full flex items-center justify-center gap-1.5 rounded-lg border border-primary/40 bg-primary/20 py-2 font-mono text-[10px] font-bold uppercase tracking-wider text-primary hover:bg-primary/30 active:scale-[0.98] transition-all shadow-xs"
+                        className="w-full flex items-center justify-center gap-1.5 rounded-lg border border-primary/40 bg-primary/20 py-2 text-xs font-medium text-primary hover:bg-primary/30 active:scale-[0.98] transition-colors shadow-xs"
                         title={t("mapInspector.navigateHere")}
                       >
                         <Navigation className="size-3.5" />
@@ -363,7 +363,7 @@ export function MapDeviceInspectorDrawer({
                 return (
                   <div
                     key={device.id}
-                    className="w-[300px] sm:w-[310px] shrink-0 flex flex-col justify-between rounded-xl border border-border/60 bg-muted/15 p-3 shadow-2xs glass-inset transition-all"
+                    className="w-[300px] sm:w-[310px] shrink-0 flex flex-col justify-between rounded-xl border border-border/60 bg-muted/15 p-3 shadow-2xs transition-colors"
                   >
                     {/* Card Header */}
                     <div className="space-y-1.5 border-b border-border/40 pb-2">
@@ -372,7 +372,7 @@ export function MapDeviceInspectorDrawer({
                           <span className="flex size-5 items-center justify-center rounded-full bg-primary text-primary-foreground font-mono text-[9px] font-bold shrink-0">
                             {idx + 1}
                           </span>
-                          <span className="font-mono text-[8px] uppercase tracking-wider font-bold text-muted-foreground">
+                          <span className="font-bold text-muted-foreground">
                             {device.device_type_key || "DEV"}
                           </span>
                         </div>
@@ -398,15 +398,15 @@ export function MapDeviceInspectorDrawer({
                     {/* Attributes Grid */}
                     <div className="grid grid-cols-2 gap-1.5 text-[10px] py-1.5">
                       <div className="rounded-lg border border-border/40 bg-card/60 p-1.5">
-                        <span className="font-mono text-[7px] uppercase tracking-wider text-muted-foreground block mb-0.5">{t("mapInspector.parentPop")}</span>
+                        <span className="text-muted-foreground block mb-0.5">{t("mapInspector.parentPop")}</span>
                         <span className="font-semibold text-foreground block truncate" title={popLabel}>{popLabel}</span>
                       </div>
                       <div className="rounded-lg border border-border/40 bg-card/60 p-1.5">
-                        <span className="font-mono text-[7px] uppercase tracking-wider text-muted-foreground block mb-0.5">Region</span>
+                        <span className="text-muted-foreground block mb-0.5">Region</span>
                         <span className="font-semibold text-foreground block truncate" title={regionLabel}>{regionLabel}</span>
                       </div>
                       <div className="col-span-2 rounded-lg border border-border/40 bg-card/60 p-1.5">
-                        <span className="font-mono text-[7px] uppercase tracking-wider text-muted-foreground block mb-0.5">{t("mapInspector.portUtil")}</span>
+                        <span className="text-muted-foreground block mb-0.5">{t("mapInspector.portUtil")}</span>
                         {renderPortUtilization(t, device.total_ports, device.used_ports, device.splitter_ratio)}
                       </div>
                       <div className="col-span-2 rounded-lg border border-border/40 bg-card/60 p-1.5">
@@ -440,7 +440,7 @@ export function MapDeviceInspectorDrawer({
                     <div className="pt-1.5 border-t border-border/40 flex items-center gap-1.5">
                       <Link
                         href={detailHref}
-                        className="flex-1 flex items-center justify-center gap-1 rounded-lg border border-border/60 bg-muted/30 py-1.5 font-mono text-[9px] font-bold uppercase tracking-wider text-foreground hover:bg-muted/60 transition-all active:scale-[0.98]"
+                        className="flex-1 flex items-center justify-center gap-1 rounded-lg border border-border/60 bg-muted/30 py-1.5 text-xs font-medium text-foreground hover:bg-muted/60 transition-colors active:scale-[0.98]"
                       >
                         <span>{t("mapInspector.detail")}</span>
                         <ExternalLink className="size-2.5 text-muted-foreground" />
@@ -450,7 +450,7 @@ export function MapDeviceInspectorDrawer({
                           type="button"
                           onClick={() => onSetNavigationDestination(device)}
                           title={t("mapInspector.navigateTo")}
-                          className="size-7 flex items-center justify-center rounded-lg border border-border/60 bg-muted/20 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all active:scale-95 shrink-0"
+                          className="size-7 flex items-center justify-center rounded-lg border border-border/60 bg-muted/20 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors active:translate-y-px shrink-0"
                         >
                           <Navigation className="size-3" />
                         </button>

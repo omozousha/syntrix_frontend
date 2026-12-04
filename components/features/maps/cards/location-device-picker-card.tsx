@@ -30,7 +30,7 @@ export function LocationDevicePickerCard({
     <div
       role="dialog"
       aria-label={t("mapPicker.groupedDevicesAria")}
-      className="absolute left-1/2 top-16 z-30 -translate-x-1/2 w-[min(340px,calc(100vw-2rem))] rounded-2xl border border-border/40 bg-card/95 p-2 shadow-xl backdrop-blur-md glass-inset transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] animate-in fade-in zoom-in-95"
+      className="absolute left-1/2 top-16 z-30 -translate-x-1/2 w-[min(340px,calc(100vw-2rem))] rounded-2xl border border-border/40 bg-card/95 p-2 shadow-xl transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none animate-in fade-in zoom-in-95"
     >
       <div className="rounded-[calc(1rem-0.25rem)] border border-border/60 bg-card/80 p-3">
         {/* Header */}
@@ -38,7 +38,7 @@ export function LocationDevicePickerCard({
           <div>
             <div className="flex items-center gap-1.5 mb-0.5">
               <span className="inline-block size-2 rounded-full bg-primary animate-pulse" />
-              <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">
+              <p className="font-mono text-xs font-medium text-muted-foreground">
                 Grouped Devices
               </p>
             </div>
@@ -72,7 +72,7 @@ export function LocationDevicePickerCard({
                   onSelectDevice(device, Boolean(e.shiftKey));
                 }}
                 className={cn(
-                  "w-full flex items-center justify-between gap-2 rounded-xl border px-2.5 py-2 text-left transition-all duration-200 active:scale-[0.98]",
+                  "w-full flex items-center justify-between gap-2 rounded-xl border px-2.5 py-2 text-left transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none active:scale-[0.98]",
                   isSelected
                     ? "border-primary/50 bg-primary/10 text-primary shadow-2xs"
                     : "border-border/50 bg-muted/10 text-foreground hover:bg-muted/30 hover:border-border/80",
@@ -83,11 +83,11 @@ export function LocationDevicePickerCard({
                     {device.device_name || device.device_id || "Device"}
                   </p>
                   <div className="flex items-center gap-2 mt-0.5">
-                    <span className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+                    <span className="text-xs font-medium text-muted-foreground">
                       {device.device_type_key || "DEVICE"}
                     </span>
                     {device.marker_status && (
-                      <span className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+                      <span className="text-xs font-medium text-muted-foreground">
                         • {device.marker_status}
                       </span>
                     )}

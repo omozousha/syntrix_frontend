@@ -85,17 +85,17 @@ export function MapNavigationTab({
   return (
     <div className="space-y-3 text-xs">
       {/* 1. Origin & Destination Input Group */}
-      <div className="rounded-xl border border-border/60 bg-card p-2.5 shadow-2xs glass-inset space-y-2.5">
+      <div className="rounded-xl border border-border/60 bg-card p-2.5 shadow-2xs space-y-2.5">
         <div className="space-y-1">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">
+            <span className="font-mono text-xs font-medium text-muted-foreground">
               {t("mapNav.origin")}
             </span>
             <Button
               type="button"
               variant="outline"
               size="sm"
-              className="h-5 rounded-full px-2 font-mono text-[9px] uppercase tracking-[0.1em]"
+              className="h-5 rounded-full px-2 font-mono text-xs font-medium"
               onClick={onSetOriginFromGps}
               disabled={isGpsLoading}
             >
@@ -114,7 +114,7 @@ export function MapNavigationTab({
         </div>
 
         <div className="space-y-1">
-          <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">
+          <span className="font-mono text-xs font-medium text-muted-foreground">
             {t("mapNav.destination")}
           </span>
           <Combobox
@@ -134,7 +134,7 @@ export function MapNavigationTab({
             type="button"
             onClick={onCalculateRoute}
             disabled={!selectedDestination || isRouteLoading}
-            className="flex-1 rounded-full font-mono text-[9px] font-bold uppercase tracking-[0.12em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+            className="flex-1 rounded-full font-mono text-[9px] transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
           >
             {isRouteLoading ? (
               <ButtonLoader className="mr-1.5" />
@@ -169,16 +169,16 @@ export function MapNavigationTab({
       {routeResult && (
         <div className="space-y-2.5">
           <div className="grid grid-cols-2 gap-2">
-            <div className="rounded-xl border border-border/60 bg-muted/20 p-2 text-center shadow-2xs glass-inset">
-              <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-muted-foreground block">
+            <div className="rounded-xl border border-border/60 bg-muted/20 p-2 text-center shadow-2xs">
+              <span className="font-mono text-muted-foreground block">
                 {t("mapNav.totalDistance")}
               </span>
               <span className="font-mono text-base font-bold tabular-nums text-primary">
                 {routeResult.distance_km} <span className="text-xs font-normal">km</span>
               </span>
             </div>
-            <div className="rounded-xl border border-border/60 bg-muted/20 p-2 text-center shadow-2xs glass-inset">
-              <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-muted-foreground block">
+            <div className="rounded-xl border border-border/60 bg-muted/20 p-2 text-center shadow-2xs">
+              <span className="font-mono text-muted-foreground block">
                 {t("mapNav.travelEta")}
               </span>
               <span className="font-mono text-base font-bold tabular-nums text-emerald-500">
@@ -193,7 +193,7 @@ export function MapNavigationTab({
                 href={`https://www.google.com/maps/dir/?api=1&destination=${selectedDestination.latitude},${selectedDestination.longitude}`}
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg border border-border/60 bg-background py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-foreground hover:bg-muted active:scale-[0.98] transition-all shadow-xs"
+                className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg border border-border/60 bg-background py-1.5 font-mono text-[9px] text-foreground hover:bg-muted active:scale-[0.98] transition-colors shadow-xs"
               >
                 <ExternalLink className="size-3 text-blue-500" />
                 Google Maps
@@ -202,7 +202,7 @@ export function MapNavigationTab({
                 href={`https://waze.com/ul?ll=${selectedDestination.latitude},${selectedDestination.longitude}&navigate=yes`}
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg border border-border/60 bg-background py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-foreground hover:bg-muted active:scale-[0.98] transition-all shadow-xs"
+                className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg border border-border/60 bg-background py-1.5 font-mono text-[9px] text-foreground hover:bg-muted active:scale-[0.98] transition-colors shadow-xs"
               >
                 <ExternalLink className="size-3 text-cyan-500" />
                 Waze
@@ -213,7 +213,7 @@ export function MapNavigationTab({
           {/* 3. Structured Turn-by-Turn Guidance */}
           <div className="space-y-1.5 pt-1">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[9px] font-bold uppercase tracking-[0.15em] text-muted-foreground">
+              <span className="font-mono text-[9px] text-muted-foreground">
                 {t("mapNav.turnGuide", { count: routeResult.steps.length })}
               </span>
               <span className="font-mono text-[8px] text-muted-foreground">
@@ -231,7 +231,7 @@ export function MapNavigationTab({
                     key={step.index}
                     onClick={() => handleStepClick(step)}
                     className={cn(
-                      "flex items-start gap-2 rounded-xl border p-2 text-[11px] cursor-pointer transition-all duration-200 active:scale-[0.98]",
+                      "flex items-start gap-2 rounded-xl border p-2 text-[11px] cursor-pointer transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none active:scale-[0.98]",
                       isSelected
                         ? "border-primary bg-primary/10 shadow-xs"
                         : "border-border/50 bg-muted/15 hover:border-border/80 hover:bg-muted/30",
@@ -270,7 +270,7 @@ export function MapNavigationTab({
       {!routeResult && (
         <div className="rounded-xl border border-dashed border-border/60 bg-muted/10 p-3 text-center text-muted-foreground space-y-1">
           <Navigation className="size-4 mx-auto text-primary/60 mb-1" />
-          <p className="font-mono text-[9px] uppercase tracking-wider font-semibold text-foreground">
+          <p className="text-xs font-medium text-foreground">
             {t("mapNav.noActiveRoute")}
           </p>
           <p className="text-[10px] text-muted-foreground">

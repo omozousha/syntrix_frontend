@@ -514,11 +514,11 @@ function MapsHostContent({ visible }: { visible: boolean }) {
           <button
             type="button"
             onClick={() => setIsZenMode(false)}
-            className="absolute left-3 top-3 z-30 flex items-center gap-1.5 rounded-full border border-primary/40 bg-card/90 px-3 py-1.5 text-xs shadow-md backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-muted active:scale-[0.98] glass-inset animate-in fade-in"
+            className="absolute left-3 top-3 z-30 flex items-center gap-1.5 rounded-full border border-primary/40 bg-card/90 px-3 py-1.5 text-xs shadow-md transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none hover:bg-muted active:scale-[0.98] animate-in fade-in"
             title={t("maps.exitZenMode")}
           >
             <span className="size-2 rounded-full bg-primary animate-pulse" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] font-semibold text-primary">
+            <span className="font-mono text-xs font-medium text-primary">
               {t("maps.zenModeActive")}
             </span>
           </button>
@@ -564,7 +564,7 @@ function MapsHostContent({ visible }: { visible: boolean }) {
               {/* Maps Canvas Wrapper (Handles Blur during filter loading) */}
               <div
                 className={cn(
-                  "h-full w-full transition-all duration-300 ease-in-out",
+                  "h-full w-full transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none ease-in-out",
                   loading && "blur-[3px] pointer-events-none opacity-80",
                 )}
               >
@@ -616,8 +616,8 @@ function MapsHostContent({ visible }: { visible: boolean }) {
 
               {/* Centered Glass Loader Overlay (Displayed when reloading data) */}
               {loading && data && (
-                <div className="absolute inset-0 z-30 flex items-center justify-center bg-background/10 backdrop-blur-[2px]">
-                  <div className="rounded-2xl border border-border/40 bg-card/90 p-6 shadow-lg glass-inset max-w-sm w-full mx-4">
+                <div className="absolute inset-0 z-30 flex items-center justify-center bg-background/10">
+                  <div className="rounded-2xl border border-border/40 bg-card/90 p-6 shadow-lg max-w-sm w-full mx-4">
                     <AppLoading label={t("maps.updatingTopology")} />
                   </div>
                 </div>
@@ -690,10 +690,10 @@ function MapsHostContent({ visible }: { visible: boolean }) {
                     onClick={() => setDockVisible(true)}
                     title={t("maps.showStatusDock")}
                     aria-label={t("maps.showStatusDock")}
-                    className="flex items-center gap-1.5 rounded-full border border-border/60 bg-card/90 px-3 py-2 text-xs shadow-2xs backdrop-blur-md glass-inset transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-muted active:scale-[0.98]"
+                    className="flex items-center gap-1.5 rounded-full border border-border/60 bg-card/90 px-3 py-2 text-xs shadow-2xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none hover:bg-muted active:scale-[0.98]"
                   >
                     <ChevronUp className="size-4 text-primary" />
-                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] font-semibold">
+                    <span className="font-mono text-xs font-medium">
                       Status
                     </span>
                   </button>

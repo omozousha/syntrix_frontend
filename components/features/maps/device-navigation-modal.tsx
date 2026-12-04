@@ -136,7 +136,7 @@ export function DeviceNavigationModal({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="rounded-full font-mono text-[9px] uppercase tracking-[0.1em]"
+                className="rounded-full font-mono text-xs font-medium"
                 onClick={setOriginFromGps}
                 disabled={gpsLoading}
               >
@@ -153,7 +153,7 @@ export function DeviceNavigationModal({
               type="button"
               disabled={!origin || isRouteLoading}
               onClick={calculateRoute}
-              className="w-full rounded-full font-mono text-[10px] uppercase tracking-[0.12em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+              className="w-full rounded-full font-mono text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
             >
               {isRouteLoading ? <Loader2 className="mr-2 size-4 animate-spin" /> : <Navigation className="mr-2 size-4" />}
               {t("mapNav.calculateRoute")}
@@ -166,7 +166,7 @@ export function DeviceNavigationModal({
               href={googleMapsUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-border/60 px-4 font-mono text-[10px] uppercase tracking-[0.1em] transition-all hover:bg-muted active:scale-[0.98]"
+              className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-border/60 px-4 font-mono text-xs font-medium hover:bg-muted active:scale-[0.98]"
             >
               <ExternalLink className="size-3.5 text-blue-500" />
               Google Maps
@@ -175,7 +175,7 @@ export function DeviceNavigationModal({
               href={wazeUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-border/60 px-4 font-mono text-[10px] uppercase tracking-[0.1em] transition-all hover:bg-muted active:scale-[0.98]"
+              className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-border/60 px-4 font-mono text-xs font-medium hover:bg-muted active:scale-[0.98]"
             >
               <ExternalLink className="size-3.5 text-cyan-500" />
               Waze
@@ -193,15 +193,15 @@ export function DeviceNavigationModal({
           <div className="flex items-center justify-between rounded-xl border border-border/60 bg-muted/20 px-4 py-3">
             <div className="flex items-center gap-6 font-mono tabular-nums">
               <div className="text-center">
-                <span className="text-[9px] uppercase tracking-[0.12em] text-muted-foreground block">{t("mapNav.distance")}</span>
+                <span className="text-xs font-medium text-muted-foreground block">{t("mapNav.distance")}</span>
                 <span className="text-base font-semibold text-primary">{route.distance_km} km</span>
               </div>
               <div className="text-center">
-                <span className="text-[9px] uppercase tracking-[0.12em] text-muted-foreground block">{t("mapNav.eta")}</span>
+                <span className="text-xs font-medium text-muted-foreground block">{t("mapNav.eta")}</span>
                 <span className="text-base font-semibold text-emerald-600">{route.duration_minutes} min</span>
               </div>
               <div className="text-center">
-                <span className="text-[9px] uppercase tracking-[0.12em] text-muted-foreground block">{t("mapNav.steps")}</span>
+                <span className="text-xs font-medium text-muted-foreground block">{t("mapNav.steps")}</span>
                 <span className="text-base font-semibold">{route.steps.length}</span>
               </div>
             </div>

@@ -210,7 +210,7 @@ export function TopMapOmnibar({
       )}
     >
       {/* Outer Double-Bezel Frame */}
-      <div className="flex items-center gap-1.5 rounded-2xl border border-border/40 bg-card/90 p-1.5 shadow-2xl backdrop-blur-xl glass-inset">
+      <div className="flex items-center gap-1.5 rounded-2xl border border-border/40 bg-card/90 p-1.5 shadow-2xl">
         {/* Omnisearch Input with Dropdown Popover */}
         <div className="relative">
           <div className="relative flex items-center">
@@ -225,7 +225,7 @@ export function TopMapOmnibar({
               }}
               onFocus={() => setIsSearchOpen(true)}
               placeholder={t("mapOmnibar.searchPlaceholder")}
-              className="h-8 w-48 sm:w-64 md:w-80 rounded-xl border border-border/60 bg-muted/20 pl-8 pr-14 text-xs text-foreground placeholder:text-muted-foreground/70 focus:border-primary/50 focus:bg-background/80 focus:outline-hidden focus:ring-1 focus:ring-primary/40 transition-all font-mono"
+              className="h-8 w-48 sm:w-64 md:w-80 rounded-xl border border-border/60 bg-muted/20 pl-8 pr-14 text-xs text-foreground placeholder:text-muted-foreground/70 focus:border-primary/50 focus:bg-background/80 focus:outline-hidden focus:ring-1 focus:ring-primary/40 transition-colors font-mono"
             />
 
             {/* Clear / Hotkey indicator */}
@@ -236,7 +236,7 @@ export function TopMapOmnibar({
                   onClick={handleClearQuery}
                   aria-label={t("mapOmnibar.clearSearch")}
                   title={t("mapOmnibar.clearSearchTitle")}
-                  className="size-5 flex items-center justify-center rounded-full text-muted-foreground hover:bg-muted/80 hover:text-foreground transition-all active:scale-95"
+                  className="size-5 flex items-center justify-center rounded-full text-muted-foreground hover:bg-muted/80 hover:text-foreground transition-colors active:translate-y-px"
                 >
                   <X className="size-3" />
                 </button>
@@ -255,7 +255,7 @@ export function TopMapOmnibar({
                 className="fixed inset-0 z-40"
                 onClick={() => setIsSearchOpen(false)}
               />
-              <div className="absolute left-0 top-full mt-1.5 w-72 sm:w-96 rounded-2xl border border-border/40 bg-card/95 p-2 shadow-2xl backdrop-blur-xl glass-inset z-50 max-h-80 overflow-y-auto thin-scrollbar animate-in fade-in zoom-in-95">
+              <div className="absolute left-0 top-full mt-1.5 w-72 sm:w-96 rounded-2xl border border-border/40 bg-card/95 p-2 shadow-2xl z-50 max-h-80 overflow-y-auto thin-scrollbar animate-in fade-in zoom-in-95">
                 {/* 1. Coordinate Match */}
                 {parsedCoord && (
                   <div className="mb-2 pb-2 border-b border-border/40">
@@ -280,7 +280,7 @@ export function TopMapOmnibar({
                 {/* 2. Matched Topology Devices */}
                 {matchedDevices.length > 0 && (
                   <div className="mb-2">
-                    <span className="font-mono text-[8px] font-bold uppercase tracking-[0.18em] text-muted-foreground px-2 py-1 block">
+                    <span className="font-mono text-[8px] text-muted-foreground px-2 py-1 block">
                       {t("mapOmnibar.topologyDevices")} ({matchedDevices.length})
                     </span>
                     <div className="space-y-1">
@@ -315,7 +315,7 @@ export function TopMapOmnibar({
                 {/* 3. Matched Geocoding Addresses */}
                 {geoResults.length > 0 && (
                   <div>
-                    <span className="font-mono text-[8px] font-bold uppercase tracking-[0.18em] text-muted-foreground px-2 py-1 block border-t border-border/30 pt-1.5">
+                    <span className="font-mono text-[8px] text-muted-foreground px-2 py-1 block border-t border-border/30 pt-1.5">
                       {t("mapOmnibar.geographicLocation")}
                     </span>
                     <div className="space-y-1">
@@ -379,7 +379,7 @@ export function TopMapOmnibar({
             <button
               type="button"
               className={cn(
-                "relative flex h-8 items-center gap-1.5 rounded-xl border px-2.5 font-mono text-[10px] font-semibold transition-all active:scale-[0.95]",
+                "relative flex h-8 items-center gap-1.5 rounded-xl border px-2.5 font-mono text-[10px] font-semibold transition-colors active:scale-[0.95]",
                 activeFilterCount > 0
                   ? "border-primary/50 bg-primary/10 text-primary shadow-2xs"
                   : "border-border/60 bg-muted/20 text-muted-foreground hover:bg-muted/40 hover:text-foreground",
@@ -400,10 +400,10 @@ export function TopMapOmnibar({
             align="center"
             side="bottom"
             sideOffset={8}
-            className="w-80 rounded-2xl border border-border/40 bg-card/95 p-3 shadow-2xl backdrop-blur-xl glass-inset animate-in fade-in zoom-in-95"
+            className="w-80 rounded-2xl border border-border/40 bg-card/95 p-3 shadow-2xl animate-in fade-in zoom-in-95"
           >
             <div className="flex items-center justify-between border-b border-border/40 pb-2 mb-2.5">
-              <span className="font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-foreground">
+              <span className="font-mono text-[9px] text-foreground">
                 {t("mapOmnibar.networkFilter")}
               </span>
               {activeFilterCount > 0 && (
@@ -420,7 +420,7 @@ export function TopMapOmnibar({
 
             <div className="space-y-2">
               <div>
-                <label className="font-mono text-[8px] uppercase tracking-wider text-muted-foreground block mb-1">
+                <label className="text-muted-foreground block mb-1">
                   Region
                 </label>
                 <Combobox
@@ -433,7 +433,7 @@ export function TopMapOmnibar({
               </div>
 
               <div>
-                <label className="font-mono text-[8px] uppercase tracking-wider text-muted-foreground block mb-1">
+                <label className="text-muted-foreground block mb-1">
                   Project
                 </label>
                 <Combobox
@@ -446,7 +446,7 @@ export function TopMapOmnibar({
               </div>
 
               <div>
-                <label className="font-mono text-[8px] uppercase tracking-wider text-muted-foreground block mb-1">
+                <label className="text-muted-foreground block mb-1">
                   {t("mapOmnibar.parentPop")}
                 </label>
                 <Combobox
@@ -460,7 +460,7 @@ export function TopMapOmnibar({
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="font-mono text-[8px] uppercase tracking-wider text-muted-foreground block mb-1">
+                  <label className="text-muted-foreground block mb-1">
                     Tenant
                   </label>
                   <Combobox
@@ -472,7 +472,7 @@ export function TopMapOmnibar({
                   />
                 </div>
                 <div>
-                  <label className="font-mono text-[8px] uppercase tracking-wider text-muted-foreground block mb-1">
+                  <label className="text-muted-foreground block mb-1">
                     {t("mapOmnibar.type")}
                   </label>
                   <Combobox
@@ -497,7 +497,7 @@ export function TopMapOmnibar({
             type="button"
             onClick={() => onModeChange("overview")}
             className={cn(
-              "flex h-8 items-center gap-1 rounded-xl px-2.5 font-mono text-[10px] font-semibold transition-all active:scale-[0.95]",
+              "flex h-8 items-center gap-1 rounded-xl px-2.5 font-mono text-[10px] font-semibold transition-colors active:scale-[0.95]",
               activeMode === "overview"
                 ? "bg-foreground text-background shadow-xs font-bold"
                 : "text-muted-foreground hover:bg-muted/40 hover:text-foreground",
@@ -511,7 +511,7 @@ export function TopMapOmnibar({
             type="button"
             onClick={() => onModeChange("homepassed")}
             className={cn(
-              "flex h-8 items-center gap-1 rounded-xl px-2.5 font-mono text-[10px] font-semibold transition-all active:scale-[0.95]",
+              "flex h-8 items-center gap-1 rounded-xl px-2.5 font-mono text-[10px] font-semibold transition-colors active:scale-[0.95]",
               activeMode === "homepassed"
                 ? "border border-cyan-500/50 bg-cyan-500/15 text-cyan-500 shadow-[0_0_12px_rgba(6,182,212,0.25)] font-bold"
                 : "text-muted-foreground hover:bg-muted/40 hover:text-foreground",
@@ -526,7 +526,7 @@ export function TopMapOmnibar({
             type="button"
             onClick={() => onModeChange("osrm")}
             className={cn(
-              "flex h-8 items-center gap-1 rounded-xl px-2.5 font-mono text-[10px] font-semibold transition-all active:scale-[0.95]",
+              "flex h-8 items-center gap-1 rounded-xl px-2.5 font-mono text-[10px] font-semibold transition-colors active:scale-[0.95]",
               activeMode === "osrm"
                 ? "border border-primary/50 bg-primary/15 text-primary shadow-xs font-bold"
                 : "text-muted-foreground hover:bg-muted/40 hover:text-foreground",
@@ -541,7 +541,7 @@ export function TopMapOmnibar({
             type="button"
             onClick={() => onModeChange("fibercut")}
             className={cn(
-              "flex h-8 items-center gap-1 rounded-xl px-2.5 font-mono text-[10px] font-semibold transition-all active:scale-[0.95]",
+              "flex h-8 items-center gap-1 rounded-xl px-2.5 font-mono text-[10px] font-semibold transition-colors active:scale-[0.95]",
               activeMode === "fibercut"
                 ? "border border-rose-500/50 bg-rose-500/15 text-rose-500 shadow-[0_0_12px_rgba(244,63,94,0.25)] font-bold"
                 : "text-muted-foreground hover:bg-muted/40 hover:text-foreground",

@@ -79,7 +79,7 @@ export function MapFloatingLayersControl({
           <button
             type="button"
             className={cn(
-              "relative flex size-9 items-center justify-center rounded-full border border-border/60 bg-card/90 shadow-2xs backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-muted hover:text-foreground active:scale-[0.95] glass-inset",
+              "relative flex size-9 items-center justify-center rounded-full border border-border/60 bg-card/90 shadow-2xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none hover:bg-muted hover:text-foreground active:scale-[0.95]",
               open && "border-primary/50 bg-primary/10 text-primary shadow-[0_0_12px_rgba(var(--primary),0.2)]",
             )}
             title={t("mapLayers.title")}
@@ -98,13 +98,13 @@ export function MapFloatingLayersControl({
           align="end"
           side="top"
           sideOffset={8}
-          className="w-72 rounded-2xl border border-border/40 bg-card/95 p-3 shadow-xl backdrop-blur-xl glass-inset animate-in fade-in zoom-in-95"
+          className="w-72 rounded-2xl border border-border/40 bg-card/95 p-3 shadow-xl animate-in fade-in zoom-in-95"
         >
           {/* Header */}
           <div className="flex items-center justify-between border-b border-border/40 pb-2 mb-2">
             <div className="flex items-center gap-1.5">
               <Layers className="size-3.5 text-primary" />
-              <span className="font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-foreground">
+              <span className="font-mono text-[9px] text-foreground">
                 {t("mapLayers.topologyLayers")}
               </span>
             </div>
@@ -122,7 +122,7 @@ export function MapFloatingLayersControl({
                   key={key}
                   onClick={() => onToggleLayer(key)}
                   className={cn(
-                    "flex items-center justify-between rounded-xl border p-2 cursor-pointer transition-all duration-200 select-none",
+                    "flex items-center justify-between rounded-xl border p-2 cursor-pointer transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none select-none",
                     checked
                       ? "border-border/60 bg-muted/30 hover:bg-muted/50"
                       : "border-transparent bg-transparent hover:bg-muted/20 opacity-60",

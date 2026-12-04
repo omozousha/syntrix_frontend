@@ -53,7 +53,7 @@ export function MapCoverageTab({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             <PieChart className="size-3.5 text-cyan-500" />
-            <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-foreground font-semibold">
+            <span className="font-mono text-xs font-medium">
               {t("mapCoverage.title")}
             </span>
           </div>
@@ -65,7 +65,7 @@ export function MapCoverageTab({
         </div>
 
         <div className="space-y-1">
-          <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground block">
+          <span className="font-mono text-xs font-medium block">
             {t("mapStudio.spatialScope")}
           </span>
           <Combobox
@@ -88,7 +88,7 @@ export function MapCoverageTab({
           <div className="rounded-xl border border-border/60 bg-card p-3 space-y-2.5">
             <div className="space-y-1">
               <div className="flex items-center justify-between">
-                <label className="font-mono text-[9px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
+                <label className="text-xs font-medium text-muted-foreground flex items-center gap-1">
                   <input
                     type="checkbox"
                     checked={homepassedConfig.includeOdp}
@@ -125,7 +125,7 @@ export function MapCoverageTab({
 
             <div className="space-y-1 pt-1 border-t border-border/40">
               <div className="flex items-center justify-between">
-                <label className="font-mono text-[9px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
+                <label className="text-xs font-medium text-muted-foreground flex items-center gap-1">
                   <input
                     type="checkbox"
                     checked={homepassedConfig.includeCables}
@@ -165,14 +165,14 @@ export function MapCoverageTab({
           {homepassedResult && (
             <div className="rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-3 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-cyan-500">
+                <span className="text-xs font-medium text-cyan-500">
                   {t("mapStudio.spatialSummary")}
                 </span>
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
-                  className="h-6 rounded-full px-2 font-mono text-[9px] uppercase tracking-[0.1em]"
+                  className="h-6 rounded-full px-2 font-mono text-xs font-medium"
                   disabled={!homepassedResult.mergedPolygonFeature}
                   onClick={handleDownloadGeoJson}
                 >
@@ -183,7 +183,7 @@ export function MapCoverageTab({
 
               <div className="grid grid-cols-2 gap-2 font-mono tabular-nums text-xs">
                 <div className="rounded-lg border border-border/40 bg-card p-2">
-                  <span className="text-[8px] uppercase tracking-wider text-muted-foreground block">
+                  <span className="text-[8px] text-muted-foreground block">
                     {t("mapStudio.coverageAreaLabel")}
                   </span>
                   <span className="font-bold text-foreground">
@@ -192,7 +192,7 @@ export function MapCoverageTab({
                 </div>
                 <div className="rounded-lg border border-border/40 bg-card p-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[8px] uppercase tracking-wider text-muted-foreground">
+                    <span className="text-[8px] text-muted-foreground">
                       {homepassedResult.exactHomepassedCount > 0 ? "Homepassed" : "Est. Homepassed"}
                     </span>
                     <span

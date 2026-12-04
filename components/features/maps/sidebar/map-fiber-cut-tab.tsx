@@ -43,7 +43,7 @@ export function MapFiberCutTab({
   return (
     <div className="space-y-2 text-xs">
       <div className="space-y-1">
-        <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground block">
+        <span className="font-mono text-xs font-medium block">
           {t("mapStudio.cutSimMode")}
         </span>
         <Combobox
@@ -60,7 +60,7 @@ export function MapFiberCutTab({
 
       {cutMode !== "none" && (
         <div className="space-y-1">
-          <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground block">
+          <span className="font-mono text-xs font-medium block">
             {t("mapStudio.cutTargetLabel", { mode: cutMode === "cable" ? "Cable" : "Connection" })}
           </span>
           <Combobox
@@ -76,7 +76,7 @@ export function MapFiberCutTab({
         <div className="rounded-xl border border-red-200 bg-red-50/80 p-2.5 dark:border-red-900/40 dark:bg-red-950/30 space-y-1.5">
           <div className="flex items-center gap-1.5">
             <Cable className="size-3.5 text-red-600 dark:text-red-400" />
-            <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-red-800 dark:text-red-300 font-semibold block">
+            <span className="font-mono text-xs font-medium dark:text-red-300 font-semibold block">
               Impact Summary
             </span>
           </div>
