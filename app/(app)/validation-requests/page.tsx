@@ -815,10 +815,10 @@ export default function ValidationRequestsPage() {
         <div className="rounded-xl border border-border/60 bg-background/70 px-3 py-2 shadow-2xs">
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-              <Badge variant="secondary" className="h-6 max-w-[46vw] truncate px-2 font-mono text-[9px] uppercase tracking-[0.15em]">
+              <Badge variant="secondary" className="h-6 max-w-[46vw] truncate px-2 text-xs font-medium">
                 {t("validation.approvalCenter")}
               </Badge>
-              <Badge variant="outline" className="h-6 max-w-[34vw] truncate px-2 font-mono text-[9px] uppercase tracking-[0.12em]">
+              <Badge variant="outline" className="h-6 max-w-[34vw] truncate px-2 text-xs font-medium">
                 {activeQueue === "adminregion" ? t("validation.adminRegionQueue") : t("validation.superadminQueue")}
               </Badge>
               <span className="hidden min-w-0 text-[11px] text-muted-foreground md:inline">
@@ -851,7 +851,7 @@ export default function ValidationRequestsPage() {
               bulkActionsSlot={
                 bulkSelectedCount > 0 ? (
                   <div className="flex flex-wrap items-center gap-2 rounded-lg border border-primary/20 bg-primary/5 px-2.5 py-2">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-primary">
+                    <span className="text-xs font-medium text-primary">
                       {t("validation.bulkSelected", { count: bulkSelectedCount })}
                     </span>
                     <div className="ml-auto flex flex-wrap gap-1.5">
@@ -917,7 +917,7 @@ export default function ValidationRequestsPage() {
                 )}
             </RequestList>
 
-            <Card className="hidden min-w-0 overflow-hidden rounded-2xl border-border/60 shadow-xs glass-inset 2xl:block">
+            <Card className="hidden min-w-0 overflow-hidden rounded-2xl border-border/60 shadow-xs 2xl:block">
               <CardHeader className="border-b border-border/60 bg-muted/20 px-3 py-3">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
@@ -1462,7 +1462,7 @@ async function resolveAttachmentCandidates(candidates: string[], token: string):
 function Info({ title, value }: { title: string; value: string }) {
   return (
     <div className="min-w-0 rounded-lg border border-border/50 bg-background px-2.5 py-2 shadow-2xs">
-      <p className="font-mono text-[9px] uppercase leading-4 tracking-[0.12em] text-muted-foreground">{title}</p>
+      <p className="text-xs font-medium leading-4 text-muted-foreground">{title}</p>
       <p className="min-w-0 break-words text-sm font-medium leading-5">{value}</p>
     </div>
   );
@@ -1471,7 +1471,7 @@ function Info({ title, value }: { title: string; value: string }) {
 function InfoSlot({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="min-w-0 rounded-lg border border-border/50 bg-background px-2.5 py-2 shadow-2xs">
-      <p className="font-mono text-[9px] uppercase leading-4 tracking-[0.12em] text-muted-foreground">{title}</p>
+      <p className="text-xs font-medium leading-4 text-muted-foreground">{title}</p>
       <div className="mt-0.5 flex min-h-5 min-w-0 items-center">{children}</div>
     </div>
   );
@@ -2213,7 +2213,7 @@ function EvidenceThumbStrip({
         </button>
       ))}
       {refs.length > availableRefs.length ? (
-        <Badge variant="outline" className="h-6 px-1.5 font-mono text-[9px] uppercase tracking-normal">
+        <Badge variant="outline" className="h-6 px-1.5 text-xs font-medium">
           +{refs.length - availableRefs.length}
         </Badge>
       ) : null}
@@ -2246,7 +2246,7 @@ function EvidenceReviewCard({
           title={t("validation.evidence.photoTitle", { title })}
           description={isFieldValidation ? t("validation.evidence.activeDescription") : t("validation.evidence.attachmentDescription")}
         />
-        {isFieldValidation ? <Badge variant="outline" className="font-mono text-[9px] uppercase tracking-normal">{t("validation.evidence.requestActive")}</Badge> : null}
+        {isFieldValidation ? <Badge variant="outline" className="text-xs font-medium">{t("validation.evidence.requestActive")}</Badge> : null}
       </div>
       {refs.length ? (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
@@ -2273,7 +2273,7 @@ function EvidenceReviewCard({
                   size="sm"
                   onClick={() => void onDownload(ref.candidates)}
                   disabled={!ref.available}
-                  className="h-6 px-2 font-mono text-[9px] uppercase tracking-normal"
+                  className="h-6 px-2 text-xs font-medium"
                 >
                   {t("validation.evidence.download")}
                 </Button>
@@ -2293,7 +2293,7 @@ function RequestStageBanner({ context }: { context: ReviewContext }) {
     <div className={`rounded-xl border px-3 py-2.5 shadow-2xs ${context.toneClassName}`}>
       <div className="flex flex-wrap items-start justify-between gap-2.5">
         <div className="space-y-1">
-          <Badge variant="outline" className="w-fit border-current bg-background/70 font-mono text-[9px] uppercase tracking-[0.12em]">
+          <Badge variant="outline" className="w-fit border-current bg-background/70 text-xs font-medium">
             {context.stageLabel}
           </Badge>
           <div>
@@ -2320,7 +2320,7 @@ function ReviewSectionHeader({
 }) {
   return (
     <div className="space-y-1">
-      <Badge variant="outline" className="w-fit font-mono text-[9px] uppercase tracking-[0.12em]">
+      <Badge variant="outline" className="w-fit text-xs font-medium">
         {eyebrow}
       </Badge>
       <div>
