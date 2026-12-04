@@ -87,9 +87,9 @@ function StatCard({ eyebrow, value, caption, icon: Icon, iconColor }: {
 }) {
   return (
     <div className="rounded-[1.5rem] border border-border/40 bg-muted/10 p-1 shadow-2xs dark:bg-white/[0.01]">
-      <div className="flex items-center justify-between gap-3 rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card glass-inset p-3.5">
+      <div className="flex items-center justify-between gap-3 rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card p-3.5">
         <div className={typeof caption === "string" && caption.length > 30 ? "min-w-0" : ""}>
-          <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">{eyebrow}</p>
+          <p className="text-xs font-medium text-muted-foreground">{eyebrow}</p>
           <p className="mt-0.5 truncate font-mono text-xl font-semibold text-foreground">{value}</p>
           <p className="truncate font-mono text-[11px] text-muted-foreground">{caption}</p>
         </div>
@@ -251,11 +251,11 @@ export default function TrashPage() {
   const headers = useMemo(
     () => [
       selectAllHeader,
-      <span key="h-data" className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">{t("trash.table.data")}</span>,
-      <span key="h-cat" className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">{t("trash.table.category")}</span>,
-      <span key="h-date" className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">{t("trash.table.archiveDate")}</span>,
-      <span key="h-user" className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">{t("trash.table.deletedBy")}</span>,
-      <span key="h-act" className="block text-right font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">{t("trash.table.action")}</span>,
+      <span key="h-data" className="text-xs font-medium text-muted-foreground">{t("trash.table.data")}</span>,
+      <span key="h-cat" className="text-xs font-medium text-muted-foreground">{t("trash.table.category")}</span>,
+      <span key="h-date" className="text-xs font-medium text-muted-foreground">{t("trash.table.archiveDate")}</span>,
+      <span key="h-user" className="text-xs font-medium text-muted-foreground">{t("trash.table.deletedBy")}</span>,
+      <span key="h-act" className="block text-right text-xs font-medium text-muted-foreground">{t("trash.table.action")}</span>,
     ],
     [selectAllHeader, t],
   );
@@ -286,14 +286,14 @@ export default function TrashPage() {
           <p className="truncate font-medium text-foreground">{getDisplayName(getItemResource(selectedCategory, item), item)}</p>
           <p className="truncate font-mono text-[11px] text-muted-foreground">{getIdentifier(getItemResource(selectedCategory, item), item)}</p>
         </div>,
-        <Badge key={`res-${item.id}`} variant="outline" className="font-mono text-[9px] uppercase tracking-[0.12em]">{getItemLabel(selectedCategory, item)}</Badge>,
+        <Badge key={`res-${item.id}`} variant="outline" className="text-xs font-medium">{getItemLabel(selectedCategory, item)}</Badge>,
         <span key={`date-${item.id}`} className="font-mono text-xs tabular-nums text-muted-foreground">{formatDateTime(item.deleted_at)}</span>,
         <span key={`user-${item.id}`} className="block max-w-[150px] truncate font-mono text-xs text-foreground">{resolveUser(item.deleted_by_user_id, userMap, t)}</span>,
         <div key={`act-${item.id}`} className="flex items-center justify-end gap-1.5">
-          <Button type="button" size="sm" variant="outline" className="h-7 rounded-full px-2.5 font-mono text-[9px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]" onClick={(e) => { e.stopPropagation(); setRestoreTarget(item); }} disabled={actionLoading}>
+          <Button type="button" size="sm" variant="outline" className="h-7 rounded-full px-2.5 text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none" onClick={(e) => { e.stopPropagation(); setRestoreTarget(item); }} disabled={actionLoading}>
             <RotateCcw className="mr-1 size-3 text-emerald-500" />{t("trash.contextMenuRestore")}
           </Button>
-          <Button type="button" size="sm" variant="ghost" className="h-7 rounded-full px-2.5 font-mono text-[9px] uppercase tracking-[0.08em] text-destructive hover:bg-destructive/10 hover:text-destructive transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]" onClick={(e) => { e.stopPropagation(); setPurgeTarget(item); setPurgeConfirmInput(""); }} disabled={actionLoading}>
+          <Button type="button" size="sm" variant="ghost" className="h-7 rounded-full px-2.5 text-xs font-medium text-destructive hover:bg-destructive/10 hover:text-destructive transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none" onClick={(e) => { e.stopPropagation(); setPurgeTarget(item); setPurgeConfirmInput(""); }} disabled={actionLoading}>
             <Trash2 className="mr-1 size-3" />{t("trash.button.purge")}
           </Button>
         </div>,
@@ -402,7 +402,7 @@ export default function TrashPage() {
   if (me.role !== "admin") {
     return (
       <div className="flex h-full items-center justify-center">
-        <Card className="max-w-md rounded-2xl border border-border/60 bg-card p-2 shadow-xs glass-inset">
+        <Card className="max-w-md rounded-2xl border border-border/60 bg-card p-2 shadow-xs">
           <CardHeader>
             <CardTitle>{t("trash.accessDeniedTitle")}</CardTitle>
             <CardDescription>{t("trash.accessDeniedDescription")}</CardDescription>
@@ -417,14 +417,14 @@ export default function TrashPage() {
       <div className="space-y-4 pr-3 pb-8">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">{t("trash.eyebrow")}</p>
+            <p className="text-xs font-medium text-muted-foreground">{t("trash.eyebrow")}</p>
             <h1 className="text-xl font-semibold tracking-tight text-foreground">{t("trash.title")}</h1>
             <p className="text-xs text-muted-foreground">{t("trash.description")}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary" className="font-mono text-[9px] uppercase tracking-[0.12em]">{t("trash.adminOnly")}</Badge>
+            <Badge variant="secondary" className="text-xs font-medium">{t("trash.adminOnly")}</Badge>
             {activeFilterCount ? (
-              <Badge variant="outline" className="font-mono text-[9px] uppercase tracking-[0.12em]">
+              <Badge variant="outline" className="text-xs font-medium">
                 {t("trash.filter.activeFilter", { count: activeFilterCount })}
               </Badge>
             ) : null}
@@ -438,10 +438,10 @@ export default function TrashPage() {
           <StatCard eyebrow={t("trash.stat.lastArchive")} value={formatDateTime(latestDeletedAt)} caption={t("trash.stat.lastArchiveCaption")} icon={RotateCcw} iconColor="text-emerald-500" />
         </div>
 
-        <div className="rounded-2xl border border-border/60 bg-card p-4 shadow-xs glass-inset space-y-3">
+        <div className="rounded-2xl border border-border/60 bg-card p-4 shadow-xs space-y-3">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[240px_1fr_160px_auto_auto]">
             <div className="space-y-1">
-              <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">{t("trash.filter.category")}</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("trash.filter.category")}</p>
               <Combobox
                 value={selectedCategory.slug}
                 onValueChange={(v) => { setSelectedCategorySlug(v); setPage(1); setSelectedIds(new Set()); }}
@@ -451,7 +451,7 @@ export default function TrashPage() {
               />
             </div>
             <div className="space-y-1">
-              <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">{t("trash.filter.search")}</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("trash.filter.search")}</p>
               <Input
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
@@ -460,7 +460,7 @@ export default function TrashPage() {
               />
             </div>
             <div className="space-y-1">
-              <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">{t("trash.filter.rows")}</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("trash.filter.rows")}</p>
               <Combobox
                 value={String(limit)}
                 onValueChange={(v) => { setPage(1); setLimit(Number(v)); }}
@@ -473,12 +473,12 @@ export default function TrashPage() {
               />
             </div>
             <div className="flex items-end">
-              <Button type="button" className="w-full sm:w-auto rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]" onClick={() => { setPage(1); setSearch(searchInput.trim()); }}>
+              <Button type="button" className="w-full sm:w-auto rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none" onClick={() => { setPage(1); setSearch(searchInput.trim()); }}>
                 <Search className="mr-1.5 size-3.5" />{t("trash.button.apply")}
               </Button>
             </div>
             <div className="flex items-end">
-              <Button type="button" variant="outline" className="w-full sm:w-auto rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]" onClick={() => { setSelectedCategorySlug(ALL_TRASH_CATEGORY.slug); setSearchInput(""); setSearch(""); setPage(1); setSelectedIds(new Set()); }} disabled={loading}>
+              <Button type="button" variant="outline" className="w-full sm:w-auto rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none" onClick={() => { setSelectedCategorySlug(ALL_TRASH_CATEGORY.slug); setSearchInput(""); setSearch(""); setPage(1); setSelectedIds(new Set()); }} disabled={loading}>
                 <X className="mr-1.5 size-3.5" />{t("trash.button.reset")}
               </Button>
             </div>
@@ -500,21 +500,21 @@ export default function TrashPage() {
 
         {selectedIds.size > 0 && (
           <div className="rounded-2xl border border-primary/40 bg-primary/5 p-1 shadow-xs animate-in fade-in slide-in-from-top-2 duration-300">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[calc(1rem-0.25rem)] border border-primary/30 bg-card glass-inset px-4 py-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[calc(1rem-0.25rem)] border border-primary/30 bg-card px-4 py-2.5">
               <div className="flex items-center gap-2.5">
-                <Badge variant="outline" className="border-primary/40 bg-primary/10 font-mono text-[9px] uppercase tracking-[0.12em] text-primary">
+                <Badge variant="outline" className="border-primary/40 bg-primary/10 text-xs font-medium text-primary">
                   <span className="mr-1 font-semibold tabular-nums">{selectedIds.size}</span> {t("trash.selectedCount", { count: selectedIds.size })}
                 </Badge>
                 <p className="hidden text-xs text-muted-foreground sm:inline">{t("trash.selectedHint")}</p>
               </div>
               <div className="flex items-center gap-2">
-                <Button type="button" size="sm" variant="outline" className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]" disabled={actionLoading} onClick={() => setBulkRestoreOpen(true)}>
+                <Button type="button" size="sm" variant="outline" className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none" disabled={actionLoading} onClick={() => setBulkRestoreOpen(true)}>
                   <RotateCcw className="mr-1.5 size-3.5 text-emerald-500" />{t("trash.button.restoreSelected")}
                 </Button>
-                <Button type="button" size="sm" variant="destructive" className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]" disabled={actionLoading} onClick={() => setBulkPurgeOpen(true)}>
+                <Button type="button" size="sm" variant="destructive" className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none" disabled={actionLoading} onClick={() => setBulkPurgeOpen(true)}>
                   <Trash2 className="mr-1.5 size-3.5" />{t("trash.button.purgeSelected")}
                 </Button>
-                <Button type="button" size="sm" variant="ghost" className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]" onClick={() => setSelectedIds(new Set())}>
+                <Button type="button" size="sm" variant="ghost" className="rounded-full text-xs font-medium text-muted-foreground transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none" onClick={() => setSelectedIds(new Set())}>
                   {t("common.cancel")}
                 </Button>
               </div>
@@ -522,7 +522,7 @@ export default function TrashPage() {
           </div>
         )}
 
-        <div className="rounded-2xl border border-border/60 bg-card p-4 shadow-xs glass-inset space-y-4">
+        <div className="rounded-2xl border border-border/60 bg-card p-4 shadow-xs space-y-4">
           {loading ? (
             <DataTableSkeleton
               columnCount={5}
@@ -580,13 +580,13 @@ export default function TrashPage() {
               {t("trash.pagination.showing", { start: pageStart, end: pageEnd, total })}
             </p>
             <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]" disabled={page <= 1 || loading} onClick={() => setPage((p) => Math.max(1, p - 1))}>
+              <Button variant="outline" size="sm" className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none" disabled={page <= 1 || loading} onClick={() => setPage((p) => Math.max(1, p - 1))}>
                 {t("trash.button.prev")}
               </Button>
               <span className="font-mono text-xs tabular-nums text-muted-foreground">
                 {t("trash.pagination.pageOf", { page, max: Math.max(1, Math.ceil(total / limit)) })}
               </span>
-              <Button variant="outline" size="sm" className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]" disabled={loading || page * limit >= total} onClick={() => setPage((p) => p + 1)}>
+              <Button variant="outline" size="sm" className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none" disabled={loading || page * limit >= total} onClick={() => setPage((p) => p + 1)}>
                 {t("trash.button.next")}
               </Button>
             </div>
@@ -601,8 +601,8 @@ export default function TrashPage() {
             <AlertDialogDescription>{t("trash.dialog.restoreDescription")}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={actionLoading} className="rounded-full transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]">{t("common.cancel")}</AlertDialogCancel>
-            <AlertDialogAction disabled={actionLoading || !restoreTarget} onClick={() => restoreTarget && void handleRestore(restoreTarget)} className="rounded-full transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]">
+            <AlertDialogCancel disabled={actionLoading} className="rounded-full transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none">{t("common.cancel")}</AlertDialogCancel>
+            <AlertDialogAction disabled={actionLoading || !restoreTarget} onClick={() => restoreTarget && void handleRestore(restoreTarget)} className="rounded-full transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none">
               {actionLoading ? t("common.processing") : t("trash.contextMenuRestore")}
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -616,8 +616,8 @@ export default function TrashPage() {
             <AlertDialogDescription>{t("trash.dialog.bulkRestoreDescription", { count: selectedIds.size })}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={actionLoading} className="rounded-full transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]">{t("common.cancel")}</AlertDialogCancel>
-            <AlertDialogAction disabled={actionLoading || selectedIds.size === 0} onClick={() => void handleBulkRestore()} className="rounded-full transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]">
+            <AlertDialogCancel disabled={actionLoading} className="rounded-full transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none">{t("common.cancel")}</AlertDialogCancel>
+            <AlertDialogAction disabled={actionLoading || selectedIds.size === 0} onClick={() => void handleBulkRestore()} className="rounded-full transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none">
               {actionLoading ? t("common.processing") : t("trash.button.restoreSelected")}
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -643,8 +643,8 @@ export default function TrashPage() {
             </p>
           </div>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={actionLoading} className="rounded-full transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]">{t("common.cancel")}</AlertDialogCancel>
-            <AlertDialogAction disabled={actionLoading || !purgeTarget || !singlePurgeReady} onClick={() => purgeTarget && void handlePurge(purgeTarget)} className="rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90 transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]">
+            <AlertDialogCancel disabled={actionLoading} className="rounded-full transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none">{t("common.cancel")}</AlertDialogCancel>
+            <AlertDialogAction disabled={actionLoading || !purgeTarget || !singlePurgeReady} onClick={() => purgeTarget && void handlePurge(purgeTarget)} className="rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90 transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none">
               {actionLoading ? t("common.processing") : t("trash.dialog.purgeTitle").replace("?", "")}
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -670,8 +670,8 @@ export default function TrashPage() {
             </p>
           </div>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={actionLoading} className="rounded-full transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]">{t("common.cancel")}</AlertDialogCancel>
-            <AlertDialogAction disabled={actionLoading || selectedIds.size === 0 || !bulkPurgeReady} onClick={() => void handleBulkPurge()} className="rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90 transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]">
+            <AlertDialogCancel disabled={actionLoading} className="rounded-full transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none">{t("common.cancel")}</AlertDialogCancel>
+            <AlertDialogAction disabled={actionLoading || selectedIds.size === 0 || !bulkPurgeReady} onClick={() => void handleBulkPurge()} className="rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90 transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none">
               {actionLoading ? t("common.processing") : t("trash.dialog.bulkPurgeTitle").replace("?", "")}
             </AlertDialogAction>
           </AlertDialogFooter>

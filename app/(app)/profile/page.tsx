@@ -295,7 +295,7 @@ export default function ProfilePage() {
       <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <Badge variant="secondary" className="font-mono text-[9px] uppercase tracking-[0.18em]">
+            <Badge variant="secondary" className="text-xs font-medium">
               {t("profile.badge")}
             </Badge>
           </div>
@@ -309,7 +309,7 @@ export default function ProfilePage() {
       {/* Main Grid Layout - Utilizes full width on desktop */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         {/* Left Side: Avatar & Summary Card (4 cols on lg+) */}
-        <Card className="min-w-0 rounded-2xl border-border/60 shadow-xs glass-inset overflow-hidden lg:col-span-4 flex flex-col justify-between">
+        <Card className="min-w-0 rounded-2xl border-border/60 shadow-xs overflow-hidden lg:col-span-4 flex flex-col justify-between">
           <CardHeader className="p-4 sm:p-6 border-b border-border/40 bg-muted/20 text-center flex flex-col items-center">
             {avatarLoading ? (
               <Skeleton className="size-24 sm:size-28 rounded-full ring-2 ring-border/60" aria-hidden="true" />
@@ -325,7 +325,7 @@ export default function ProfilePage() {
                   {displayedAvatarUrl ? <AvatarImage src={displayedAvatarUrl} alt={me.app_user.full_name} className="object-cover" /> : null}
                   <AvatarFallback className="font-mono font-bold text-2xl bg-primary/10 text-primary">{initials}</AvatarFallback>
                 </Avatar>
-                <span className="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 text-white opacity-0 backdrop-blur-[2px] transition-all duration-300 group-hover:opacity-100">
+                <span className="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 motion-reduce:opacity-none">
                   <Camera className="size-6" />
                 </span>
               </button>
@@ -343,10 +343,10 @@ export default function ProfilePage() {
               <CardTitle className="text-lg sm:text-xl font-bold tracking-tight truncate">{me.app_user.full_name}</CardTitle>
               <CardDescription className="font-mono text-xs text-muted-foreground truncate">{me.app_user.email}</CardDescription>
               <div className="flex items-center justify-center gap-1.5 pt-1">
-                <Badge variant="outline" className="font-mono text-[9px] uppercase tracking-[0.18em] rounded-md">
+                <Badge variant="outline" className="text-xs font-medium rounded-md">
                   {formatRoleLabel(me.role)}
                 </Badge>
-                <Badge variant="secondary" className="font-mono text-[9px] uppercase tracking-[0.18em] rounded-md">
+                <Badge variant="secondary" className="text-xs font-medium rounded-md">
                   {(me.app_user as { user_code?: string }).user_code || "USER"}
                 </Badge>
               </div>
@@ -389,7 +389,7 @@ export default function ProfilePage() {
                 variant="outline"
                 onClick={() => void handleRemoveAvatar()}
                 disabled={busy}
-                className="w-full h-9 rounded-xl border-destructive/30 text-destructive hover:bg-destructive/10 text-xs font-medium transition-all active:scale-[0.98]"
+                className="w-full h-9 rounded-xl border-destructive/30 text-destructive hover:bg-destructive/10 text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
               >
                 {t("profile.removePhoto")}
               </Button>
@@ -398,7 +398,7 @@ export default function ProfilePage() {
         </Card>
 
         {/* Right Side: Detailed Tabs Forms (8 cols on lg+) */}
-        <Card className="min-w-0 rounded-2xl border-border/60 shadow-xs glass-inset overflow-hidden lg:col-span-8">
+        <Card className="min-w-0 rounded-2xl border-border/60 shadow-xs overflow-hidden lg:col-span-8">
           <CardContent className="p-4 sm:p-6">
             <Tabs defaultValue="profile" className="space-y-4">
               <TabsList className="grid h-auto w-full grid-cols-2 gap-1 rounded-xl bg-muted/40 p-1">
@@ -440,7 +440,7 @@ export default function ProfilePage() {
                       type="button"
                       onClick={() => void handleSaveProfile()}
                       disabled={busy}
-                      className="h-9 rounded-xl px-5 text-xs font-medium transition-all active:scale-[0.98]"
+                      className="h-9 rounded-xl px-5 text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                     >
                       {savingProfile ? <ButtonLoader className="mr-2" /> : null}
                       {t("profile.save")}
@@ -449,7 +449,7 @@ export default function ProfilePage() {
                 </div>
 
                 {/* Detail Scope & Informasi Sistem - Utilizes 3 columns on larger screens */}
-                <Card className="rounded-xl border-border/60 bg-background/50 shadow-2xs glass-inset">
+                <Card className="rounded-xl border-border/60 bg-background/50 shadow-2xs">
                   <CardHeader className="p-4 pb-2">
                     <CardTitle className="text-sm font-semibold tracking-tight">{t("profile.scopeMetaTitle")}</CardTitle>
                     <CardDescription className="text-xs">{t("profile.scopeMetaDescription")}</CardDescription>
@@ -457,26 +457,26 @@ export default function ProfilePage() {
                   <CardContent className="p-4 pt-1 space-y-3">
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                       <div className="space-y-1">
-                        <Label className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">{t("profile.email")}</Label>
+                        <Label className="text-xs font-medium text-muted-foreground">{t("profile.email")}</Label>
                         <Input value={me.app_user.email} disabled className="font-mono text-xs bg-muted/30 rounded-xl truncate" />
                       </div>
                       <div className="space-y-1">
-                        <Label className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">{t("profile.roleName")}</Label>
+                        <Label className="text-xs font-medium text-muted-foreground">{t("profile.roleName")}</Label>
                         <Input value={me.app_user.role_name} disabled className="font-mono text-xs bg-muted/30 rounded-xl" />
                       </div>
                       <div className="space-y-1 sm:col-span-2 xl:col-span-1">
-                        <Label className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">{t("profile.userCode")}</Label>
+                        <Label className="text-xs font-medium text-muted-foreground">{t("profile.userCode")}</Label>
                         <Input value={(me.app_user as { user_code?: string }).user_code || "-"} disabled className="font-mono text-xs bg-muted/30 rounded-xl" />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <div className="space-y-1">
-                        <Label className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">{t("profile.defaultRegion")}</Label>
+                        <Label className="text-xs font-medium text-muted-foreground">{t("profile.defaultRegion")}</Label>
                         <Input value={defaultRegionLabel} disabled className="font-mono text-xs bg-muted/30 rounded-xl" />
                       </div>
                       <div className="space-y-1">
-                        <Label className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">{t("profile.scopeRegionCount")}</Label>
+                        <Label className="text-xs font-medium text-muted-foreground">{t("profile.scopeRegionCount")}</Label>
                         <Input value={String(me.app_user.user_region_scopes?.length || 0)} disabled className="font-mono text-xs tabular-nums bg-muted/30 rounded-xl" />
                       </div>
                     </div>
@@ -485,7 +485,7 @@ export default function ProfilePage() {
               </TabsContent>
 
               <TabsContent value="security" className="space-y-4 pt-2 outline-none">
-                <Card className="rounded-xl border-border/60 bg-background/50 shadow-2xs glass-inset">
+                <Card className="rounded-xl border-border/60 bg-background/50 shadow-2xs">
                   <CardHeader className="p-4 pb-2">
                     <CardTitle className="text-sm font-semibold tracking-tight">{t("profile.updatePassword")}</CardTitle>
                     <CardDescription className="text-xs">
@@ -523,7 +523,7 @@ export default function ProfilePage() {
                         type="button"
                         onClick={() => void handleChangePassword()}
                         disabled={busy}
-                        className="h-9 rounded-xl px-5 text-xs font-medium transition-all active:scale-[0.98]"
+                        className="h-9 rounded-xl px-5 text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                       >
                         {savingPassword ? <ButtonLoader className="mr-2" /> : null}
                         {t("profile.savePassword")}
@@ -532,7 +532,7 @@ export default function ProfilePage() {
                   </CardContent>
                 </Card>
 
-                <Card className="rounded-xl border-border/60 bg-background/50 shadow-2xs glass-inset">
+                <Card className="rounded-xl border-border/60 bg-background/50 shadow-2xs">
                   <CardHeader className="p-4 pb-2">
                     <CardTitle className="text-sm font-semibold tracking-tight">{t("profile.resetLinkTitle")}</CardTitle>
                     <CardDescription className="text-xs">
@@ -541,7 +541,7 @@ export default function ProfilePage() {
                   </CardHeader>
                   <CardContent className="p-4 pt-1 space-y-3">
                     <div className="space-y-1.5">
-                      <Label className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">{t("profile.recoveryEmail")}</Label>
+                      <Label className="text-xs font-medium text-muted-foreground">{t("profile.recoveryEmail")}</Label>
                       <Input value={me.app_user.email} disabled className="font-mono text-xs bg-muted/30 rounded-xl" />
                     </div>
                     <div className="flex justify-end pt-1">
@@ -550,7 +550,7 @@ export default function ProfilePage() {
                         variant="outline"
                         onClick={() => void handleSendResetEmail()}
                         disabled={busy}
-                        className="h-9 rounded-xl border-border/60 text-xs font-medium transition-all active:scale-[0.98]"
+                        className="h-9 rounded-xl border-border/60 text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                       >
                         {sendingReset ? <ButtonLoader className="mr-2" /> : null}
                         {t("profile.sendResetLink")}
