@@ -95,18 +95,18 @@ export default function OdpPublicGuestPortalPage() {
     <main className="min-h-dvh bg-background text-foreground antialiased selection:bg-primary/20 pb-6 sm:pb-8">
       <div className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col p-3 sm:p-6 lg:p-8 space-y-4 sm:space-y-6">
         {/* Header Bar - Solid backdrop for clean scroll overlay */}
-        <header className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/60 bg-card/95 p-3.5 sm:px-6 shadow-sm backdrop-blur-xl glass-inset sticky top-2 z-30">
+        <header className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/60 bg-card/95 p-3.5 sm:px-6 shadow-sm sticky top-2 z-30">
           <div className="flex items-center gap-3">
             <div className="flex size-9 sm:size-10 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary shadow-2xs">
               <QrCode className="size-4 sm:size-5" />
             </div>
             <div>
               <p className="text-sm sm:text-base font-bold tracking-tight text-foreground">{t("fieldQr.portalTitle")}</p>
-              <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">{t("fieldQr.portalSub")}</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("fieldQr.portalSub")}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <Badge variant="outline" className="font-mono text-[9px] uppercase tracking-[0.18em] border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <Badge variant="outline" className="text-xs font-medium border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
               {t("fieldQr.guestAccessBadge")}
             </Badge>
           </div>
@@ -115,7 +115,7 @@ export default function OdpPublicGuestPortalPage() {
         {/* SPA Mobile View Tab Navigation Bar */}
         <div className="block lg:hidden sticky top-16 z-20">
           <Tabs value={activeTab} onValueChange={(val) => setActiveTab(val as "overview" | "details")} className="w-full">
-            <TabsList className="grid h-10 w-full grid-cols-2 rounded-xl bg-card/95 p-1 border border-border/60 shadow-xs backdrop-blur-md">
+            <TabsList className="grid h-10 w-full grid-cols-2 rounded-xl bg-card/95 p-1 border border-border/60 shadow-xs">
               <TabsTrigger value="overview" className="rounded-lg font-mono text-[11px] uppercase tracking-wider font-semibold data-[state=active]:bg-background data-[state=active]:shadow-2xs flex items-center justify-center gap-1.5">
                 <QrCode className="size-3.5" />
                 <span>{t("fieldQr.tabOverview")}</span>
@@ -135,12 +135,12 @@ export default function OdpPublicGuestPortalPage() {
         <div className="grid flex-1 items-start gap-4 sm:gap-6 lg:grid-cols-12">
           {/* Left Column: Hero & Actions (7 cols on Desktop) */}
           <div className={`space-y-4 sm:space-y-6 lg:col-span-7 ${activeTab === "overview" ? "block" : "hidden lg:block"}`}>
-            <div className="rounded-2xl border border-border/60 bg-card p-5 sm:p-8 shadow-xs glass-inset space-y-4">
+            <div className="rounded-2xl border border-border/60 bg-card p-5 sm:p-8 shadow-xs space-y-4">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="secondary" className="font-mono text-[9px] uppercase tracking-[0.18em]">
+                <Badge variant="secondary" className="text-xs font-medium">
                   {t("fieldQr.assetIdBadge")}
                 </Badge>
-                <Badge variant="outline" className="font-mono text-[9px] uppercase tracking-[0.18em]">
+                <Badge variant="outline" className="text-xs font-medium">
                   {t("fieldQr.publicReaderBadge")}
                 </Badge>
               </div>
@@ -159,7 +159,7 @@ export default function OdpPublicGuestPortalPage() {
                   type="button"
                   size="lg"
                   onClick={openSyntrixOne}
-                  className="h-11 rounded-full bg-primary px-6 text-xs sm:text-sm font-semibold text-primary-foreground shadow-xs transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98] hover:bg-primary/90"
+                  className="h-11 rounded-full bg-primary px-6 text-xs sm:text-sm font-semibold text-primary-foreground shadow-xs transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none hover:bg-primary/90"
                 >
                   <Smartphone className="mr-2 size-4" />
                   {t("fieldQr.openInApp")}
@@ -169,7 +169,7 @@ export default function OdpPublicGuestPortalPage() {
                   type="button"
                   size="lg"
                   variant="outline"
-                  className="h-11 rounded-full border-border/60 bg-background/50 px-6 text-xs sm:text-sm font-semibold transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98] hover:bg-muted/20"
+                  className="h-11 rounded-full border-border/60 bg-background/50 px-6 text-xs sm:text-sm font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none hover:bg-muted/20"
                   onClick={() => {
                     window.location.href = APK_DOWNLOAD_URL;
                   }}
@@ -194,7 +194,7 @@ export default function OdpPublicGuestPortalPage() {
 
             {/* Navigation Card if coordinates are present */}
             {device?.latitude != null && device?.longitude != null ? (
-              <Card className="rounded-2xl border border-border/60 bg-card shadow-xs glass-inset p-4 sm:p-5 space-y-3">
+              <Card className="rounded-2xl border border-border/60 bg-card shadow-xs p-4 sm:p-5 space-y-3">
                 <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-foreground">
                   <Navigation className="size-4 text-primary" />
                   <span>{t("fieldQr.navTitle")}</span>
@@ -204,7 +204,7 @@ export default function OdpPublicGuestPortalPage() {
                     href={`https://www.google.com/maps/dir/?api=1&destination=${device.latitude},${device.longitude}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border/60 bg-muted/20 px-4 text-xs font-mono font-medium text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-primary/5 active:scale-[0.98]"
+                    className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border/60 bg-muted/20 px-4 text-xs font-mono font-medium text-foreground transition-[color,background-color,border-color,box-shadow,transform] duration-200 hover:border-primary/50 hover:bg-primary/5 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                   >
                     <MapPin className="size-3.5 text-primary" />
                     Google Maps (<span className="tabular-nums">{device.latitude.toFixed(4)}, {device.longitude.toFixed(4)}</span>)
@@ -213,7 +213,7 @@ export default function OdpPublicGuestPortalPage() {
                     href={`https://waze.com/ul?ll=${device.latitude},${device.longitude}&navigate=yes`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border/60 bg-muted/20 px-4 text-xs font-mono font-medium text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-primary/5 active:scale-[0.98]"
+                    className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border/60 bg-muted/20 px-4 text-xs font-mono font-medium text-foreground transition-[color,background-color,border-color,box-shadow,transform] duration-200 hover:border-primary/50 hover:bg-primary/5 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                   >
                     <Navigation className="size-3.5 text-sky-500" />
                     {t("fieldQr.openWaze")}
@@ -232,7 +232,7 @@ export default function OdpPublicGuestPortalPage() {
 
           {/* Right Column: Device QR Info Panel (5 cols on Desktop) */}
           <div id="device-details-panel" className={`lg:col-span-5 scroll-mt-28 ${activeTab === "details" ? "block" : "hidden lg:block"}`}>
-            <Card className="rounded-2xl border border-border/60 bg-card shadow-xs glass-inset">
+            <Card className="rounded-2xl border border-border/60 bg-card shadow-xs">
               <CardHeader className="border-b border-border/40 bg-muted/10 p-4 sm:p-5">
                 <div className="flex items-center gap-3">
                   <div className="flex size-10 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary shadow-2xs">
@@ -268,7 +268,7 @@ export default function OdpPublicGuestPortalPage() {
                 <div className="space-y-2">
                   <Button
                     type="button"
-                    className="w-full justify-between h-10 rounded-xl bg-primary text-primary-foreground px-4 text-xs font-semibold shadow-xs transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98] hover:bg-primary/90"
+                    className="w-full justify-between h-10 rounded-xl bg-primary text-primary-foreground px-4 text-xs font-semibold shadow-xs transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none hover:bg-primary/90"
                     onClick={openSyntrixOne}
                   >
                     <span>{t("fieldQr.openInAppShort")}</span>
@@ -278,7 +278,7 @@ export default function OdpPublicGuestPortalPage() {
                   <Button
                     type="button"
                     variant="outline"
-                    className="w-full justify-between h-10 rounded-xl border-border/60 bg-background/50 px-4 text-xs font-semibold transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98] hover:bg-muted/20"
+                    className="w-full justify-between h-10 rounded-xl border-border/60 bg-background/50 px-4 text-xs font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none hover:bg-muted/20"
                     onClick={() => {
                       window.location.href = APK_DOWNLOAD_URL;
                     }}
@@ -298,8 +298,8 @@ export default function OdpPublicGuestPortalPage() {
 
 function SafetyPoint({ title, description }: { title: string; description: string }) {
   return (
-    <div className="rounded-xl border border-border/60 bg-card p-3.5 sm:p-4 shadow-2xs glass-inset space-y-1">
-      <p className="font-mono text-[10px] uppercase tracking-[0.15em] font-semibold text-foreground">{title}</p>
+    <div className="rounded-xl border border-border/60 bg-card p-3.5 sm:p-4 shadow-2xs space-y-1">
+      <p className="text-xs font-medium font-semibold text-foreground">{title}</p>
       <p className="text-xs text-muted-foreground leading-relaxed">{description}</p>
     </div>
   );
@@ -308,7 +308,7 @@ function SafetyPoint({ title, description }: { title: string; description: strin
 function InfoRow({ label, value, loading = false }: { label: string; value: string; loading?: boolean }) {
   return (
     <div className="rounded-xl border border-border/50 bg-muted/15 p-3 space-y-1">
-      <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">{label}</p>
+      <p className="text-xs font-medium text-muted-foreground">{label}</p>
       {loading ? (
         <Skeleton className="h-4 w-32 rounded-md bg-muted/40" />
       ) : (
