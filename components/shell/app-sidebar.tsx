@@ -129,7 +129,7 @@ export function AppSidebar({
       <SidebarContent>
         {sections.map((section) => (
           <SidebarGroup key={section.labelKey} className="px-2 py-1.5">
-            <SidebarGroupLabel className="font-mono text-[9px] uppercase tracking-[0.18em] text-sidebar-foreground/60">{t(section.labelKey)}</SidebarGroupLabel>
+            <SidebarGroupLabel className="text-xs font-medium text-sidebar-foreground/60">{t(section.labelKey)}</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu className="gap-1">
                 {section.items.map((item) => {

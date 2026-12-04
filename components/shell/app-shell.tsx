@@ -49,17 +49,17 @@ export function AppShell({
 
       <SidebarInset className="relative h-dvh min-h-0 overflow-hidden bg-sidebar p-2 sm:p-3">
         <div className="flex h-full w-full flex-col overflow-hidden bg-card border-border/50 rounded-2xl border shadow-xs">
-          <header className="sticky top-0 z-20 shrink-0 border-b border-border/30 bg-card/80 backdrop-blur-md">
+          <header className="sticky top-0 z-20 shrink-0 border-b border-border/30 bg-card/80">
             <div className="flex min-h-14 w-full items-center justify-between gap-2 px-3 py-1.5 sm:gap-3 sm:px-6 sm:py-2.5">
               <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
                 <SidebarTrigger className="shrink-0" />
                 <div className="min-w-0 flex-1">
                   <div className="flex min-w-0 items-center gap-2">
-                    <p className="hidden shrink-0 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground sm:block">{pageContext.eyebrow}</p>
-                    <Badge variant="secondary" className="hidden h-5 rounded-md px-1.5 font-mono text-[10px] font-medium uppercase tracking-wide sm:inline-flex">
+                    <p className="hidden shrink-0 text-xs font-medium text-muted-foreground sm:block">{pageContext.eyebrow}</p>
+                    <Badge variant="secondary" className="hidden h-5 rounded-md px-1.5 text-xs font-medium sm:inline-flex">
                       {formatRoleLabel(normalizedRole)}
                     </Badge>
-                    <Badge variant="outline" className="hidden h-5 rounded-md px-1.5 font-mono text-[10px] font-medium md:inline-flex">
+                    <Badge variant="outline" className="hidden h-5 rounded-md px-1.5 text-xs font-medium md:inline-flex">
                       {scopeLabel}
                     </Badge>
                   </div>

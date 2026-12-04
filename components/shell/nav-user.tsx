@@ -318,7 +318,7 @@ export function NavUser({ me, onLogout }: { me: SessionUser; onLogout: () => voi
             <Button type="button" variant="outline" size="icon" className="relative size-9">
               <Bell className="size-4" />
               {notificationCount > 0 ? (
-                <span className="absolute -right-1 -top-1 inline-flex min-w-4 items-center justify-center rounded-full bg-destructive px-1 font-mono text-[9px] font-semibold tabular-nums text-destructive-foreground">
+                <span className="absolute -right-1 -top-1 inline-flex min-w-4 items-center justify-center rounded-full bg-destructive px-1 font-mono text-xs font-semibold tabular-nums text-destructive-foreground">
                   {notificationCount > 9 ? "9+" : notificationCount}
                 </span>
               ) : null}
@@ -327,16 +327,16 @@ export function NavUser({ me, onLogout }: { me: SessionUser; onLogout: () => voi
           <DropdownMenuContent align="end" className="w-[calc(100vw-1rem)] max-w-80 rounded-2xl border border-border/40 bg-muted/10 p-1.5 shadow-xs dark:bg-white/[0.02]">
             <div className="overflow-hidden rounded-[calc(1.25rem-0.25rem)] border border-border/60 bg-popover shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
             <DropdownMenuLabel className="flex items-center justify-between px-2.5 py-2">
-              <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">{t("nav.requestInbox")}</span>
-              <Badge variant="outline" className="font-mono text-[9px] uppercase tracking-[0.12em]">{notificationQueueLabel}</Badge>
+              <span className="text-xs font-medium text-muted-foreground">{t("nav.requestInbox")}</span>
+              <Badge variant="outline" className="text-xs font-medium">{notificationQueueLabel}</Badge>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <div className="space-y-2 px-2 pb-1">
               <div className="flex items-center gap-1">
-                <Button type="button" variant={digestWindow === "daily" ? "default" : "outline"} size="sm" className="h-7 font-mono text-[10px] uppercase tracking-[0.12em]" onClick={() => setDigestWindow("daily")}>
+                <Button type="button" variant={digestWindow === "daily" ? "default" : "outline"} size="sm" className="h-7 text-xs font-medium" onClick={() => setDigestWindow("daily")}>
                   {t("nav.24h")}
                 </Button>
-                <Button type="button" variant={digestWindow === "weekly" ? "default" : "outline"} size="sm" className="h-7 font-mono text-[10px] uppercase tracking-[0.12em]" onClick={() => setDigestWindow("weekly")}>
+                <Button type="button" variant={digestWindow === "weekly" ? "default" : "outline"} size="sm" className="h-7 text-xs font-medium" onClick={() => setDigestWindow("weekly")}>
                   {t("nav.7d")}
                 </Button>
               </div>
@@ -405,7 +405,7 @@ export function NavUser({ me, onLogout }: { me: SessionUser; onLogout: () => voi
                     return (
                       <DropdownMenuItem
                         key={item.id}
-                        className={`relative flex cursor-pointer flex-col items-start gap-1 rounded-xl border border-border/60 bg-background p-2 shadow-2xs transition-all duration-200 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-muted/40 hover:shadow-xs ${
+                        className={`relative flex cursor-pointer flex-col items-start gap-1 rounded-xl border border-border/60 bg-background p-2 shadow-2xs transition-[color,background-color,border-color,box-shadow,transform] duration-200 hover:bg-muted/40 hover:shadow-xs ${
                           item.unread ? "border-primary/25" : ""
                         }`}
                         onClick={() => {
@@ -415,10 +415,10 @@ export function NavUser({ me, onLogout }: { me: SessionUser; onLogout: () => voi
                       >
                         {item.unread ? <span className="absolute bottom-2 left-1 top-2 w-[2px] rounded-full bg-primary" aria-hidden="true" /> : null}
                         <div className="flex w-full items-center justify-between gap-2">
-                          <Badge variant="outline" className="h-4 max-w-[150px] px-1.5 font-mono text-[9px] font-medium uppercase tracking-[0.12em]">
+                          <Badge variant="outline" className="h-4 max-w-[150px] px-1.5 text-xs font-medium">
                             <span className="truncate">{copy.requestType}</span>
                           </Badge>
-                          <Badge variant="outline" className={`font-mono text-[9px] uppercase tracking-[0.12em] ${mappedStatus.className}`}>
+                          <Badge variant="outline" className={`text-xs font-medium ${mappedStatus.className}`}>
                             {mappedStatus.label}
                           </Badge>
                         </div>
@@ -438,7 +438,7 @@ export function NavUser({ me, onLogout }: { me: SessionUser; onLogout: () => voi
                             type="button"
                             variant="ghost"
                             size="sm"
-                            className="h-5 rounded-full px-2 font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground transition-transform duration-200 ease-[cubic-bezier(0.32,0.72,0,1)] hover:text-foreground active:scale-[0.98]"
+                            className="h-5 rounded-full px-2 text-xs text-muted-foreground transition-transform duration-200 hover:text-foreground active:translate-y-px motion-reduce:transform-none"
                             onClick={(event) => {
                               event.preventDefault();
                               event.stopPropagation();
@@ -459,7 +459,7 @@ export function NavUser({ me, onLogout }: { me: SessionUser; onLogout: () => voi
             </ScrollArea>
             <div className="border-t border-border/60">
               <DropdownMenuItem
-                className="cursor-pointer rounded-b-2xl py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-foreground transition-colors hover:bg-muted/50 focus:bg-muted/50"
+                className="cursor-pointer rounded-b-2xl py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted/50 focus:bg-muted/50"
                 onClick={() => router.push(REQUESTS_PATH)}
               >
                 {t("nav.openRequests")}
@@ -522,7 +522,7 @@ function NavUserAccountMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" className="h-9 w-auto rounded-full pl-1 pr-3 py-1 shadow-2xs transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-muted/30 focus-visible:ring-ring/45 active:scale-[0.98]">
+        <Button variant="outline" className="h-9 w-auto rounded-full pl-1 pr-3 py-1 shadow-2xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none hover:bg-muted/30 focus-visible:ring-ring/45 active:translate-y-px motion-reduce:transform-none">
           <Avatar className="size-7 border border-border/40">
             {avatarUrl ? <AvatarImage src={avatarUrl} alt={me.app_user.full_name} /> : null}
             <AvatarFallback>{initials}</AvatarFallback>

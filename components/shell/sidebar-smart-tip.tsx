@@ -45,7 +45,7 @@ export function SidebarSmartTip({
     <div className="rounded-xl border border-sidebar-border/60 bg-sidebar-accent/15 px-3 py-2.5 shadow-2xs dark:bg-white/[0.01]">
       <div className="mb-2 flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
-          <Badge variant="outline" className="rounded-md font-mono text-[9px] uppercase tracking-[0.15em] border-sidebar-border/70 text-muted-foreground bg-background/50">
+          <Badge variant="outline" className="rounded-md text-xs font-medium border-sidebar-border/70 text-muted-foreground bg-background/50">
             {t("tip.label")}
           </Badge>
           <Lightbulb className="size-3.5 text-sidebar-foreground/50" />

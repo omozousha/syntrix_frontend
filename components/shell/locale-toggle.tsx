@@ -29,7 +29,7 @@ export function LocaleToggle() {
           variant="ghost"
           size="sm"
           aria-label={t("locale.select")}
-          className="h-7 gap-0.5 rounded-full px-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-muted/60 hover:text-foreground active:scale-[0.98]"
+          className="h-7 gap-0.5 rounded-full px-1.5 font-mono text-xs font-bold text-muted-foreground transition-colors duration-200 hover:bg-muted/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
         >
           <span>{active.label}</span>
           <ChevronDown className="size-3 text-muted-foreground" />
@@ -42,7 +42,7 @@ export function LocaleToggle() {
             aria-label={t(ariaKey)}
             aria-pressed={locale === value}
             onClick={() => setLocale(value)}
-            className={`cursor-pointer font-mono text-[10px] uppercase tracking-[0.1em] ${
+            className={`cursor-pointer font-mono text-xs font-medium ${
               locale === value ? "bg-muted/60 font-semibold" : ""
             }`}
           >
