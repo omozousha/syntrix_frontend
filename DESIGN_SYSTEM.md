@@ -1,5 +1,7 @@
 # Syntrix Design System — Visual & UI Guidelines
 
+> **RYUX agents:** mulai dari [`DESIGN.md`](./DESIGN.md) untuk konteks ringkas yang RYUX baca otomatis. Dokumen ini adalah spesifikasi lengkap untuk developer dan AI yang butuh detail token, pola, dan QA.
+
 Dokumen ini mendefinisikan standar visual, token CSS, pola layout, interaksi, dan tampilan data untuk seluruh frontend aplikasi **Syntrix**. Wajib dibaca dan diikuti oleh setiap agen AI atau pengembang sebelum mendesain, membangun, atau mengedit UI apa pun.
 
 **Revisi 2026-11-26 (Web Interface Guidelines Alignment).** Standar lama dipengaruhi prinsip landing-page anti-slop (micro-label uppercase, Double-Bezel, ambient orb, transisi serba) — semuanya dihapus. Standar baru berorientasi **aplikasi operasional internal** dan bersumber dari [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines). Identitas Vanguard tetap dipertahankan pada token, tipografi, dan fisika interaksi.
