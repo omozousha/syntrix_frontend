@@ -466,7 +466,7 @@ function AuditTrailTable({
             >
               <div className="flex min-w-0 items-start justify-between gap-2">
                 <div className="min-w-0 space-y-1">
-                  <Badge variant="outline" className="max-w-full whitespace-normal text-left font-mono text-[9px] uppercase tracking-[0.12em]">
+                  <Badge variant="outline" className="max-w-full whitespace-normal text-left text-xs font-medium">
                     {formatAction(item.action_name, t)}
                   </Badge>
                   <p className="break-words text-sm font-medium">{formatEntityName(item, t)}</p>
@@ -557,7 +557,7 @@ function AuditTrailTable({
                     <TableCell className="whitespace-nowrap font-mono text-[10px] tabular-nums text-muted-foreground">{formatDateTime(item.created_at, locale)}</TableCell>
                     <TableCell>
                       <div className="space-y-1">
-                        <Badge variant="outline" className="max-w-full whitespace-normal text-left font-mono text-[9px] uppercase tracking-[0.12em]">
+                        <Badge variant="outline" className="max-w-full whitespace-normal text-left text-xs font-medium">
                           {formatAction(item.action_name, t)}
                         </Badge>
                         {requestId ? <p className="font-mono text-[10px] tabular-nums text-muted-foreground">{requestId}</p> : null}
@@ -604,7 +604,7 @@ function AuditTrailTable({
 
 function AuditMiniField({ label, value }: { label: string; value: string }) {
   return (
-    <div className="min-w-0 rounded-xl border border-border/60 bg-card px-2 py-1.5 shadow-2xs glass-inset">
+    <div className="min-w-0 rounded-xl border border-border/60 bg-card px-2 py-1.5 shadow-2xs">
       <p className="text-[9px] font-medium uppercase text-muted-foreground">{label}</p>
       <p className="break-words text-xs">{value}</p>
     </div>
@@ -649,7 +649,7 @@ function AuditDateRangePicker({
 
 function AuditDetailBlock({ title, value }: { title: string; value: string }) {
   return (
-    <div className="min-w-0 rounded-xl border border-border/60 bg-card p-2 shadow-2xs glass-inset">
+    <div className="min-w-0 rounded-xl border border-border/60 bg-card p-2 shadow-2xs">
       <p className="text-[10px] font-medium uppercase text-muted-foreground">{title}</p>
       <p className="mt-1 break-words font-mono text-xs">{value}</p>
     </div>
@@ -658,7 +658,7 @@ function AuditDetailBlock({ title, value }: { title: string; value: string }) {
 
 function AuditJsonBlock({ title, value }: { title: string; value?: Record<string, unknown> | null }) {
   return (
-    <Collapsible className="min-w-0 rounded-xl border border-border/60 bg-card p-2 shadow-2xs glass-inset">
+    <Collapsible className="min-w-0 rounded-xl border border-border/60 bg-card p-2 shadow-2xs">
       <CollapsibleTrigger asChild>
         <Button type="button" variant="ghost" className="h-7 w-full justify-between px-2 text-xs font-medium">
           {title}
