@@ -9,7 +9,7 @@ import { apiFetch } from "@/lib/api";
 import { clearStoredToken, fetchCurrentUser, getStoredToken, loginWithPassword, storeSessionTokens } from "@/lib/session";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Toggle } from "@/components/ui/toggle";
 import { useTranslate } from "@/lib/use-locale";
@@ -31,6 +31,12 @@ export default function LoginPage() {
   const [resetLoading, setResetLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [isCheckingSession, setIsCheckingSession] = useState(true);
+  const [inlineError, setInlineError] = useState<string | null>(null);
+  const inputRef = useCallback((node: HTMLInputElement | null) => {
+    if (node && typeof window !== "undefined" && window.matchMedia("(pointer: fine)").matches) {
+      node.focus();
+    }
+  }, []);
 
   const nextParam = searchParams.get("next");
   const getNextPath = useCallback(() => {
@@ -67,6 +73,7 @@ export default function LoginPage() {
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
     setLoading(true);
+    setInlineError(null);
     setStatusDialogOpen(true);
     setStatusTitle(t("login.processingTitle"));
     setStatus(t("login.processingDesc"));
@@ -93,6 +100,7 @@ export default function LoginPage() {
       setStatusTitle(t("login.failedTitle"));
       setStatus(t("login.failedDesc", { error: (error as Error).message }));
       setStatusType("destructive");
+      setInlineError((error as Error).message);
     } finally {
       setLoading(false);
     }
@@ -145,7 +153,7 @@ export default function LoginPage() {
               </div>
 
               <div className="max-w-2xl space-y-4">
-                <h1 className="text-5xl font-semibold leading-[1.02] tracking-tight text-foreground text-balance xl:text-6xl">
+                <h1 className="text-balance text-5xl font-semibold leading-[1.02] tracking-tight text-foreground xl:text-6xl">
                   {t("login.heroTitle")}
                 </h1>
                 <p className="max-w-xl text-sm leading-6 text-muted-foreground">
@@ -153,7 +161,7 @@ export default function LoginPage() {
                 </p>
               </div>
 
-                                                        <div className="rounded-2xl border border-border/60 bg-card p-6 shadow-2xs">
+              <div className="rounded-2xl border border-border/60 bg-card p-6 shadow-2xs">
                 <ol className="flex items-start justify-between">
                   <MatrixNode step="01" icon={Network} title={t("login.nodeInventoryTitle")} description={t("login.nodeInventoryDesc")} />
                   <span aria-hidden className="mt-7 h-px flex-1 bg-border" />
@@ -201,16 +209,23 @@ export default function LoginPage() {
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-5 px-6">
-                  <form onSubmit={onSubmit}>
-                    <FieldGroup className="gap-5">
+                  <form onSubmit={onSubmit} noValidate>
+                    <FieldGroup className="gap-4">
                       <Field className="gap-2">
-                                                <FieldLabel htmlFor="email" className="text-sm font-medium text-foreground">{t("login.emailLabel")}</FieldLabel>
-                                                <Input
+                        <FieldLabel htmlFor="email" className="text-sm font-medium text-foreground">
+                          {t("login.emailLabel")}
+                        </FieldLabel>
+                        <Input
                           id="email"
+                          ref={inputRef}
                           type="email"
                           value={email}
-                          onChange={(event) => setEmail(event.target.value)}
+                          onChange={(event) => {
+                            setEmail(event.target.value);
+                            if (inlineError) setInlineError(null);
+                          }}
                           autoComplete="email"
+                          spellCheck={false}
                           placeholder={t("login.emailPlaceholder")}
                           className="h-11 rounded-lg border-border/60 bg-background/80 text-base transition-[border-color,box-shadow,color,background-color] duration-200 ease-out focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:border-ring placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
                           required
@@ -218,23 +233,29 @@ export default function LoginPage() {
                       </Field>
 
                       <Field className="gap-2">
-                                                <FieldLabel htmlFor="password" className="text-sm font-medium text-foreground">{t("login.passwordLabel")}</FieldLabel>
+                        <FieldLabel htmlFor="password" className="text-sm font-medium text-foreground">
+                          {t("login.passwordLabel")}
+                        </FieldLabel>
                         <div className="relative">
-                                                    <Input
+                          <Input
                             id="password"
                             type={showPassword ? "text" : "password"}
                             value={password}
-                            onChange={(event) => setPassword(event.target.value)}
+                            onChange={(event) => {
+                              setPassword(event.target.value);
+                              if (inlineError) setInlineError(null);
+                            }}
                             autoComplete="current-password"
                             placeholder={t("login.passwordPlaceholder")}
-                            className="h-11 rounded-lg border-border/60 bg-background/80 text-base transition-[border-color,box-shadow,color,background-color] duration-200 ease-out focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:border-ring placeholder:text-muted-foreground pr-11 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="h-11 rounded-lg border-border/60 bg-background/80 text-base transition-[border-color,box-shadow,color,background-color] duration-200 ease-out focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:border-ring placeholder:text-muted-foreground pr-12 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20"
+                            aria-invalid={Boolean(inlineError)}
                             required
                           />
                           <Toggle
                             pressed={showPassword}
                             onPressedChange={setShowPassword}
                             size="sm"
-                            className="absolute right-1 top-1/2 size-8 -translate-y-1/2 rounded-md text-muted-foreground transition-[color,background-color] duration-200 data-[state=on]:text-foreground"
+                            className="absolute right-1 top-1/2 size-8 -translate-y-1/2 rounded-md text-muted-foreground transition-colors duration-200 data-[state=on]:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
                             aria-label={showPassword ? t("login.hidePassword") : t("login.showPassword")}
                           >
                             {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
@@ -242,8 +263,12 @@ export default function LoginPage() {
                         </div>
                       </Field>
 
+                      {inlineError ? (
+                        <FieldDescription className="text-destructive">{inlineError}</FieldDescription>
+                      ) : null}
+
                       <div className="space-y-2 pt-1">
-                                                <Button
+                        <Button
                           type="submit"
                           disabled={loading}
                           className="h-11 w-full rounded-lg shadow-sm shadow-primary/20 transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-out hover:shadow-md hover:shadow-primary/25 focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transform-none"
@@ -317,13 +342,13 @@ function MatrixNode({
   description: string;
 }) {
   return (
-    <div className="relative flex flex-col items-center space-y-3 text-center">
+    <li className="flex min-w-0 flex-col items-center gap-2 text-center">
       <div className="flex size-14 items-center justify-center rounded-2xl border border-primary/15 bg-primary/10 text-primary shadow-2xs">
         <Icon className="size-6" />
       </div>
       <span className="font-mono text-xs font-medium tabular-nums text-muted-foreground">{step}</span>
       <p className="text-sm font-semibold leading-tight text-foreground">{title}</p>
       <p className="text-xs leading-relaxed text-muted-foreground">{description}</p>
-    </div>
+    </li>
   );
 }
