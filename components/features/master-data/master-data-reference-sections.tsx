@@ -142,7 +142,7 @@ export function MasterDataReferenceSections({
           return (
             <div
               key={item.slug}
-              className="flex flex-col items-center justify-between gap-2 rounded-2xl border border-dashed border-destructive/40 bg-destructive/5 p-3 text-center shadow-2xs glass-inset"
+              className="flex flex-col items-center justify-between gap-2 rounded-2xl border border-dashed border-destructive/40 bg-destructive/5 p-3 text-center shadow-2xs"
             >
               <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-2 text-destructive">
                 <AlertTriangle className="size-4 shrink-0" />
@@ -150,7 +150,7 @@ export function MasterDataReferenceSections({
               <span className="line-clamp-2 min-h-[2rem] text-xs font-medium leading-tight text-foreground">
                 {item.label}
               </span>
-              <Badge variant="destructive" className="h-4 font-mono text-[9px] uppercase tracking-[0.12em]">
+              <Badge variant="destructive" className="h-4 text-xs font-medium">
                 {t("masterData.reference.errorBadge")}
               </Badge>
             </div>
@@ -162,7 +162,7 @@ export function MasterDataReferenceSections({
             <TooltipTrigger asChild>
               <Link
                 href={`/master-data/list/${item.slug}`}
-                className={`group flex flex-col items-center justify-between gap-2.5 rounded-2xl border border-border/60 bg-card p-3.5 text-center shadow-2xs glass-inset transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:border-primary/45 hover:bg-muted/15 hover:shadow-xs active:scale-[0.98] ${
+                className={`group flex flex-col items-center justify-between gap-2.5 rounded-2xl border border-border/60 bg-card p-3.5 text-center shadow-2xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none hover:border-primary/45 hover:bg-muted/15 hover:shadow-xs active:scale-[0.98] ${
                   isEmpty ? "opacity-60 hover:opacity-100" : ""
                 }`}
               >
@@ -178,7 +178,7 @@ export function MasterDataReferenceSections({
                 </div>
                 <Badge
                   variant={isEmpty ? "outline" : "secondary"}
-                  className={`h-4 min-w-[2rem] px-2 font-mono text-[9px] font-semibold tabular-nums tracking-[0.12em] ${
+                  className={`h-4 min-w-[2rem] px-2 font-mono text-xs font-semibold tabular-nums ${
                     isEmpty ? "border-border/60 text-muted-foreground" : "bg-muted/50 text-foreground"
                   }`}
                 >
@@ -189,7 +189,7 @@ export function MasterDataReferenceSections({
             <TooltipContent side="bottom" className="max-w-64 rounded-xl border border-border/60 bg-popover p-2.5 text-xs shadow-xs">
               <p className="font-semibold text-foreground">{item.label}</p>
               <p className="mt-0.5 text-muted-foreground">{item.description}</p>
-              <div className="mt-1.5 flex items-center justify-between border-t border-border/40 pt-1 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
+              <div className="mt-1.5 flex items-center justify-between border-t border-border/40 pt-1 text-xs font-medium text-muted-foreground">
                 <span>{t(`masterData.section.${item.sectionKey}`)}</span>
                 <span className="font-semibold text-foreground tabular-nums">{t("masterData.reference.itemCount", { count: item.count })}</span>
               </div>
@@ -210,7 +210,7 @@ export function MasterDataReferenceSections({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t("masterData.reference.searchPlaceholder")}
-            className="h-9 rounded-full border-border/60 bg-card pl-9.5 pr-9 text-xs shadow-2xs glass-inset transition-colors duration-200 focus-visible:border-primary/50"
+            className="h-9 rounded-full border-border/60 bg-card pl-9.5 pr-9 text-xs shadow-2xs transition-colors duration-200 focus-visible:border-primary/50"
           />
           {search ? (
             <Button
@@ -230,14 +230,14 @@ export function MasterDataReferenceSections({
           filtered.length > 0 ? (
             <div className="space-y-2">
               <div className="flex items-center justify-between px-1">
-                <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
+                <p className="text-xs font-medium text-muted-foreground">
                   {t("masterData.reference.searchResults", { count: filtered.length })}
                 </p>
                 <Button
                   variant="ghost"
                   size="sm"
                   onClick={() => setSearch("")}
-                  className="h-5 rounded-full px-2 font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground hover:text-foreground"
+                  className="h-5 rounded-full px-2 text-xs font-medium text-muted-foreground hover:text-foreground"
                 >
                   {t("masterData.reference.resetFilter")}
                 </Button>
@@ -247,14 +247,14 @@ export function MasterDataReferenceSections({
           ) : (
             <div className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-border/60 bg-muted/5 py-12 text-center">
               <Search className="size-8 text-muted-foreground/30" />
-              <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+              <p className="text-xs font-medium text-muted-foreground">
                 {t("masterData.reference.noMatch", { search })}
               </p>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => setSearch("")}
-                className="mt-1 rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                className="mt-1 rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
               >
                 {t("masterData.reference.clearSearch")}
               </Button>
@@ -272,13 +272,13 @@ export function MasterDataReferenceSections({
                   <div className="flex items-center justify-between px-0.5">
                     <div className="flex items-center gap-2">
                       <section.icon className={`size-3.5 ${SECTION_COLORS[section.key] ?? "text-muted-foreground"}`} />
-                      <h3 className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-foreground">
+                      <h3 className="text-xs font-semibold text-foreground">
                         {t(section.titleKey)}
                       </h3>
                     </div>
                     <Badge
                       variant="outline"
-                      className="h-4.5 rounded-full border-border/50 px-2 font-mono text-[9px] font-semibold tabular-nums tracking-[0.12em] text-muted-foreground"
+                      className="h-4.5 rounded-full border-border/50 px-2 font-mono text-xs font-semibold tabular-nums text-muted-foreground"
                     >
                       {t("masterData.reference.itemCount", { count: sectionTotal })}
                     </Badge>

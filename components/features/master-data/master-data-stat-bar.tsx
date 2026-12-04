@@ -18,9 +18,9 @@ export function MasterDataStatBar({ totalItems, totalCategories = 21, failedCoun
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {/* Total Item */}
       <div className="rounded-[1.5rem] border border-border/40 bg-muted/10 p-1 shadow-2xs dark:bg-white/[0.01]">
-        <div className="flex items-center justify-between gap-3 rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card glass-inset p-3.5">
+        <div className="flex items-center justify-between gap-3 rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card p-3.5">
           <div className="min-w-0">
-            <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">{t("masterData.stat.totalItems")}</p>
+            <p className="text-xs font-medium text-muted-foreground">{t("masterData.stat.totalItems")}</p>
             <p className="mt-0.5 font-mono text-2xl font-semibold tabular-nums text-foreground">{totalItems}</p>
             <p className="truncate font-mono text-[11px] text-muted-foreground">{t("masterData.stat.totalItemsCaption")}</p>
           </div>
@@ -32,9 +32,9 @@ export function MasterDataStatBar({ totalItems, totalCategories = 21, failedCoun
 
       {/* Kategori Referensi */}
       <div className="rounded-[1.5rem] border border-border/40 bg-muted/10 p-1 shadow-2xs dark:bg-white/[0.01]">
-        <div className="flex items-center justify-between gap-3 rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card glass-inset p-3.5">
+        <div className="flex items-center justify-between gap-3 rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card p-3.5">
           <div className="min-w-0">
-            <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">{t("masterData.stat.referenceCategories")}</p>
+            <p className="text-xs font-medium text-muted-foreground">{t("masterData.stat.referenceCategories")}</p>
             <p className="mt-0.5 font-mono text-2xl font-semibold tabular-nums text-foreground">{totalCategories}</p>
             <p className="truncate font-mono text-[11px] text-muted-foreground">{t("masterData.stat.referenceCategoriesCaption")}</p>
           </div>
@@ -46,9 +46,9 @@ export function MasterDataStatBar({ totalItems, totalCategories = 21, failedCoun
 
       {/* Hak Akses */}
       <div className="rounded-[1.5rem] border border-border/40 bg-muted/10 p-1 shadow-2xs dark:bg-white/[0.01]">
-        <div className="flex items-center justify-between gap-3 rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card glass-inset p-3.5">
+        <div className="flex items-center justify-between gap-3 rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card p-3.5">
           <div className="min-w-0">
-            <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">{t("masterData.stat.manageAuthority")}</p>
+            <p className="text-xs font-medium text-muted-foreground">{t("masterData.stat.manageAuthority")}</p>
             <p className="mt-0.5 font-mono text-xl font-semibold text-foreground">{t("common.admin")}</p>
             <p className="truncate font-mono text-[11px] text-muted-foreground">{t("masterData.stat.manageAuthorityCaption")}</p>
           </div>
@@ -60,9 +60,9 @@ export function MasterDataStatBar({ totalItems, totalCategories = 21, failedCoun
 
       {/* Status Sinkronisasi */}
       <div className="rounded-[1.5rem] border border-border/40 bg-muted/10 p-1 shadow-2xs dark:bg-white/[0.01]">
-        <div className="flex items-center justify-between gap-3 rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card glass-inset p-3.5">
+        <div className="flex items-center justify-between gap-3 rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card p-3.5">
           <div className="min-w-0">
-            <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">{t("masterData.stat.catalogStatus")}</p>
+            <p className="text-xs font-medium text-muted-foreground">{t("masterData.stat.catalogStatus")}</p>
             <p className="mt-0.5 font-mono text-lg font-semibold text-foreground">
               {isReady ? t("masterData.stat.ready") : t("masterData.stat.blocked", { count: blockedCount })}
             </p>

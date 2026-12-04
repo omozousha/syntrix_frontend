@@ -45,7 +45,7 @@ export function MasterDataSkeleton() {
             <Skeleton className="h-4 w-16 rounded-full" />
           </div>
 
-          <div className="rounded-2xl border border-border/60 bg-card p-3.5 shadow-2xs glass-inset">
+          <div className="rounded-2xl border border-border/60 bg-card p-3.5 shadow-2xs">
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7">
               {Array.from({ length: section.tileCount }).map((_, i) => (
                 <div

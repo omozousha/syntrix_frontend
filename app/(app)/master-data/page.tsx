@@ -111,13 +111,13 @@ export default function MasterDataPage() {
   if (me.role !== "admin") {
     return (
       <div className="flex h-full items-center justify-center">
-        <Card className="max-w-md rounded-2xl border border-border/60 bg-card p-2 shadow-xs glass-inset">
+        <Card className="max-w-md rounded-2xl border border-border/60 bg-card p-2 shadow-xs">
           <CardHeader>
             <CardTitle>{t("masterData.accessDeniedTitle")}</CardTitle>
             <CardDescription>{t("masterData.accessDeniedDescription")}</CardDescription>
           </CardHeader>
           <CardContent>
-            <Button asChild variant="outline" className="rounded-full transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]">
+            <Button asChild variant="outline" className="rounded-full transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none">
               <Link href="/data-management">{t("masterData.backToDataManagement")}</Link>
             </Button>
           </CardContent>
@@ -132,18 +132,18 @@ export default function MasterDataPage() {
         {/* Header Eyebrow & Title */}
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">{t("masterData.eyebrow")}</p>
+            <p className="text-xs font-medium text-muted-foreground">{t("masterData.eyebrow")}</p>
             <h1 className="text-xl font-semibold tracking-tight text-foreground">{t("masterData.title")}</h1>
             <p className="text-xs text-muted-foreground">
               {t("masterData.description")}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary" className="font-mono text-[9px] uppercase tracking-[0.12em]">
+            <Badge variant="secondary" className="text-xs font-medium">
               <BookMarked className="mr-1 size-3" />
               {t("masterData.hub")}
             </Badge>
-            <Badge variant="outline" className="font-mono text-[9px] uppercase tracking-[0.12em]">
+            <Badge variant="outline" className="text-xs font-medium">
               {t("masterData.adminOnly")}
             </Badge>
             <AddDataMenu canCreatePop={false} canCreateDevice={false} canManageMaster />
@@ -165,13 +165,13 @@ export default function MasterDataPage() {
             <TabsList className="inline-flex h-auto rounded-full border border-border/50 bg-muted/20 p-1">
               <TabsTrigger
                 value="references"
-                className="rounded-full px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-xs"
+                className="rounded-full px-4 py-1.5 text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-xs"
               >
                 {t("masterData.tab.references")}
               </TabsTrigger>
               <TabsTrigger
                 value="qr-label"
-                className="rounded-full px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-xs"
+                className="rounded-full px-4 py-1.5 text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-xs"
               >
                 {t("masterData.tab.qrLabel")}
               </TabsTrigger>
@@ -179,8 +179,8 @@ export default function MasterDataPage() {
 
             <TabsContent value="references" className="space-y-4">
               {failedCatalogs.length ? (
-                <div className="rounded-2xl border border-amber-300/60 bg-amber-50/50 p-4 shadow-xs glass-inset dark:bg-amber-950/10">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.18em] font-semibold text-amber-700 dark:text-amber-400">{t("masterData.syncWarningTitle")}</p>
+                <div className="rounded-2xl border border-amber-300/60 bg-amber-50/50 p-4 shadow-xs dark:bg-amber-950/10">
+                  <p className="text-xs font-medium font-semibold text-amber-700 dark:text-amber-400">{t("masterData.syncWarningTitle")}</p>
                   <p className="mt-0.5 text-xs text-muted-foreground">
                     {t("masterData.syncWarningBody")}
                   </p>
@@ -188,7 +188,7 @@ export default function MasterDataPage() {
                     {failedCatalogs.map((item) => (
                       <div key={item.slug} className="flex items-center justify-between gap-2 rounded-xl border border-border/40 bg-card px-3 py-2 text-sm">
                         <span className="font-medium">{item.label}</span>
-                        <Badge variant="outline" className="font-mono text-[9px] uppercase tracking-[0.12em]">{item.reason || t("masterData.unknownError")}</Badge>
+                        <Badge variant="outline" className="text-xs font-medium">{item.reason || t("masterData.unknownError")}</Badge>
                       </div>
                     ))}
                   </div>

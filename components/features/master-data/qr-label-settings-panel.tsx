@@ -304,11 +304,11 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
   return (
     <>
       <div className="rounded-[1.5rem] border border-border/40 bg-muted/10 p-1 shadow-2xs dark:bg-white/[0.01]">
-        <div className="rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card glass-inset">
+        <div className="rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card">
           {/* Header */}
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border/40 p-5 pb-4">
             <div className="min-w-0">
-              <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
+              <p className="text-xs font-medium text-muted-foreground">
                 {t("qrLabel.eyebrow")}
               </p>
               <h2 className="mt-0.5 flex items-center gap-2 text-base font-semibold text-foreground">
@@ -319,7 +319,7 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
                 {t("qrLabel.description")}
               </p>
             </div>
-            <Badge variant="secondary" className="font-mono text-[9px] uppercase tracking-[0.12em]">
+            <Badge variant="secondary" className="text-xs font-medium">
               {t("qrLabel.badge")}
             </Badge>
           </div>
@@ -328,7 +328,7 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
             {loading ? (
               <div role="status" aria-label={t("qrLabel.loading")} className="space-y-5">
                 <span className="sr-only">{t("qrLabel.loading")}</span>
-                <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-border/60 bg-muted/15 px-4 py-3 shadow-2xs glass-inset">
+                <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-border/60 bg-muted/15 px-4 py-3 shadow-2xs">
                   <Skeleton className="size-2 rounded-full" />
                   <Skeleton className="h-3 w-20 rounded" />
                   <Skeleton className="h-3 w-40 rounded" />
@@ -352,10 +352,10 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
             {!loading ? (
               <>
                 {/* Status Aktif */}
-                <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-border/60 bg-muted/15 px-4 py-3 text-sm shadow-2xs glass-inset">
+                <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-border/60 bg-muted/15 px-4 py-3 text-sm shadow-2xs">
                   <div className="flex items-center gap-2">
                     <span className="size-2 rounded-full bg-emerald-500" />
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-foreground">{t("qrLabel.logoActive")}</span>
+                    <span className="text-xs font-semibold text-foreground">{t("qrLabel.logoActive")}</span>
                   </div>
                   <Separator orientation="vertical" className="h-4" />
                   <span className="truncate text-xs text-muted-foreground">
@@ -367,7 +367,7 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
                     </span>
                   ) : null}
                   {cropSourceDataUrl ? (
-                    <Badge variant="destructive" className="ml-auto shrink-0 font-mono text-[9px] uppercase tracking-[0.12em]">
+                    <Badge variant="destructive" className="ml-auto shrink-0 text-xs font-medium">
                       {t("qrLabel.unsavedBadge")}
                     </Badge>
                   ) : null}
@@ -378,7 +378,7 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
                   <Button
                     type="button"
                     variant="outline"
-                    className="w-full justify-center gap-2 rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                    className="w-full justify-center gap-2 rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                     onClick={() => setMobilePreviewOpen((v) => !v)}
                   >
                     <Eye className="size-3.5" />
@@ -387,13 +387,13 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
                   {mobilePreviewOpen ? (
                     <div className="mt-3 space-y-2">
                       <div className="flex items-center justify-between gap-2">
-                        <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">{t("qrLabel.previewLabel")}</p>
+                        <p className="text-xs font-medium text-muted-foreground">{t("qrLabel.previewLabel")}</p>
                         <div className="flex items-center gap-1 rounded-xl border border-border/40 bg-muted/20 p-0.5">
                           <Button
                             type="button"
                             size="sm"
                             variant={previewTab === "device" ? "default" : "ghost"}
-                            className="h-6 rounded-lg px-2 font-mono text-[9px] uppercase tracking-[0.06em]"
+                            className="h-6 rounded-lg px-2 text-xs font-medium"
                             onClick={() => setPreviewTab("device")}
                           >
                             {t("qrLabel.previewDeviceTab")}
@@ -402,7 +402,7 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
                             type="button"
                             size="sm"
                             variant={previewTab === "patch_cord" ? "default" : "ghost"}
-                            className="h-6 rounded-lg px-2 font-mono text-[9px] uppercase tracking-[0.06em]"
+                            className="h-6 rounded-lg px-2 text-xs font-medium"
                             onClick={() => setPreviewTab("patch_cord")}
                           >
                             {t("qrLabel.previewPatchCordTab")}
@@ -453,7 +453,7 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
                   onDragLeave={(e) => { e.preventDefault(); setDragActive(false); }}
                   onDrop={(e) => { e.preventDefault(); setDragActive(false); void handleFile(e.dataTransfer.files?.[0] || null); }}
                   className={[
-                    "flex min-h-32 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-4 text-center shadow-2xs glass-inset transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]",
+                    "flex min-h-32 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-4 text-center shadow-2xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none",
                     dragActive ? "border-primary bg-primary/5 text-primary" : "border-border/60 hover:border-primary/50 hover:bg-muted/15",
                     saving ? "pointer-events-none opacity-50" : "",
                   ].join(" ")}
@@ -474,7 +474,7 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
                     {t("qrLabel.uploadHint")}
                   </p>
                   {selectedFile ? (
-                    <Badge variant="secondary" className="mt-2.5 font-mono text-[9px] uppercase tracking-[0.12em]">
+                    <Badge variant="secondary" className="mt-2.5 text-xs font-medium">
                       {t("qrLabel.fileBadge", { name: selectedFile.name })}
                     </Badge>
                   ) : null}
@@ -482,8 +482,8 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
 
                 {/* Crop Controls */}
                 {cropSourceDataUrl ? (
-                  <div className="rounded-2xl border border-border/60 bg-muted/10 p-4 shadow-2xs glass-inset">
-                    <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.18em] font-semibold text-muted-foreground">{t("qrLabel.cropTitle")}</p>
+                  <div className="rounded-2xl border border-border/60 bg-muted/10 p-4 shadow-2xs">
+                    <p className="mb-3 text-xs font-medium font-semibold text-muted-foreground">{t("qrLabel.cropTitle")}</p>
                     <div className="grid gap-4 sm:grid-cols-[160px_minmax(0,1fr)]">
                       <div className="flex aspect-square items-center justify-center overflow-hidden rounded-xl border border-border/60 bg-white shadow-2xs">
                         {cropPreviewDataUrl ? (
@@ -493,7 +493,7 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
                         )}
                       </div>
                       <div className="space-y-3.5">
-                        <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">
+                        <p className="text-xs font-medium text-muted-foreground">
                           {t("qrLabel.cropHint")}
                         </p>
                         <CropRange id="qr-logo-crop-zoom" label={t("qrLabel.cropZoom")} min={1} max={3} step={0.05} value={cropZoom} valueLabel={`${cropZoom.toFixed(2)}x`} onChange={setCropZoom} />
@@ -505,7 +505,7 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
                             size="sm"
                             onClick={() => void handleApplyCrop()}
                             disabled={saving || !cropPreviewDataUrl}
-                            className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                            className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                           >
                             {t("qrLabel.applyCrop")}
                           </Button>
@@ -515,7 +515,7 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
                             variant="outline"
                             onClick={handleCancelCrop}
                             disabled={saving}
-                            className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                            className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                           >
                             {t("qrLabel.cancel")}
                           </Button>
@@ -526,16 +526,16 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
                 ) : null}
 
                 {/* Template Selection Section */}
-                <div className="space-y-4 rounded-2xl border border-border/60 bg-muted/10 p-4 shadow-2xs glass-inset">
+                <div className="space-y-4 rounded-2xl border border-border/60 bg-muted/10 p-4 shadow-2xs">
                   <div className="flex items-center justify-between border-b border-border/40 pb-2">
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground">
+                    <span className="text-xs font-semibold text-foreground">
                       {t("qrLabel.templateSectionTitle")}
                     </span>
                   </div>
 
                   {/* Device Template */}
                   <div className="space-y-2">
-                    <Label className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">
+                    <Label className="text-xs font-medium text-muted-foreground">
                       {t("qrLabel.deviceTemplateLabel")}
                     </Label>
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -545,10 +545,10 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
                         size="sm"
                         onClick={() => setSetting((prev) => ({ ...(prev || {}), device_template_style: "default" }))}
                         disabled={saving}
-                        className="h-auto justify-start rounded-xl p-2.5 text-left transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                        className="h-auto justify-start rounded-xl p-2.5 text-left transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                       >
                         <div className="space-y-0.5">
-                          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em]">
+                          <p className="text-xs font-semibold">
                             {t("qrLabel.deviceTemplateDefault")}
                           </p>
                           <p className="text-[10px] text-muted-foreground opacity-80">
@@ -562,10 +562,10 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
                         size="sm"
                         onClick={() => setSetting((prev) => ({ ...(prev || {}), device_template_style: "hazard" }))}
                         disabled={saving}
-                        className="h-auto justify-start rounded-xl p-2.5 text-left transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                        className="h-auto justify-start rounded-xl p-2.5 text-left transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                       >
                         <div className="space-y-0.5">
-                          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em]">
+                          <p className="text-xs font-semibold">
                             {t("qrLabel.deviceTemplateHazard")}
                           </p>
                           <p className="text-[10px] text-muted-foreground opacity-80">
@@ -579,10 +579,10 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
                         size="sm"
                         onClick={() => setSetting((prev) => ({ ...(prev || {}), device_template_style: "hazard_compact" }))}
                         disabled={saving}
-                        className="h-auto justify-start rounded-xl p-2.5 text-left transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                        className="h-auto justify-start rounded-xl p-2.5 text-left transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                       >
                         <div className="space-y-0.5">
-                          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em]">
+                          <p className="text-xs font-semibold">
                             Hazard Box
                           </p>
                           <p className="text-[10px] text-muted-foreground opacity-80">
@@ -595,7 +595,7 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
 
                   {/* Customer Patch Cord Template */}
                   <div className="space-y-2">
-                    <Label className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">
+                    <Label className="text-xs font-medium text-muted-foreground">
                       {t("qrLabel.patchCordTemplateLabel")}
                     </Label>
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -605,10 +605,10 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
                         size="sm"
                         onClick={() => setSetting((prev) => ({ ...(prev || {}), customer_patch_cord_style: "plain" }))}
                         disabled={saving}
-                        className="h-auto justify-start rounded-xl p-2.5 text-left transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                        className="h-auto justify-start rounded-xl p-2.5 text-left transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                       >
                         <div className="space-y-0.5">
-                          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em]">
+                          <p className="text-xs font-semibold">
                             {t("qrLabel.patchCordTemplatePlain")}
                           </p>
                           <p className="text-[10px] text-muted-foreground opacity-80">
@@ -622,10 +622,10 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
                         size="sm"
                         onClick={() => setSetting((prev) => ({ ...(prev || {}), customer_patch_cord_style: "qr" }))}
                         disabled={saving}
-                        className="h-auto justify-start rounded-xl p-2.5 text-left transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                        className="h-auto justify-start rounded-xl p-2.5 text-left transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                       >
                         <div className="space-y-0.5">
-                          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em]">
+                          <p className="text-xs font-semibold">
                             {t("qrLabel.patchCordTemplateQr")}
                           </p>
                           <p className="text-[10px] text-muted-foreground opacity-80">
@@ -639,7 +639,7 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
 
                 {/* Footer Text */}
                 <div className="space-y-1.5">
-                  <Label htmlFor="qr-footer-text" className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">
+                  <Label htmlFor="qr-footer-text" className="text-xs font-medium text-muted-foreground">
                     {t("qrLabel.footerLabel")}
                   </Label>
                   <Input
@@ -648,7 +648,7 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
                     onChange={(e) => setSetting((prev) => ({ ...(prev || {}), footer_text: e.target.value }))}
                     placeholder={t("qrLabel.footerPlaceholder")}
                     disabled={saving}
-                    className="h-9 rounded-xl border-border/60 bg-card text-xs shadow-2xs glass-inset"
+                    className="h-9 rounded-xl border-border/60 bg-card text-xs shadow-2xs"
                   />
                   <p className="font-mono text-[10px] text-muted-foreground">{t("qrLabel.footerHint")}</p>
                 </div>
@@ -659,7 +659,7 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
                     type="button"
                     onClick={() => void handleSave()}
                     disabled={saving || loading || Boolean(cropSourceDataUrl)}
-                    className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                    className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                   >
                     <Save className="mr-2 size-3.5" />
                     {saving ? t("qrLabel.saving") : t("qrLabel.save")}
@@ -669,7 +669,7 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
                     variant="outline"
                     onClick={() => void handleResetLogo()}
                     disabled={saving || loading}
-                    className="rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+                    className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                   >
                     <RefreshCw className="mr-2 size-3.5" />
                     {t("qrLabel.resetLogo")}
@@ -678,12 +678,12 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
 
                 {/* Error/Success */}
                 {error ? (
-                  <div className="rounded-2xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-xs text-destructive glass-inset">
+                  <div className="rounded-2xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-xs text-destructive">
                     {error}
                   </div>
                 ) : null}
                 {success ? (
-                  <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-700 dark:text-emerald-300 glass-inset">
+                  <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-700 dark:text-emerald-300">
                     {success}
                   </div>
                 ) : null}
@@ -694,13 +694,13 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
           {/* Desktop Preview */}
           <div className="hidden min-w-0 space-y-3 xl:sticky xl:top-4 xl:block xl:self-start">
             <div className="flex items-center justify-between gap-2">
-              <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">{t("qrLabel.previewDesktopTitle")}</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("qrLabel.previewDesktopTitle")}</p>
               <div className="flex items-center gap-1 rounded-xl border border-border/40 bg-muted/20 p-0.5">
                 <Button
                   type="button"
                   size="sm"
                   variant={previewTab === "device" ? "default" : "ghost"}
-                  className="h-6 rounded-lg px-2 font-mono text-[9px] uppercase tracking-[0.06em]"
+                  className="h-6 rounded-lg px-2 text-xs font-medium"
                   onClick={() => setPreviewTab("device")}
                 >
                   {t("qrLabel.previewDeviceTab")}
@@ -709,7 +709,7 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
                   type="button"
                   size="sm"
                   variant={previewTab === "patch_cord" ? "default" : "ghost"}
-                  className="h-6 rounded-lg px-2 font-mono text-[9px] uppercase tracking-[0.06em]"
+                  className="h-6 rounded-lg px-2 text-xs font-medium"
                   onClick={() => setPreviewTab("patch_cord")}
                 >
                   {t("qrLabel.previewPatchCordTab")}
@@ -802,7 +802,7 @@ function CropRange({
   return (
     <div className="grid gap-1.5">
       <div className="flex items-center justify-between gap-3">
-        <Label htmlFor={id} className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">
+        <Label htmlFor={id} className="text-xs font-medium text-muted-foreground">
           {label}
         </Label>
         <span className="font-mono text-[10px] tabular-nums font-semibold">{valueLabel}</span>
