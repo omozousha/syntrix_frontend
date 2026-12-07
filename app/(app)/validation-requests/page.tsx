@@ -2239,7 +2239,7 @@ function EvidenceReviewCard({
   t: TFn;
 }) {
   return (
-    <div className="rounded-xl border border-border/60 p-2.5 shadow-2xs">
+    <div className="rounded-xl bg-muted/10 p-2.5">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <ReviewSectionHeader
           eyebrow={t("validation.eyebrow.evidence")}

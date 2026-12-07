@@ -92,8 +92,8 @@ export function RequestList({
             </SelectContent>
           </Select>
         </div>
-        <div className="min-h-0 overflow-hidden rounded-lg border border-border/60 bg-background shadow-2xs">
-          <div className="flex items-center gap-2 border-b border-border/60 bg-muted/30 px-3 py-1.5 text-xs font-medium text-muted-foreground">
+        <div className="min-h-0 overflow-hidden rounded-lg bg-muted/20">
+          <div className="flex items-center gap-2 border-b border-border/60 bg-muted/40 px-3 py-1.5 text-xs font-medium text-muted-foreground">
             {onCheckedAllChange && (
               <input
                 type="checkbox"
