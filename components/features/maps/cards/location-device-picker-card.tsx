@@ -3,6 +3,7 @@
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslate } from "@/lib/use-locale";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import type { MapDevice } from "@/components/features/maps/topology-map-canvas";
 
 interface LocationDevicePickerCardProps {
@@ -60,7 +61,8 @@ export function LocationDevicePickerCard({
         </div>
 
         {/* Device List */}
-        <div className="space-y-1.5 max-h-56 overflow-y-auto thin-scrollbar pr-0.5">
+        <ScrollArea className="max-h-56 pr-0.5">
+          <div className="space-y-1.5">
           {devices.map((device) => {
             const isSelected = inspectDevices.some((d) => d.id === device.id);
             return (
@@ -105,7 +107,8 @@ export function LocationDevicePickerCard({
               </button>
             );
           })}
-        </div>
+          </div>
+        </ScrollArea>
 
       {/* Tip */}
       <p className="mt-2.5 pt-2 border-t border-border/40 font-mono text-[9px] text-muted-foreground text-center">

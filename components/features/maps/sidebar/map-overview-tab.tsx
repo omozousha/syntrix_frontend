@@ -17,6 +17,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import type { MapDevice, MapRoute } from "../topology-map-canvas";
 import { cn } from "@/lib/utils";
 import { useTranslate } from "@/lib/use-locale";
@@ -189,7 +190,8 @@ export function MapOverviewTab({
         </div>
 
         {/* Filter Segmented Pill Buttons */}
-        <div className="flex items-center gap-1 overflow-x-auto thin-scrollbar pb-0.5" role="group">
+        <ScrollArea className="pb-0.5">
+          <div className="flex items-center gap-1" role="group">
           <button
             type="button"
             onClick={() => setFilterMode("all")}
@@ -240,7 +242,9 @@ export function MapOverviewTab({
               {t("mapOverview.brokenRoutes", { count: routesWithoutGeometry.length })}
             </button>
           )}
-        </div>
+          </div>
+          <ScrollBar orientation="horizontal" />
+        </ScrollArea>
 
         {/* Search inside queue */}
         {filterMode !== "routes" && (
@@ -258,7 +262,8 @@ export function MapOverviewTab({
 
         {/* Queue Items List */}
         {filterMode === "routes" ? (
-          <div className="max-h-[320px] overflow-y-auto space-y-1.5 thin-scrollbar pr-0.5">
+          <ScrollArea className="max-h-[320px] pr-0.5">
+            <div className="space-y-1.5">
             {routesWithoutGeometry.map((route) => (
               <div
                 key={route.id}
@@ -283,9 +288,11 @@ export function MapOverviewTab({
                 </div>
               </div>
             ))}
-          </div>
+            </div>
+          </ScrollArea>
         ) : (
-          <div className="max-h-[320px] overflow-y-auto space-y-1.5 thin-scrollbar pr-0.5">
+          <ScrollArea className="max-h-[320px] pr-0.5">
+            <div className="space-y-1.5">
             {filteredDevices.slice(0, 30).map(({ device, reason }) => {
               const detailHref = `/data-management/list/${(device.device_type_key || "devices").toLowerCase()}/${device.id}`;
               const popName = getPopName(device.pop_id);
@@ -364,7 +371,8 @@ export function MapOverviewTab({
                 <p className="text-[9px] opacity-80">{t("mapOverview.noIssuesDesc")}</p>
               </div>
             )}
-          </div>
+            </div>
+          </ScrollArea>
         )}
       </div>
     </div>

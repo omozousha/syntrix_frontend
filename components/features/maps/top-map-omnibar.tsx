@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Combobox } from "@/components/ui/combobox";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { useNominatimSearch, type NominatimResult } from "@/hooks/use-nominatim-search";
 import type { MapDevice } from "./topology-map-canvas";
 import { cn } from "@/lib/utils";
@@ -255,7 +256,7 @@ export function TopMapOmnibar({
                 className="fixed inset-0 z-40"
                 onClick={() => setIsSearchOpen(false)}
               />
-              <div className="absolute left-0 top-full mt-1.5 w-72 sm:w-96 rounded-2xl border border-border/40 bg-card/95 p-2 shadow-2xl z-50 max-h-80 overflow-y-auto thin-scrollbar animate-in fade-in zoom-in-95">
+              <ScrollArea className="absolute left-0 top-full mt-1.5 w-72 sm:w-96 rounded-2xl border border-border/40 bg-card/95 p-2 shadow-2xl z-50 max-h-80 animate-in fade-in zoom-in-95">
                 {/* 1. Coordinate Match */}
                 {parsedCoord && (
                   <div className="mb-2 pb-2 border-b border-border/40">
@@ -368,7 +369,7 @@ export function TopMapOmnibar({
                     </button>
                   </div>
                 )}
-              </div>
+              </ScrollArea>
             </>
           )}
         </div>

@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { useTranslate, type TFn } from "@/lib/use-locale";
 import type { MapDevice } from "@/components/features/maps/topology-map-canvas";
 
@@ -349,7 +350,8 @@ export function MapDeviceInspectorDrawer({
             </div>
 
             {/* Right Scrollable Device Cards Row */}
-            <div className="flex-1 min-w-0 flex flex-row gap-3 overflow-x-auto thin-scrollbar pb-1 items-stretch">
+            <ScrollArea className="min-w-0 flex-1 pb-1">
+              <div className="flex flex-row gap-3 items-stretch">
               {devices.map((device, idx) => {
                 const lat = device.latitude != null ? Number(device.latitude) : NaN;
                 const lng = device.longitude != null ? Number(device.longitude) : NaN;
@@ -458,7 +460,9 @@ export function MapDeviceInspectorDrawer({
                   </div>
                 );
               })}
-            </div>
+              </div>
+              <ScrollBar orientation="horizontal" />
+            </ScrollArea>
         </div>
       </div>
     </aside>

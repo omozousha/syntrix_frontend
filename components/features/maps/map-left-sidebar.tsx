@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import type { OsgmRouteResult } from "@/lib/api";
 import type { MapDevice, MapRoute } from "./topology-map-canvas";
 import type {
@@ -200,7 +201,8 @@ export function MapLeftSidebar({
             </div>
 
             {/* Scrollable Content Area */}
-            <div className="flex-1 overflow-y-auto space-y-3 pr-1 thin-scrollbar">
+            <ScrollArea className="flex-1 min-h-0 pr-1">
+              <div className="space-y-3">
               {/* Option 1: 2-Pill Tab Bar (Navigasi vs Audit) */}
               <div
                 role="tablist"
@@ -342,7 +344,8 @@ export function MapLeftSidebar({
                   />
                 </div>
               )}
-            </div>
+              </div>
+            </ScrollArea>
 
       </div>
       </aside>

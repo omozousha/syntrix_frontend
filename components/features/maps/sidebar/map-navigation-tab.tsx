@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Combobox } from "@/components/ui/combobox";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { ButtonLoader } from "@/components/app-loading-new";
 import type { OsgmRouteResult, OsgmRouteStep } from "@/lib/api";
 import type { MapDevice } from "../topology-map-canvas";
@@ -221,7 +222,8 @@ export function MapNavigationTab({
               </span>
             </div>
 
-            <div className="space-y-1.5 max-h-[340px] overflow-y-auto thin-scrollbar pr-0.5">
+            <ScrollArea className="max-h-[340px] pr-0.5">
+              <div className="space-y-1.5">
               {routeResult.steps.map((step) => {
                 const isArrive = (step.type || "").toLowerCase() === "arrive";
                 const isSelected = activeStepIndex === step.index;
@@ -262,7 +264,8 @@ export function MapNavigationTab({
                   </div>
                 );
               })}
-            </div>
+              </div>
+            </ScrollArea>
           </div>
         </div>
       )}
