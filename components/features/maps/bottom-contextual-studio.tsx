@@ -392,7 +392,7 @@ export function BottomContextualStudio({
                       </span>
                       <span
                         className={cn(
-                          "rounded px-1 font-mono text-[7px] font-bold uppercase",
+                          "rounded px-1 font-mono text-[7px] font-bold",
                           homepassedResult && homepassedResult.exactHomepassedCount > 0
                             ? "border border-emerald-500/30 bg-emerald-500/15 text-emerald-500"
                             : "border border-border/40 bg-muted/40 text-muted-foreground"

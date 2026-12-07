@@ -63,7 +63,7 @@ export function RequestCard({
               <RequestTypeBadge kind={typeKind} label={typeLabel} className="max-w-full whitespace-normal break-words text-left font-mono text-[9px]" />
             </div>
             <div className="mt-1 flex min-w-0 flex-wrap items-center gap-1.5">
-              <RequestStatusBadge status={status} className="font-mono text-[9px] uppercase" />
+              <RequestStatusBadge status={status} className="font-mono text-[9px]" />
               <span className="min-w-0 break-words text-[11px] leading-relaxed text-muted-foreground">{summary}</span>
             </div>
             <div className="mt-2 flex min-w-0 flex-wrap items-center gap-1.5">

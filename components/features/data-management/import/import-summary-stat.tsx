@@ -13,7 +13,7 @@ export type ImportSummaryStatProps = {
 };
 
 /**
- * Stat summary for import step — label uppercase, value numeric with status color, optional progress bar when total is given.
+ * Stat summary for import step — label, value numeric with status color, optional progress bar when total is given.
  */
 export function ImportSummaryStat({
   label,

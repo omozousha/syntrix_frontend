@@ -277,7 +277,7 @@ export function PatchCordLabelsSection({
                         <Badge variant="secondary" className="font-mono text-[10px] tracking-tight tabular-nums">
                           {portLabel}
                         </Badge>
-                        <span className="font-mono text-[10px] text-muted-foreground uppercase">{cleanPopName}</span>
+                        <span className="font-mono text-[10px] text-muted-foreground">{cleanPopName}</span>
                       </div>
 
                       <div className="space-y-0.5">

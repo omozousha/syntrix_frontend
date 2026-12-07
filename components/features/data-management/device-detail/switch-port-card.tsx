@@ -83,7 +83,7 @@ export function SwitchPortCard({
 
       {/* Port type label */}
       <span className={cn(
-        "text-[7px] font-semibold uppercase leading-tight tracking-wide",
+        "text-[7px] font-semibold leading-tight",
         portTypeLabel === "SFP+" && "text-amber-600",
         portTypeLabel === "RJ45" && "text-sky-600",
       )}>

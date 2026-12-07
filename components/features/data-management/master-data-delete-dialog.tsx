@@ -54,7 +54,7 @@ export function MasterDataUsageCheckDialog({
           <AlertDialogDescription asChild>
             <div className="space-y-3">
               <div className="rounded-2xl border border-amber-300/60 bg-amber-50/70 p-3.5 dark:bg-amber-950/20">
-                <p className="font-mono text-[10px] font-semibold uppercase  text-amber-700 dark:text-amber-400">
+                <p className="font-mono text-[10px] font-semibold  text-amber-700 dark:text-amber-400">
                   {t("masterData.usage.count", { count: usageCheck?.total ?? 0 })}
                 </p>
                 {usageCheck?.by_type

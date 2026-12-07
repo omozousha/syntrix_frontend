@@ -321,7 +321,7 @@ export function DeviceBentoCapacityTile({
           <div className="mt-5 grid grid-cols-2 gap-2 border-t border-border/40 pt-4 text-xs">
             <div className="space-y-0.5">
               <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.adapterType")}</p>
-              <Badge variant="outline" className="font-mono text-[10px] uppercase">
+              <Badge variant="outline" className="font-mono text-[10px]">
                 {odpType || "SC/UPC"}
               </Badge>
             </div>
@@ -381,7 +381,7 @@ export function DeviceBentoCapacityTile({
             </div>
             <div className="space-y-0.5">
               <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.cpeStatus")}</p>
-              <Badge variant="outline" className="font-mono text-[10px] uppercase border-emerald-500/30 text-emerald-600 dark:text-emerald-400">
+              <Badge variant="outline" className="font-mono text-[10px] border-emerald-500/30 text-emerald-600 dark:text-emerald-400">
                 {operationalStatus || "Active"}
               </Badge>
             </div>

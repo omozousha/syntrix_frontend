@@ -182,7 +182,7 @@ export function DevicePortSummarySection({
               </div>
               <div className="rounded-md border bg-muted/20 p-3">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-[10px] font-medium uppercase text-muted-foreground">Connection</p>
+                  <p className="text-[10px] font-medium text-muted-foreground">Connection</p>
                   <Badge variant={selectedPortConnections.length ? "secondary" : "outline"}>{selectedPortConnections.length}</Badge>
                 </div>
                 {selectedPortConnections.length ? (
@@ -208,7 +208,7 @@ export function DevicePortSummarySection({
                 )}
               </div>
               <div className="rounded-md border bg-muted/20 p-3">
-                <p className="text-[10px] font-medium uppercase text-muted-foreground">{t("portSummary.notes")}</p>
+                <p className="text-[10px] font-medium text-muted-foreground">{t("portSummary.notes")}</p>
                 <p className="mt-1 text-sm">{selectedPort.notes || "-"}</p>
               </div>
               <div className="flex justify-end">
@@ -241,7 +241,7 @@ function TopologyReadinessStrip({
       <div className="rounded-md border bg-muted/20 p-2">
         <div className="flex items-center gap-2">
           <Network className="size-3.5 text-muted-foreground" />
-          <p className="text-[10px] font-medium uppercase text-muted-foreground">Connection</p>
+          <p className="text-[10px] font-medium text-muted-foreground">Connection</p>
         </div>
         <p className="mt-1 text-sm font-semibold">{connections}</p>
         <p className="text-[11px] text-muted-foreground">
@@ -251,7 +251,7 @@ function TopologyReadinessStrip({
       <div className="rounded-md border bg-muted/20 p-2">
         <div className="flex items-center gap-2">
           <Cable className="size-3.5 text-muted-foreground" />
-          <p className="text-[10px] font-medium uppercase text-muted-foreground">Core Summary</p>
+          <p className="text-[10px] font-medium text-muted-foreground">Core Summary</p>
         </div>
         <p className="mt-1 text-sm font-semibold">{coreSummary?.core_count ?? 0}</p>
         <p className="text-[11px] text-muted-foreground">
@@ -261,7 +261,7 @@ function TopologyReadinessStrip({
       <div className="rounded-md border bg-muted/20 p-2">
         <div className="flex items-center gap-2">
           <Cable className="size-3.5 text-muted-foreground" />
-          <p className="text-[10px] font-medium uppercase text-muted-foreground">Fiber Core</p>
+          <p className="text-[10px] font-medium text-muted-foreground">Fiber Core</p>
         </div>
         <p className="mt-1 text-sm font-semibold">{fiberSummary?.total ?? 0}</p>
         <p className="text-[11px] text-muted-foreground">
@@ -310,7 +310,7 @@ function PortMetric({
 
   return (
     <div className="rounded-md border bg-background p-2">
-      <p className="text-[10px] font-medium uppercase text-muted-foreground">{label}</p>
+      <p className="text-[10px] font-medium text-muted-foreground">{label}</p>
       <p className={`mt-1 text-lg font-semibold ${toneClass}`}>{value}</p>
     </div>
   );
@@ -319,7 +319,7 @@ function PortMetric({
 function PortDetail({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border bg-background p-3">
-      <p className="text-[10px] font-medium uppercase text-muted-foreground">{label}</p>
+      <p className="text-[10px] font-medium text-muted-foreground">{label}</p>
       <p className="mt-1 break-words text-sm font-medium">{value}</p>
     </div>
   );

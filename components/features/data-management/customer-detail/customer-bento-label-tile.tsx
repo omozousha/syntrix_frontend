@@ -187,7 +187,7 @@ export function CustomerBentoLabelTile({
               <button
                 type="button"
                 onClick={() => setSelectedVariant("plain")}
-                className={`inline-flex items-center gap-1 rounded-md px-2 py-1 font-mono text-[10px] uppercase transition-colors ${
+                className={`inline-flex items-center gap-1 rounded-md px-2 py-1 font-mono text-[10px] transition-colors ${
                   selectedVariant === "plain"
                     ? "bg-background text-foreground shadow-xs font-semibold"
                     : "text-muted-foreground hover:text-foreground"
@@ -198,7 +198,7 @@ export function CustomerBentoLabelTile({
               <button
                 type="button"
                 onClick={() => setSelectedVariant("qr")}
-                className={`inline-flex items-center gap-1 rounded-md px-2 py-1 font-mono text-[10px] uppercase transition-colors ${
+                className={`inline-flex items-center gap-1 rounded-md px-2 py-1 font-mono text-[10px] transition-colors ${
                   selectedVariant === "qr"
                     ? "bg-background text-foreground shadow-xs font-semibold"
                     : "text-muted-foreground hover:text-foreground"

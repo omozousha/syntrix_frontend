@@ -377,7 +377,7 @@ export function MapDeviceInspectorDrawer({
                           </span>
                         </div>
                         <div className="flex items-center gap-1.5 shrink-0">
-                          <span className={cn("inline-flex items-center rounded-full border px-1.5 py-0.2 font-mono text-[7px] font-bold uppercase", getStatusColor(device.marker_status))}>
+                          <span className={cn("inline-flex items-center rounded-full border px-1.5 py-0.2 font-mono text-[7px] font-bold", getStatusColor(device.marker_status))}>
                             {device.marker_status || "Unvalidated"}
                           </span>
                           <button

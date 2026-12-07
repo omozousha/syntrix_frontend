@@ -98,7 +98,7 @@ export function DeviceBentoValidationHistoryTile({
                         {formatDate(rec.validated_at || rec.created_at)}
                       </span>
                     </div>
-                    <Badge variant="outline" className={`rounded-full font-mono text-[10px] uppercase ${statusUi.className}`}>
+                    <Badge variant="outline" className={`rounded-full font-mono text-[10px] ${statusUi.className}`}>
                       {statusUi.label}
                     </Badge>
                   </div>
@@ -135,19 +135,19 @@ export function DeviceBentoValidationHistoryTile({
                     <div className="rounded-lg bg-muted/30 p-2.5 border border-border/30 text-xs space-y-1">
                       {rec.findings ? (
                         <p className="text-foreground leading-relaxed">
-                          <span className="font-mono text-[10px] uppercase text-muted-foreground">{t("detailPage.validationHistoryTile.validatorNote")}</span>
+                          <span className="font-mono text-[10px] text-muted-foreground">{t("detailPage.validationHistoryTile.validatorNote")}</span>
                           {rec.findings}
                         </p>
                       ) : null}
                       {rec.adminregion_review_note ? (
                         <p className="text-foreground leading-relaxed">
-                          <span className="font-mono text-[10px] uppercase text-muted-foreground">{t("detailPage.validationHistoryTile.adminRegionNote")}</span>
+                          <span className="font-mono text-[10px] text-muted-foreground">{t("detailPage.validationHistoryTile.adminRegionNote")}</span>
                           {rec.adminregion_review_note}
                         </p>
                       ) : null}
                       {rec.superadmin_review_note ? (
                         <p className="text-foreground leading-relaxed">
-                          <span className="font-mono text-[10px] uppercase text-muted-foreground">{t("detailPage.validationHistoryTile.superadminNote")}</span>
+                          <span className="font-mono text-[10px] text-muted-foreground">{t("detailPage.validationHistoryTile.superadminNote")}</span>
                           {rec.superadmin_review_note}
                         </p>
                       ) : null}

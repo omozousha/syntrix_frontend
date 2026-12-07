@@ -490,8 +490,8 @@ export default function TrashPage() {
               <AlertTitle className="font-mono text-xs">{t("trash.presetTitle")}</AlertTitle>
               <AlertDescription>
                 <div className="mt-1 flex flex-wrap gap-2">
-                  {searchParams.get("entity_type") ? <Badge variant="outline" className="font-mono text-[9px] uppercase">entity: {searchParams.get("entity_type")}</Badge> : null}
-                  {searchParams.get("entity_id") ? <Badge variant="outline" className="font-mono text-[9px] uppercase">id: {searchParams.get("entity_id")}</Badge> : null}
+                  {searchParams.get("entity_type") ? <Badge variant="outline" className="font-mono text-[9px]">entity: {searchParams.get("entity_type")}</Badge> : null}
+                  {searchParams.get("entity_id") ? <Badge variant="outline" className="font-mono text-[9px]">id: {searchParams.get("entity_id")}</Badge> : null}
                 </div>
               </AlertDescription>
             </Alert>
@@ -637,7 +637,7 @@ export default function TrashPage() {
             </p>
           </div>
           <div className="space-y-1.5">
-            <Input value={purgeConfirmInput} onChange={(e) => setPurgeConfirmInput(e.target.value)} placeholder={t("trash.confirmPlaceholder")} autoComplete="off" className="font-mono uppercase" />
+            <Input value={purgeConfirmInput} onChange={(e) => setPurgeConfirmInput(e.target.value)} placeholder={t("trash.confirmPlaceholder")} autoComplete="off" className="font-mono" />
             <p className={`font-mono text-xs ${singlePurgeReady ? "text-emerald-600 font-medium" : "text-muted-foreground"}`}>
               {t("trash.confirmHint", { word: "PURGE" })}
             </p>
@@ -664,7 +664,7 @@ export default function TrashPage() {
             </p>
           </div>
           <div className="space-y-1.5">
-            <Input value={bulkPurgeConfirmInput} onChange={(e) => setBulkPurgeConfirmInput(e.target.value)} placeholder={t("trash.confirmPlaceholder")} autoComplete="off" className="font-mono uppercase" />
+            <Input value={bulkPurgeConfirmInput} onChange={(e) => setBulkPurgeConfirmInput(e.target.value)} placeholder={t("trash.confirmPlaceholder")} autoComplete="off" className="font-mono" />
             <p className={`font-mono text-xs ${bulkPurgeReady ? "text-emerald-600 font-medium" : "text-muted-foreground"}`}>
               {t("trash.confirmHint", { word: "PURGE" })}
             </p>

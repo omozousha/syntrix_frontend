@@ -169,7 +169,7 @@ export function PopBentoDocumentsTile({
           </div>
 
           <div className="flex items-center gap-2">
-            <Badge variant="outline" className="font-mono tabular-nums text-[10px] uppercase">
+            <Badge variant="outline" className="font-mono tabular-nums text-[10px]">
               {t("documentsTile.count", { count: documents.length })}
             </Badge>
             {canEdit && onUploadDocument ? (
@@ -265,7 +265,7 @@ export function PopBentoDocumentsTile({
                         {doc.original_name}
                       </p>
                       <div className="flex items-center gap-1.5 pt-0.5 font-mono text-[10px] text-muted-foreground">
-                        <Badge variant="outline" className="font-mono text-[9px] uppercase px-1 py-0 h-3.5">
+                        <Badge variant="outline" className="font-mono text-[9px] px-1 py-0 h-3.5">
                           {fileInfo.label}
                         </Badge>
                         <span>{formatBytes(doc.size_bytes)}</span>

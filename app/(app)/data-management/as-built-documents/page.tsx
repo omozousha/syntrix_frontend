@@ -702,7 +702,7 @@ function formatDateTime(value?: string | null, locale = "id") {
 function DocumentMobileField({ label, value, className = "" }: { label: string; value: string; className?: string }) {
   return (
     <div className={`min-w-0 rounded-md border bg-muted/10 px-2 py-1.5 ${className}`}>
-      <p className="text-[10px] font-medium uppercase text-muted-foreground">{label}</p>
+      <p className="text-[10px] font-medium text-muted-foreground">{label}</p>
       <p className="truncate text-xs font-medium">{value}</p>
     </div>
   );

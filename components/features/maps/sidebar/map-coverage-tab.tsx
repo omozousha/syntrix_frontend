@@ -196,7 +196,7 @@ export function MapCoverageTab({
                       {homepassedResult.exactHomepassedCount > 0 ? "Homepassed" : "Est. Homepassed"}
                     </span>
                     <span
-                      className={`rounded px-1 font-mono text-[7px] font-bold uppercase ${
+                      className={`rounded px-1 font-mono text-[7px] font-bold ${
                         homepassedResult.exactHomepassedCount > 0
                           ? "border border-emerald-500/30 bg-emerald-500/15 text-emerald-500"
                           : "border border-border/40 bg-muted/40 text-muted-foreground"

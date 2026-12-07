@@ -1502,11 +1502,11 @@ function ActorTimelineCard({ item, lookupLabels, t }: { item: ValidationRequestI
 
   return (
     <div className="min-w-0 rounded-md border bg-muted/20 px-2.5 py-2">
-      <p className="text-[10px] uppercase leading-4 text-muted-foreground">{t("validation.timeline.header")}</p>
+      <p className="text-[10px] leading-4 text-muted-foreground">{t("validation.timeline.header")}</p>
       <div className="mt-1 grid min-w-0 gap-1 sm:grid-cols-2 xl:grid-cols-3">
         {rows.map((row) => (
           <div key={row.label} className="min-w-0 rounded-md border bg-background/70 px-2 py-1.5">
-            <p className="text-[10px] font-medium uppercase text-muted-foreground">{row.label}</p>
+            <p className="text-[10px] font-medium text-muted-foreground">{row.label}</p>
             <p className="break-words text-sm font-medium">{row.name}</p>
             <p className="break-words text-[11px] text-muted-foreground">{formatDateTime(row.at)}</p>
           </div>
@@ -1720,7 +1720,7 @@ function QueueSummaryChip({ label, value, tone }: { label: string; value: number
           : "border-border bg-muted/20 text-foreground";
   return (
     <div className={`inline-flex min-w-0 items-center gap-1 rounded-md border px-1.5 py-0.5 ${toneClass}`}>
-      <span className="text-[9px] uppercase leading-4 opacity-75">{label}</span>
+      <span className="text-[9px] leading-4 opacity-75">{label}</span>
       <span className="text-xs font-semibold leading-4">{value}</span>
     </div>
   );
@@ -2340,7 +2340,7 @@ function PortSummaryCard({ ports, t }: { ports: Array<Record<string, unknown>>; 
           <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-5">
             {renderPortStats(ports, t).map((stat) => (
               <div key={stat.label} className="rounded-md border bg-muted/20 px-2 py-1.5">
-                <p className="text-[11px] uppercase text-muted-foreground">{stat.label}</p>
+                <p className="text-[11px] text-muted-foreground">{stat.label}</p>
                 <p className="text-base font-semibold">{stat.value}</p>
               </div>
             ))}

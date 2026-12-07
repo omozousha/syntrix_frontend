@@ -231,7 +231,7 @@ function OdpMetric({ label, value, tone }: { label: string; value: number; tone?
             : "text-foreground";
   return (
     <div className="rounded-md border bg-background p-2">
-      <p className="text-[10px] font-medium uppercase text-muted-foreground">{label}</p>
+      <p className="text-[10px] font-medium text-muted-foreground">{label}</p>
       <p className={`mt-1 text-lg font-semibold ${toneClass}`}>{value}</p>
     </div>
   );

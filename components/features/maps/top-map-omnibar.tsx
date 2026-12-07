@@ -303,7 +303,7 @@ export function TopMapOmnibar({
                               </p>
                             </div>
                           </div>
-                          <span className="shrink-0 rounded-full bg-primary/10 border border-primary/20 px-1.5 py-0.5 font-mono text-[8px] font-semibold text-primary uppercase">
+                          <span className="shrink-0 rounded-full bg-primary/10 border border-primary/20 px-1.5 py-0.5 font-mono text-[8px] font-semibold text-primary">
                             {t("mapOmnibar.select")}
                           </span>
                         </button>

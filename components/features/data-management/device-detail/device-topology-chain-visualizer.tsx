@@ -160,7 +160,7 @@ export function DeviceTopologyChainVisualizer({ deviceId, token }: DeviceTopolog
           
           {/* COLUMN 1: OTB (Uplink / Source) */}
           <div className="space-y-3 flex flex-col justify-center border rounded-lg p-3 bg-card/60 min-h-[150px]">
-            <span className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase flex items-center gap-1.5 mb-1">
+            <span className="text-[10px] font-bold text-muted-foreground flex items-center gap-1.5 mb-1">
               <Cpu className="size-3 text-emerald-500" /> {t("chainVisualizer.feederSource")}
             </span>
             {otbNodes.length === 0 ? (
@@ -197,7 +197,7 @@ export function DeviceTopologyChainVisualizer({ deviceId, token }: DeviceTopolog
               </div>
             )}
 
-            <span className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase flex items-center gap-1.5 mb-1">
+            <span className="text-[10px] font-bold text-muted-foreground flex items-center gap-1.5 mb-1">
               <Server className="size-3 text-amber-500" /> {t("chainVisualizer.splittingPoint")}
             </span>
             {odcNodes.length === 0 ? (
@@ -247,7 +247,7 @@ export function DeviceTopologyChainVisualizer({ deviceId, token }: DeviceTopolog
               </div>
             )}
 
-            <span className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase flex items-center gap-1.5 mb-1">
+            <span className="text-[10px] font-bold text-muted-foreground flex items-center gap-1.5 mb-1">
               <Network className="size-3 text-blue-500" /> {t("chainVisualizer.endDistribution")}
             </span>
             {odpNodes.length === 0 ? (
@@ -297,7 +297,7 @@ export function DeviceTopologyChainVisualizer({ deviceId, token }: DeviceTopolog
               </div>
             )}
 
-            <span className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase flex items-center gap-1.5 mb-1">
+            <span className="text-[10px] font-bold text-muted-foreground flex items-center gap-1.5 mb-1">
               <Network className="size-3 text-purple-500" /> {t("chainVisualizer.dropOnt")}
             </span>
             {ontNodes.length === 0 ? (

@@ -1555,7 +1555,7 @@ function ProvisionResultSummary({
         <ProvisionMetric label={isDryRun ? t("topology.portsToCreate") : t("topology.portsCreated")} value={changedPortTotal} />
         <ProvisionMetric label={t("topology.missingPorts")} value={missingPortIndexes.length} />
         <div className="min-w-0 rounded-md border bg-background p-2">
-          <p className="text-[10px] font-medium uppercase text-muted-foreground">{t("topology.profile")}</p>
+          <p className="text-[10px] font-medium text-muted-foreground">{t("topology.profile")}</p>
           <p className="mt-1 truncate text-sm font-semibold">{result.data.profile_name || "default"}</p>
         </div>
       </div>
@@ -1576,7 +1576,7 @@ function ProvisionResultSummary({
 function ProvisionMetric({ label, value }: { label: string; value: number }) {
   return (
     <div className="rounded-md border bg-background p-2">
-      <p className="text-[10px] font-medium uppercase text-muted-foreground">{label}</p>
+      <p className="text-[10px] font-medium text-muted-foreground">{label}</p>
       <p className="mt-1 text-lg font-semibold leading-none">{Number.isFinite(value) ? value : 0}</p>
     </div>
   );
@@ -1595,7 +1595,7 @@ function TechnicalIdStrip({ startDeviceId, endDeviceId }: { startDeviceId: strin
 function ImpactMetric({ label, value, danger = false }: { label: string; value: number; danger?: boolean }) {
   return (
     <div className="rounded-md border bg-background p-2">
-      <p className="truncate text-[10px] font-medium uppercase text-muted-foreground">{label}</p>
+      <p className="truncate text-[10px] font-medium text-muted-foreground">{label}</p>
       <p className={`mt-1 text-lg font-semibold leading-none ${danger && value > 0 ? "text-destructive" : ""}`}>
         {Number.isFinite(value) ? value : 0}
       </p>
@@ -1841,7 +1841,7 @@ function TopologyRelationOverview({
         <DeviceOccupancyCard title={t("topology.fromDevice")} device={fromDevice} ports={fromPorts} />
         <DeviceOccupancyCard title={t("topology.toDevice")} device={toDevice} ports={toPorts} />
         <div className="rounded-md border bg-background p-3">
-          <p className="text-[10px] font-medium uppercase text-muted-foreground">{t("topology.routeAndCable")}</p>
+          <p className="text-[10px] font-medium text-muted-foreground">{t("topology.routeAndCable")}</p>
           <div className="mt-2 space-y-2 text-sm">
             <RelationLine label="Route" value={routeLabel || "-"} />
             <RelationLine label="Cable" value={cableLabel || "-"} />
@@ -1858,7 +1858,7 @@ function TopologyRelationOverview({
 
       <div className="mt-3 rounded-md border bg-background p-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-[10px] font-medium uppercase text-muted-foreground">{t("topology.customerOntAssignment")}</p>
+          <p className="text-[10px] font-medium text-muted-foreground">{t("topology.customerOntAssignment")}</p>
           <Badge variant={assignmentRows.length ? "secondary" : "outline"}>{t("topology.assignmentsCount", { count: assignmentRows.length })}</Badge>
         </div>
         {assignmentRows.length ? (
@@ -2053,7 +2053,7 @@ function SpliceMatrixConnectionRow({
 function SpliceEndpointBox({ title, primary, secondary }: { title: string; primary: string; secondary: string }) {
   return (
     <div className="rounded-md border bg-background p-3">
-      <p className="text-[10px] font-medium uppercase text-muted-foreground">{title}</p>
+      <p className="text-[10px] font-medium text-muted-foreground">{title}</p>
       <p className="mt-1 truncate text-sm font-semibold">{primary}</p>
       <p className="truncate text-xs text-muted-foreground">{secondary}</p>
     </div>
@@ -2127,7 +2127,7 @@ function DeviceOccupancyCard({
     <div className="rounded-md border bg-background p-3">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="text-[10px] font-medium uppercase text-muted-foreground">{title}</p>
+          <p className="text-[10px] font-medium text-muted-foreground">{title}</p>
           <p className="truncate text-sm font-semibold">{formatDeviceLabel(device)}</p>
           <p className="text-xs text-muted-foreground">{String(device?.device_type_key || "DEVICE").toUpperCase()}</p>
         </div>
@@ -2146,7 +2146,7 @@ function DeviceOccupancyCard({
 function RelationMetric({ label, value }: { label: string; value: number }) {
   return (
     <div className="rounded-md border bg-muted/10 px-2 py-1.5">
-      <p className="text-[10px] uppercase text-muted-foreground">{label}</p>
+      <p className="text-[10px] text-muted-foreground">{label}</p>
       <p className="text-sm font-semibold">{value}</p>
     </div>
   );

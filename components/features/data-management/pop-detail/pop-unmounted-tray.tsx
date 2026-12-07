@@ -48,7 +48,7 @@ export function PopUnmountedTray({ devices, onSelectDeviceToMount, onClose }: Po
             <span>{t("pop.unmountedTray.title")}</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <Badge variant="outline" className="font-mono tabular-nums text-[10px] uppercase">
+            <Badge variant="outline" className="font-mono tabular-nums text-[10px]">
               {t("pop.unmountedTray.assetCount", { count: devices.length })}
             </Badge>
             {onClose ? (
@@ -96,7 +96,7 @@ export function PopUnmountedTray({ devices, onSelectDeviceToMount, onClose }: Po
                       <div className="flex items-center gap-1.5 pt-0.5">
                         <Badge
                           variant="outline"
-                          className={`font-mono text-[9px] uppercase px-1.5 py-0 ${getDeviceTypeBadgeStyle(device.device_type_key)}`}
+                          className={`font-mono text-[9px] px-1.5 py-0 ${getDeviceTypeBadgeStyle(device.device_type_key)}`}
                         >
                           {device.device_type_key}
                         </Badge>

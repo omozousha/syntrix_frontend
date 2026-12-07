@@ -194,7 +194,7 @@ function isGoodOdpInspectionCondition(value?: string | null) {
 function RelationInfo({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-md border bg-muted/20 p-2">
-      <p className="text-[10px] font-medium uppercase text-muted-foreground">{label}</p>
+      <p className="text-[10px] font-medium text-muted-foreground">{label}</p>
       <p className="mt-0.5 truncate font-medium">{value}</p>
     </div>
   );

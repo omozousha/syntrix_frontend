@@ -246,7 +246,7 @@ const DeviceMarker = React.memo(
                     </span>
                     {!individualHomepassed.isInWater && (
                       <span
-                        className={`rounded px-1 py-0.2 font-mono text-[7px] font-bold uppercase ${
+                        className={`rounded px-1 py-0.2 font-mono text-[7px] font-bold ${
                           individualHomepassed.source === "poi"
                             ? "border border-emerald-500/30 bg-emerald-500/15 text-emerald-500"
                             : "border border-border/40 bg-muted/40 text-muted-foreground"

@@ -369,7 +369,7 @@ export function PopRackElevationCanvas({
                                 <GripVertical className="size-3 text-muted-foreground/40 shrink-0" />
                                 <Badge
                                   variant="outline"
-                                  className={`font-mono text-[9px] uppercase px-1.5 py-0 ${getDeviceTypeBadgeStyle(
+                                  className={`font-mono text-[9px] px-1.5 py-0 ${getDeviceTypeBadgeStyle(
                                     device.device_type_key
                                   )}`}
                                 >

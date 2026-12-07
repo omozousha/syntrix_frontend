@@ -345,7 +345,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
   if (loading) {
     return (
       <Card className="border-visible bg-card">
-        <CardContent className="p-6 text-center text-xs font-mono text-text-secondary uppercase">
+        <CardContent className="p-6 text-center text-xs font-mono text-text-secondary">
           [LOADING LINK BUDGET...]
         </CardContent>
       </Card>
@@ -415,7 +415,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
                 >
                   <AlertTriangle className="size-3.5 shrink-0 mt-0.5" />
                   <div>
-                    <span className="font-bold uppercase text-[9px] tracking-wide block">
+                    <span className="font-bold text-[9px] block">
                       [{w.code}]
                     </span>
                     <span className="mt-0.5 block leading-normal">{w.message}</span>
@@ -533,7 +533,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
                 variant="outline"
                 size="xs"
                 onClick={() => setIsEditing(true)}
-                className="mt-3 font-mono text-[10px] uppercase border-visible hover:bg-surface-raised"
+                className="mt-3 font-mono text-[10px] border-visible hover:bg-surface-raised"
               >
                 {t("linkBudget.startCalculation")}
               </Button>
@@ -616,10 +616,10 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
             {isCalculatorOpen && (
               <div className="border border-visible p-4 bg-surface/30 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h4 className="font-mono text-xs uppercase font-semibold text-text-primary tracking-wide">
+                  <h4 className="font-mono text-xs font-semibold text-text-primary">
                     {t("linkBudget.simulationTitle")}
                   </h4>
-                  <Badge variant="outline" className="font-mono text-[9px] uppercase">
+                  <Badge variant="outline" className="font-mono text-[9px]">
                     Atten @1310nm = 0.35dB/km
                   </Badge>
                 </div>
@@ -648,7 +648,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
                       variant="outline"
                       size="xs"
                       onClick={handleAddSegment}
-                      className="font-mono text-[10px] uppercase border-visible hover:bg-surface-raised"
+                      className="font-mono text-[10px] border-visible hover:bg-surface-raised"
                     >
                       <Plus className="mr-1 size-3" /> {t("linkBudget.addSegment")}
                     </Button>
@@ -735,7 +735,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
                     </div>
                     {calcResult.warnings && calcResult.warnings.length > 0 && (
                       <div className="space-y-1 mt-2 pt-1 border-t border-visible/50">
-                        <span className="font-semibold text-[9px] text-amber-500 block uppercase">[{t("linkBudget.calcWarning")}]</span>
+                        <span className="font-semibold text-[9px] text-amber-500 block">[{t("linkBudget.calcWarning")}]</span>
                         {calcResult.warnings.map((w, i) => (
                           <div key={i} className="text-[10px] text-amber-500 flex items-start gap-1">
                             <span>•</span>
@@ -751,7 +751,7 @@ export function DeviceLinkBudgetSection({ deviceId, regionId, token }: DeviceLin
 
             {/* Field Measurement Data */}
             <div className="border border-visible p-4 bg-surface/10 space-y-4">
-              <h4 className="font-mono text-xs uppercase font-semibold text-text-primary tracking-wide">
+              <h4 className="font-mono text-xs font-semibold text-text-primary">
                 {t("linkBudget.actualMeasurements")}
               </h4>
 

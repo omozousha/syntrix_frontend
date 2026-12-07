@@ -268,7 +268,7 @@ export function MapOverviewTab({
                   <span className="font-semibold text-xs text-foreground truncate">
                     {route.route_name || route.route_code || t("mapOverview.routeFallback")}
                   </span>
-                  <span className="font-mono text-[7px] font-bold text-rose-500 uppercase">
+                  <span className="font-mono text-[7px] font-bold text-rose-500">
                     {t("mapOverview.noGeometry")}
                   </span>
                 </div>
