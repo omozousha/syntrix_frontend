@@ -20,35 +20,33 @@ export function DeviceDetailSkeleton({
     >
       <span className="sr-only">{loadingLabel}</span>
 
-      {/* Double-Bezel Hero Header Skeleton */}
-      <div className="rounded-[1.5rem] border border-border/40 bg-muted/10 p-1 shadow-2xs dark:bg-white/[0.01]">
-        <div className="rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card p-4 shadow-xs md:p-5 space-y-4">
-          {/* Eyebrow & Breadcrumbs */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/40 pb-3">
-            <div className="flex items-center gap-2">
-              <Skeleton className="h-5 w-20 rounded-md" />
-              <Skeleton className="h-4 w-4 rounded-full" />
-              <Skeleton className="h-4 w-32 rounded" />
+      {/* Hero Header Skeleton */}
+      <div className="rounded-2xl border border-border/60 bg-card p-4 shadow-xs md:p-5 space-y-4">
+        {/* Eyebrow & Breadcrumbs */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/40 pb-3">
+          <div className="flex items-center gap-2">
+            <Skeleton className="h-5 w-20 rounded-md" />
+            <Skeleton className="h-4 w-4 rounded-full" />
+            <Skeleton className="h-4 w-32 rounded" />
+          </div>
+          <Skeleton className="h-6 w-24 rounded-full" />
+        </div>
+
+        {/* Title, Identifier & Action Buttons */}
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-2">
+            <Skeleton className="h-7 sm:h-8 w-56 sm:w-80 rounded-md" />
+            <div className="flex flex-wrap items-center gap-2">
+              <Skeleton className="h-4 w-36 rounded" />
+              <Skeleton className="h-5 w-24 rounded-full" />
             </div>
-            <Skeleton className="h-6 w-24 rounded-full" />
           </div>
 
-          {/* Title, Identifier & Action Buttons */}
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="space-y-2">
-              <Skeleton className="h-7 sm:h-8 w-56 sm:w-80 rounded-md" />
-              <div className="flex flex-wrap items-center gap-2">
-                <Skeleton className="h-4 w-36 rounded" />
-                <Skeleton className="h-5 w-24 rounded-full" />
-              </div>
-            </div>
-
-            {/* Actions: Trace, QR, Edit, Delete */}
-            <div className="flex flex-wrap items-center gap-2">
-              <Skeleton className="h-9 w-24 rounded-full" />
-              <Skeleton className="h-9 w-20 rounded-full" />
-              <Skeleton className="h-9 w-20 rounded-full" />
-            </div>
+          {/* Actions: Trace, QR, Edit, Delete */}
+          <div className="flex flex-wrap items-center gap-2">
+            <Skeleton className="h-9 w-24 rounded-full" />
+            <Skeleton className="h-9 w-20 rounded-full" />
+            <Skeleton className="h-9 w-20 rounded-full" />
           </div>
         </div>
       </div>

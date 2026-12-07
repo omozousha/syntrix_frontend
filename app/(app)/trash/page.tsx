@@ -86,16 +86,14 @@ function StatCard({ eyebrow, value, caption, icon: Icon, iconColor }: {
   icon: React.ComponentType<{ className?: string }>; iconColor: string;
 }) {
   return (
-    <div className="rounded-[1.5rem] border border-border/40 bg-muted/10 p-1 shadow-2xs dark:bg-white/[0.01]">
-      <div className="flex items-center justify-between gap-3 rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card p-3.5">
-        <div className={typeof caption === "string" && caption.length > 30 ? "min-w-0" : ""}>
-          <p className="text-xs font-medium text-muted-foreground">{eyebrow}</p>
-          <p className="mt-0.5 truncate font-mono text-xl font-semibold text-foreground">{value}</p>
-          <p className="truncate font-mono text-[11px] text-muted-foreground">{caption}</p>
-        </div>
-        <div className="shrink-0 rounded-xl border border-border/50 bg-muted/30 p-2 shadow-2xs">
-          <Icon className={`size-4 ${iconColor}`} />
-        </div>
+    <div className="flex items-center justify-between gap-3 rounded-2xl border border-border/60 bg-card p-3.5">
+      <div className={typeof caption === "string" && caption.length > 30 ? "min-w-0" : ""}>
+        <p className="text-xs font-medium text-muted-foreground">{eyebrow}</p>
+        <p className="mt-0.5 truncate font-mono text-xl font-semibold text-foreground">{value}</p>
+        <p className="truncate font-mono text-[11px] text-muted-foreground">{caption}</p>
+      </div>
+      <div className="shrink-0 rounded-xl border border-border/50 bg-muted/30 p-2 shadow-2xs">
+        <Icon className={`size-4 ${iconColor}`} />
       </div>
     </div>
   );
@@ -499,8 +497,7 @@ export default function TrashPage() {
         </div>
 
         {selectedIds.size > 0 && (
-          <div className="rounded-2xl border border-primary/40 bg-primary/5 p-1 shadow-xs animate-in fade-in slide-in-from-top-2 duration-300">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[calc(1rem-0.25rem)] border border-primary/30 bg-card px-4 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary/30 bg-primary/5 px-4 py-2.5 animate-in fade-in slide-in-from-top-2 duration-300">
               <div className="flex items-center gap-2.5">
                 <Badge variant="outline" className="border-primary/40 bg-primary/10 text-xs font-medium text-primary">
                   <span className="mr-1 font-semibold tabular-nums">{selectedIds.size}</span> {t("trash.selectedCount", { count: selectedIds.size })}
@@ -518,7 +515,6 @@ export default function TrashPage() {
                   {t("common.cancel")}
                 </Button>
               </div>
-            </div>
           </div>
         )}
 

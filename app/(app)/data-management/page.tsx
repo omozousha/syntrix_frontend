@@ -649,29 +649,27 @@ export default function DataManagementPage() {
 
   return (
     <div className="space-y-4 pb-4">
-      {/* Double-Bezel Hero Header */}
-      <div className="rounded-[1.5rem] border border-border/40 bg-muted/10 p-1 shadow-2xs dark:bg-white/[0.01]">
-        <div className="rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card p-4 shadow-xs md:p-5">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div className="min-w-0 space-y-2">
-              <p className="text-xs font-medium text-muted-foreground">{t("assetOverview.eyebrow")}</p>
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="outline" className="border-border/60 bg-background/50 text-xs font-medium">{subtitle}</Badge>
-                {!isSuperadmin ? <Badge variant="secondary" className="text-xs font-medium tabular-nums">{t("assetOverview.regionScope", { count: regions.length })}</Badge> : null}
-              </div>
-              <div className="space-y-1">
-                <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">{t("assetOverview.title")}</h2>
-                <p className="max-w-2xl text-sm text-muted-foreground leading-normal">
-                  {t("assetOverview.description")}
-                </p>
-              </div>
+      {/* Hero Header */}
+      <div className="rounded-2xl border border-border/60 bg-card p-4 shadow-xs md:p-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0 space-y-2">
+            <p className="text-xs font-medium text-muted-foreground">{t("assetOverview.eyebrow")}</p>
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="outline" className="border-border/60 bg-background/50 text-xs font-medium">{subtitle}</Badge>
+              {!isSuperadmin ? <Badge variant="secondary" className="text-xs font-medium tabular-nums">{t("assetOverview.regionScope", { count: regions.length })}</Badge> : null}
             </div>
-            <AddDataMenu
-              canCreatePop={isSuperadmin || isAdminRegion}
-              canCreateDevice={isSuperadmin || isAdminRegion}
-              canManageMaster={isSuperadmin}
-            />
+            <div className="space-y-1">
+              <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">{t("assetOverview.title")}</h2>
+              <p className="max-w-2xl text-sm text-muted-foreground leading-normal">
+                {t("assetOverview.description")}
+              </p>
+            </div>
           </div>
+          <AddDataMenu
+            canCreatePop={isSuperadmin || isAdminRegion}
+            canCreateDevice={isSuperadmin || isAdminRegion}
+            canManageMaster={isSuperadmin}
+          />
         </div>
       </div>
 

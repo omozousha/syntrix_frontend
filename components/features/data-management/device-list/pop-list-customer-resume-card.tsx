@@ -41,8 +41,7 @@ export function PopListCustomerResumeCard({
     : "/data-management/list/customer";
 
   return (
-    <div className="rounded-[1.5rem] border border-border/40 bg-muted/10 p-1 shadow-2xs dark:bg-white/[0.01]">
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card p-4 transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
+    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 rounded-2xl border border-border/60 bg-card p-4 transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
         {/* Left Section: Info & Badge */}
         <div className="flex items-center gap-3 min-w-0">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary border border-primary/20">
@@ -139,7 +138,6 @@ export function PopListCustomerResumeCard({
             </Link>
           </Button>
         </div>
-      </div>
     </div>
   );
 }

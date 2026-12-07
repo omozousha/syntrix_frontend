@@ -110,43 +110,41 @@ export function DataQualityPanel({
 
   return (
     <section className="space-y-4">
-      <div className="rounded-[1.5rem] border border-border/40 bg-muted/10 p-1 shadow-2xs dark:bg-white/[0.01]">
-        <div className="flex flex-col gap-4 rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card p-4 shadow-xs lg:flex-row lg:items-center lg:justify-between">
-          <div className="min-w-0 space-y-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="outline" className="gap-1 border-border/60 bg-background/50">
-                <ShieldCheck className="size-3 text-emerald-600 dark:text-emerald-400" />
-                {t("dataQuality.badge.center")}
-              </Badge>
-              <Badge variant={criticalTotal ? "destructive" : visibleIssueTotal ? "secondary" : "outline"} className="text-xs font-medium tabular-nums">
-                {visibleIssueTotal ? t("dataQuality.badge.activeIssues", { count: visibleIssueTotal }) : t("dataQuality.badge.healthy")}
-              </Badge>
-            </div>
-            <div>
-              <h3 className="text-base font-semibold tracking-tight">{t("dataQuality.title")}</h3>
-              <p className="text-xs text-muted-foreground">
-                {t("dataQuality.description")}
-              </p>
-            </div>
+      <div className="flex flex-col gap-4 rounded-2xl border border-border/60 bg-card p-4 shadow-xs lg:flex-row lg:items-center lg:justify-between">
+        <div className="min-w-0 space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant="outline" className="gap-1 border-border/60 bg-background/50">
+              <ShieldCheck className="size-3 text-emerald-600 dark:text-emerald-400" />
+              {t("dataQuality.badge.center")}
+            </Badge>
+            <Badge variant={criticalTotal ? "destructive" : visibleIssueTotal ? "secondary" : "outline"} className="text-xs font-medium tabular-nums">
+              {visibleIssueTotal ? t("dataQuality.badge.activeIssues", { count: visibleIssueTotal }) : t("dataQuality.badge.healthy")}
+            </Badge>
           </div>
-          <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_10rem_auto] lg:w-auto lg:min-w-[30rem] lg:max-w-2xl">
-            <Combobox value={qualityRegionId} onValueChange={onRegionChange} options={regionOptions} />
-            <Select value={severityFilter} onValueChange={(value) => setSeverityFilter(value as SeverityFilter)}>
-              <SelectTrigger size="sm" className="w-full h-9 rounded-xl border-border/60 shadow-2xs">
-                <SelectValue placeholder={t("dataQuality.severityPlaceholder")} />
-              </SelectTrigger>
-              <SelectContent className="rounded-xl">
-                <SelectItem value="all">{t("dataQuality.severity.all")}</SelectItem>
-                <SelectItem value="critical">{t("dataQuality.severity.critical")}</SelectItem>
-                <SelectItem value="warning">{t("dataQuality.severity.warning")}</SelectItem>
-                <SelectItem value="info">{t("dataQuality.severity.info")}</SelectItem>
-              </SelectContent>
-            </Select>
-            <Button type="button" variant="outline" size="sm" onClick={onRefresh} disabled={qualityLoading} className="justify-center h-9 rounded-full border-border/60 text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none">
-              <RefreshCcw className={`mr-1 size-4 ${qualityLoading ? "animate-spin" : ""}`} />
-              {t("dataQuality.refresh")}
-            </Button>
+          <div>
+            <h3 className="text-base font-semibold tracking-tight">{t("dataQuality.title")}</h3>
+            <p className="text-xs text-muted-foreground">
+              {t("dataQuality.description")}
+            </p>
           </div>
+        </div>
+        <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_10rem_auto] lg:w-auto lg:min-w-[30rem] lg:max-w-2xl">
+          <Combobox value={qualityRegionId} onValueChange={onRegionChange} options={regionOptions} />
+          <Select value={severityFilter} onValueChange={(value) => setSeverityFilter(value as SeverityFilter)}>
+            <SelectTrigger size="sm" className="w-full h-9 rounded-xl border-border/60 shadow-2xs">
+              <SelectValue placeholder={t("dataQuality.severityPlaceholder")} />
+            </SelectTrigger>
+            <SelectContent className="rounded-xl">
+              <SelectItem value="all">{t("dataQuality.severity.all")}</SelectItem>
+              <SelectItem value="critical">{t("dataQuality.severity.critical")}</SelectItem>
+              <SelectItem value="warning">{t("dataQuality.severity.warning")}</SelectItem>
+              <SelectItem value="info">{t("dataQuality.severity.info")}</SelectItem>
+            </SelectContent>
+          </Select>
+          <Button type="button" variant="outline" size="sm" onClick={onRefresh} disabled={qualityLoading} className="justify-center h-9 rounded-full border-border/60 text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none">
+            <RefreshCcw className={`mr-1 size-4 ${qualityLoading ? "animate-spin" : ""}`} />
+            {t("dataQuality.refresh")}
+          </Button>
         </div>
       </div>
 
