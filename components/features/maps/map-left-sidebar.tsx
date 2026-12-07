@@ -128,11 +128,11 @@ export function MapLeftSidebar({
       )
       .map((d) => ({
         value: d.id,
-        label: `${d.device_name || d.device_id || "Device"} (${
-          d.device_type_key || "ASSET"
+        label: `${d.device_name || d.device_id || t("mapSidebar.deviceFallback")} (${
+          d.device_type_key || t("mapSidebar.assetFallback")
         })`,
       }));
-  }, [devices]);
+  }, [devices, t]);
 
   const unvalidatedCount = React.useMemo(() => {
     return devices.filter((d) => d.marker_status !== "validated").length;
@@ -177,7 +177,7 @@ export function MapLeftSidebar({
             {/* Header Sidebar */}
             <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
               <div className="flex items-center gap-2 min-w-0">
-                <Radio className="size-4 text-primary animate-pulse shrink-0" />
+                <Radio className="size-4 text-primary shrink-0" />
                 <div className="min-w-0">
                   <span className="font-mono text-xs font-medium text-foreground block truncate">
                     {t("mapSidebar.brandTitle")}
@@ -232,7 +232,7 @@ export function MapLeftSidebar({
                   id="tab-overview"
                   aria-selected={activeTab === "overview" || activeTab === "homepassed" || activeTab === "fibercut"}
                   aria-controls="tabpanel-overview"
-                  tabIndex={activeTab === "overview" ? 0 : -1}
+                  tabIndex={activeTab === "osrm" ? -1 : 0}
                   onClick={() => setActiveTab("overview")}
                   className={cn(
                     "flex-1 flex items-center justify-center gap-1.5 rounded-full py-1.5 text-center font-mono text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]",
@@ -262,14 +262,14 @@ export function MapLeftSidebar({
                     <span className="text-xs font-medium">{t("mapSidebar.coverageActive")}</span>
                   </div>
                   <p className="text-[10px] text-muted-foreground leading-snug">
-                    {t("mapSidebar.coverageBanner")} <strong>Bottom Studio</strong> {t("mapSidebar.bannerTail")}
+                    {t("mapSidebar.coverageBanner")} <strong>{t("mapSidebar.bottomStudio")}</strong> {t("mapSidebar.bannerTail")}
                   </p>
                   <Button
                     type="button"
                     variant="outline"
                     size="sm"
                     onClick={() => setActiveTab("overview")}
-                    className="w-full h-6 rounded-md "
+                    className="w-full h-6 rounded-md"
                   >
                     {t("mapSidebar.openAuditQueue")}
                   </Button>
@@ -283,14 +283,14 @@ export function MapLeftSidebar({
                     <span className="text-xs font-medium">{t("mapSidebar.fiberCutActive")}</span>
                   </div>
                   <p className="text-[10px] text-muted-foreground leading-snug">
-                    {t("mapSidebar.fiberCutBanner")} <strong>Bottom Studio</strong> {t("mapSidebar.bannerTail")}
+                    {t("mapSidebar.fiberCutBanner")} <strong>{t("mapSidebar.bottomStudio")}</strong> {t("mapSidebar.bannerTail")}
                   </p>
                   <Button
                     type="button"
                     variant="outline"
                     size="sm"
                     onClick={() => setActiveTab("overview")}
-                    className="w-full h-6 rounded-md "
+                    className="w-full h-6 rounded-md"
                   >
                     {t("mapSidebar.openAuditQueue")}
                   </Button>
@@ -344,11 +344,6 @@ export function MapLeftSidebar({
               )}
             </div>
 
-            {/* Sidebar Footer */}
-            <div className="border-t border-border/60 pt-2 flex items-center justify-between text-[9px] font-mono text-muted-foreground">
-              <span>{t("mapSidebar.gisVersion")}</span>
-              <span className="text-primary">{t("mapSidebar.gisEngine")}</span>
-            </div>
       </div>
       </aside>
     </>
