@@ -207,7 +207,7 @@ export function DataListFilterBar({
           type="button"
           variant="outline"
           onClick={onResetFilters}
-          className="h-7 w-full rounded-full border-border/60 px-2 text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
+          className="h-8 w-full rounded-full border-border/60 px-2 text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
         >
           {t("deviceList.filter.reset")}
         </Button>
@@ -219,7 +219,7 @@ export function DataListFilterBar({
     <div className="space-y-1.5">
       <div className="flex items-center gap-1.5">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+          <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={searchInput}
             onChange={(event) => onSearchInputChange(event.target.value)}
@@ -228,7 +228,7 @@ export function DataListFilterBar({
                 ? t("deviceList.filter.search")
                 : t("deviceList.filter.searchData")
             }
-            className="h-8 rounded-lg border-border/60 bg-background pl-8 pr-2.5 text-[11px] shadow-2xs"
+            className="h-9 rounded-lg border-border/60 bg-background pl-8 pr-2.5 text-xs shadow-2xs"
           />
         </div>
         <Button

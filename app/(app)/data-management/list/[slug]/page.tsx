@@ -12,11 +12,9 @@ import {
   Cable,
   CheckSquare,
   ChevronDown,
-  ChevronUp,
   CircleDot,
   Download,
   Eye,
-  Filter,
   HardDrive,
   Loader2,
   Monitor,
@@ -64,7 +62,6 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Combobox } from "@/components/ui/combobox";
 import { ContextMenuItem, ContextMenuLabel, ContextMenuSeparator } from "@/components/ui/context-menu";
 import {
@@ -1994,6 +1991,9 @@ export default function DataManagementListPage() {
           isRegionScoped={Boolean(effectiveRegionScopeId)}
           canCreateMaster={canCreateMaster}
           isMasterCategory={isMasterCategory}
+          filterVisible={isFilterVisible}
+          activeFilterCount={activeFilterCount}
+          onToggleFilter={toggleFilterVisibility}
           onCreate={() => {
             if (category?.supportsBulkImport) {
               const entityType = slugToEntityType(category.slug);
@@ -2006,7 +2006,61 @@ export default function DataManagementListPage() {
               setCreateOpen(true);
             }
           }}
-        />
+        >
+          <DataListFilterBar
+            filterGridClass={filterGridClass}
+            categoryResource={category.resource}
+            searchInput={searchInput}
+            provinceFilter={provinceFilter}
+            provinceOptions={Object.entries(relationMaps.provinces)
+              .sort((a, b) => a[1].localeCompare(b[1], "id"))
+              .map(([id, name]) => ({ id, label: name }))}
+            directionFilter={directionFilter}
+            validationStatusFilter={validationStatusFilter}
+            supportsValidationFilter={category.resource === "devices"}
+            supportsPopFilter={supportsPopFilter}
+            popFilterValue={popQueryParam}
+            popFilterLoading={popFilterLoading}
+            popFilterOptions={popFilterOptions}
+            supportsProjectFilter={supportsProjectFilter}
+            projectFilterValue={projectQueryParam}
+            projectFilterLoading={projectFilterLoading}
+            projectFilterOptions={projectFilterOptions}
+            hasRegionScope={Boolean(effectiveRegionScopeId)}
+            isSoftDeleteResource={isSoftDeleteResource}
+            archiveView={archiveView}
+            limit={limit}
+            onSearchInputChange={setSearchInput}
+            onProvinceFilterChange={(value) => {
+              setProvinceFilter(value);
+              setPage(1);
+              setSearch("");
+              setSearchInput("");
+            }}
+            onDirectionFilterChange={(value) => {
+              setDirectionFilter(value);
+              setPage(1);
+              setSearch("");
+              setSearchInput("");
+            }}
+            onValidationStatusFilterChange={(value) => {
+              setValidationStatusFilter(value);
+              setPage(1);
+            }}
+            onPopFilterChange={applyPopFilter}
+            onProjectFilterChange={applyProjectFilter}
+            onArchiveViewChange={(value) => {
+              setArchiveView(value);
+              setSelectedIds(new Set());
+              setPage(1);
+            }}
+            onLimitChange={(value) => {
+              setPage(1);
+              setLimit(value);
+            }}
+            onResetFilters={resetListFilters}
+          />
+        </DataListHeader>
 
         {isDeviceCategory ? (
           <OdpListSummaryStrip
@@ -2040,131 +2094,38 @@ export default function DataManagementListPage() {
         )}
 
         {isDeviceCategory ? (
-          <>
-            <OdpPopDistributionPanel
-              pops={odpSummary?.pops ?? []}
-              activePopId={popQueryParam === "__null__" ? "__unassigned__" : (popQueryParam !== "__all" ? popQueryParam : null)}
-              totalOdpCount={odpSummary?.odp?.total ?? 0}
-              deviceLabel={category.label}
-              deviceTypeKey={category.deviceTypeKey}
-              onPopSelect={(popId) => {
-                if (popId === null) {
-                  if (popQueryParam === "__null__") {
-                    applyPopFilter("__all");
-                  } else {
-                    applyPopFilter("__null__");
-                  }
-                } else if (popQueryParam === popId) {
+          <OdpPopDistributionPanel
+            pops={odpSummary?.pops ?? []}
+            activePopId={popQueryParam === "__null__" ? "__unassigned__" : (popQueryParam !== "__all" ? popQueryParam : null)}
+            totalOdpCount={odpSummary?.odp?.total ?? 0}
+            deviceLabel={category.label}
+            deviceTypeKey={category.deviceTypeKey}
+            onPopSelect={(popId) => {
+              if (popId === null) {
+                if (popQueryParam === "__null__") {
                   applyPopFilter("__all");
                 } else {
-                  applyPopFilter(popId);
+                  applyPopFilter("__null__");
                 }
-              }}
-              loading={odpSummaryLoading}
-              error={odpSummaryError}
-              onRetry={() => setRefreshSeed((prev) => prev + 1)}
-            />
-          </>
+              } else if (popQueryParam === popId) {
+                applyPopFilter("__all");
+              } else {
+                applyPopFilter(popId);
+              }
+            }}
+            loading={odpSummaryLoading}
+            error={odpSummaryError}
+            onRetry={() => setRefreshSeed((prev) => prev + 1)}
+          />
         ) : null}
 
-        <Card className="rounded-2xl border border-border/60 bg-card shadow-xs">
-          <CardHeader className="pb-3">
-            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-              <div className="min-w-0 space-y-1">
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-medium rounded-full px-2.5 py-0.5 border border-border/60 bg-muted/60 text-muted-foreground">
-                    {t("dataList.inventoryBadge")}
-                  </span>
-                </div>
-                <CardTitle className="text-xl font-bold tracking-tight">{t("dataList.dataTitle", { label: category.label })}</CardTitle>
-                <CardDescription className="text-xs">
-                  {t("dataList.cardDesc", { total: total.toLocaleString(locale === "en" ? "en-US" : "id-ID") })}
-                  {supportsPopFilter && popQueryParam !== "__all" && selectedPopLabel ? t("dataList.popFilterLabel", { label: selectedPopLabel }) : ""}
-                </CardDescription>
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={toggleFilterVisibility}
-                  aria-expanded={isFilterVisible}
-                  className="h-8 rounded-full border-border/60 text-xs font-medium gap-1.5 transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
-                >
-                  <Filter className="size-3.5" />
-                  <span>{isFilterVisible ? t("deviceList.filter.toggleHide") : t("deviceList.filter.toggleShow")}</span>
-                  {activeFilterCount > 0 ? (
-                    <span className="inline-flex items-center justify-center rounded-full bg-primary/10 px-1.5 py-0.2 text-[9px] font-semibold tabular-nums text-primary">
-                      {activeFilterCount}
-                    </span>
-                  ) : null}
-                  {isFilterVisible ? <ChevronUp className="size-3 text-muted-foreground" /> : <ChevronDown className="size-3 text-muted-foreground" />}
-                </Button>
-              </div>
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div
-              className={`grid transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none ${
-                isFilterVisible ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
-              }`}
-            >
-              <div className="overflow-hidden">
-                <DataListFilterBar
-                  filterGridClass={filterGridClass}
-                  categoryResource={category.resource}
-                  searchInput={searchInput}
-                  provinceFilter={provinceFilter}
-                  provinceOptions={Object.entries(relationMaps.provinces)
-                    .sort((a, b) => a[1].localeCompare(b[1], "id"))
-                    .map(([id, name]) => ({ id, label: name }))}
-                  directionFilter={directionFilter}
-                  validationStatusFilter={validationStatusFilter}
-                  supportsValidationFilter={category.resource === "devices"}
-                  supportsPopFilter={supportsPopFilter}
-                  popFilterValue={popQueryParam}
-                  popFilterLoading={popFilterLoading}
-                  popFilterOptions={popFilterOptions}
-                  supportsProjectFilter={supportsProjectFilter}
-                  projectFilterValue={projectQueryParam}
-                  projectFilterLoading={projectFilterLoading}
-                  projectFilterOptions={projectFilterOptions}
-                  hasRegionScope={Boolean(effectiveRegionScopeId)}
-                  isSoftDeleteResource={isSoftDeleteResource}
-                  archiveView={archiveView}
-                  limit={limit}
-                  onSearchInputChange={setSearchInput}
-                  onProvinceFilterChange={(value) => {
-                    setProvinceFilter(value);
-                    setPage(1);
-                    setSearch("");
-                    setSearchInput("");
-                  }}
-                  onDirectionFilterChange={(value) => {
-                    setDirectionFilter(value);
-                    setPage(1);
-                    setSearch("");
-                    setSearchInput("");
-                  }}
-                  onValidationStatusFilterChange={(value) => {
-                    setValidationStatusFilter(value);
-                    setPage(1);
-                  }}
-                  onPopFilterChange={applyPopFilter}
-                  onProjectFilterChange={applyProjectFilter}
-                  onArchiveViewChange={(value) => {
-                    setArchiveView(value);
-                    setSelectedIds(new Set());
-                    setPage(1);
-                  }}
-                  onLimitChange={(value) => {
-                    setPage(1);
-                    setLimit(value);
-                  }}
-                  onResetFilters={resetListFilters}
-                />
-              </div>
-            </div>
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs text-muted-foreground">
+              {t("dataList.cardDesc", { total: total.toLocaleString(locale === "en" ? "en-US" : "id-ID") })}
+              {supportsPopFilter && popQueryParam !== "__all" && selectedPopLabel ? t("dataList.popFilterLabel", { label: selectedPopLabel }) : ""}
+            </p>
+          </div>
 
             <DataBulkActions
               selectedCount={selectedIds.size}
@@ -2280,12 +2241,6 @@ export default function DataManagementListPage() {
                   supportsPopFilter={supportsPopFilter}
                   canTraceTopology={isDeviceCategory && canTraceTopology}
                   selectedIds={selectedIds}
-                  allCurrentPageSelected={allCurrentRowsSelected}
-                  onSelectAllPage={handleToggleSelectCurrentPage}
-                  totalCount={total}
-                  allDatasetSelected={allDatasetSelected}
-                  isSelectingAllDataset={isSelectingAllDataset}
-                  onSelectAllDataset={handleSelectAllDataset}
                   getPrimaryName={(row) => buildDeviceListDisplay(row, listDisplayLookups).primaryName}
                   getPrimaryCode={(row) => buildDeviceListDisplay(row, listDisplayLookups).primaryCode}
                   getStatus={(row) => pick(row, ["status", "status_pop", "is_active"])}
@@ -2429,8 +2384,7 @@ export default function DataManagementListPage() {
                 </Button>
               </div>
             </div>
-          </CardContent>
-        </Card>
+        </div>
       </div>
 
       <MasterDataRenameDialog

@@ -62,7 +62,7 @@ export function DataBulkActions({
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1.5">
             <span className="text-xs font-medium text-muted-foreground">
-              <span className="font-mono text-[11px] tabular-nums font-semibold text-foreground">{selectedCount}</span>{" "}
+              <span className="font-mono text-xs tabular-nums font-semibold text-foreground">{selectedCount}</span>{" "}
               {t("deviceList.bulk.selected")}
             </span>
             {totalCount > 0 ? (
@@ -102,10 +102,10 @@ export function DataBulkActions({
                 className="h-6 rounded-full px-2 text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
               >
                 {isSelectingAllDataset ? (
-                  <>
-                    <Loader2 className="mr-1 size-3 animate-spin" />
+                  <span role="status" className="inline-flex items-center">
+                    <Loader2 className="mr-1 size-3 animate-spin" aria-hidden="true" />
                     {t("deviceList.bulk.selectingAll")}
-                  </>
+                  </span>
                 ) : (
                   <>
                     <Sparkles className="mr-1 size-3 text-primary" />
@@ -216,7 +216,7 @@ export function DataBulkActions({
       {/* Select all dataset banner prompt */}
       {allCurrentPageSelected && totalCount > currentPageCount && !allDatasetSelected && onSelectAllDataset ? (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-primary/30 bg-primary/5 px-3 py-1.5 text-xs text-foreground">
-          <span className="font-mono text-[10px]">
+          <span className="font-mono text-xs">
             {t("deviceList.bulk.allPageSelected", { count: String(currentPageCount) })}{" "}
             <span className="text-muted-foreground font-normal">
               {t("deviceList.bulk.allPageSelectedQuestion") || "Ingin memilih semua data dalam filter?"}
@@ -239,7 +239,7 @@ export function DataBulkActions({
       {/* All dataset selected confirmation banner */}
       {allDatasetSelected && totalCount > currentPageCount ? (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs text-foreground">
-          <span className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">
+          <span className="font-mono text-xs text-emerald-600 dark:text-emerald-400 font-medium">
             ✓ {t("deviceList.bulk.allDataSelected", { count: String(totalCount) })}
           </span>
           <Button

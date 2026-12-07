@@ -31,9 +31,10 @@ export function OdpListSummaryStrip({
   const isOdp = normalizedType === "ODP";
 
   if (loading || !summary) {
+    const skeletonCount = popCount == null ? 4 : 3;
     return (
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
-        {[...Array(4)].map((_, i) => (
+      <div className={`grid grid-cols-1 gap-2 sm:grid-cols-2 ${popCount == null ? "xl:grid-cols-4" : "xl:grid-cols-3"}`}>
+        {[...Array(skeletonCount)].map((_, i) => (
           <div key={i} className="rounded-2xl border border-border/60 bg-card p-3 shadow-xs">
             <div className="flex items-center gap-3">
               <div className="h-9 w-9 shrink-0 rounded-md border bg-muted/20" />
@@ -122,7 +123,7 @@ export function OdpListSummaryStrip({
   })();
 
   return (
-    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
+    <div className={`grid grid-cols-1 gap-2 sm:grid-cols-2 ${popCount == null ? "xl:grid-cols-4" : "xl:grid-cols-3"}`}>
       <OperationalKpiCard
         label={isOdp ? t("deviceList.summary.totalOdp") : t("deviceList.summary.totalDevice", { label: categoryLabel })}
         value={String(summary.total)}
@@ -150,13 +151,15 @@ export function OdpListSummaryStrip({
         tone={specificMetric.tone}
       />
 
-      <OperationalKpiCard
-        label={t("deviceList.summary.popCoverage")}
-        value={String(actualPopCount)}
-        caption={t("deviceList.summary.popCoverageCaption", { count: actualPopCount })}
-        icon={MapPin}
-        tone="emerald"
-      />
+      {popCount == null ? (
+        <OperationalKpiCard
+          label={t("deviceList.summary.popCoverage")}
+          value={String(actualPopCount)}
+          caption={t("deviceList.summary.popCoverageCaption", { count: actualPopCount })}
+          icon={MapPin}
+          tone="emerald"
+        />
+      ) : null}
     </div>
   );
 }

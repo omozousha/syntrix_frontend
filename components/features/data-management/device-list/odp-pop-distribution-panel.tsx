@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { OdpPopSummary } from "@/lib/types/odp-summary";
-import { formatValidationRate, isUnassignedPOP, UNASSIGNED_POP_LABEL } from "@/lib/formatters/odp-stats";
+import { formatValidationRate, isUnassignedPOP } from "@/lib/formatters/odp-stats";
+import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { useTranslate } from "@/lib/use-locale";
 
@@ -31,7 +32,7 @@ export function OdpPopDistributionPanel({
 }: OdpPopDistributionPanelProps) {
   const { t } = useTranslate();
   const normalizedType = deviceTypeKey.toUpperCase();
-  const unitLabel = deviceLabel || t("deviceList.popPanel.odp");
+  const unitLabel = deviceLabel || normalizedType;
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -61,9 +62,9 @@ export function OdpPopDistributionPanel({
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-border/60 bg-card p-3 shadow-xs">
+      <div aria-busy="true" className="space-y-2">
         <Skeleton className="h-3 w-24" />
-        <div className="mt-2 grid grid-flow-col auto-cols-[minmax(11rem,1fr)] grid-rows-2 gap-2 overflow-hidden">
+        <div className="grid grid-flow-col auto-cols-[minmax(11rem,1fr)] grid-rows-2 gap-2 overflow-hidden">
           {[...Array(6)].map((_, i) => (
             <Skeleton key={i} className="h-20 w-full rounded-lg" />
           ))}
@@ -74,17 +75,17 @@ export function OdpPopDistributionPanel({
 
   if (error) {
     return (
-      <div className="rounded-2xl border border-border/60 bg-card px-4 py-6 text-center shadow-xs">
-        <p className="text-sm text-destructive">{error}</p>
-        {onRetry && (
+      <div className="flex items-center gap-2 text-xs text-destructive">
+        <p className="min-w-0 truncate">{error}</p>
+        {onRetry ? (
           <button
             type="button"
             onClick={onRetry}
-            className="mt-2 rounded-full border border-border/60 bg-background px-3 py-1 text-xs font-medium shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-muted/30 active:scale-[0.98]"
+            className="shrink-0 rounded-full border border-border/60 bg-background px-3 py-1 text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-muted/30 active:scale-[0.98]"
           >
             {t("common.retry")}
           </button>
-        )}
+        ) : null}
       </div>
     );
   }
@@ -97,131 +98,128 @@ export function OdpPopDistributionPanel({
   const hasOverflow = canScrollLeft || canScrollRight;
 
   return (
-    <div className="rounded-2xl border border-border/60 bg-card p-3 shadow-xs">
-      <div className="mb-2 flex items-center justify-between gap-2">
-          <h3 className="text-xs font-medium text-muted-foreground">
-            {t("deviceList.popPanel.title")}
-          </h3>
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-medium tabular-nums text-muted-foreground/70">
-              {t("deviceList.popPanel.popCount", { count: pops.length })}
-            </span>
-            {hasOverflow ? (
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => scrollByAmount("left")}
-                  disabled={!canScrollLeft}
-                  aria-label={t("ui.scroll.left")}
-                  className="inline-flex size-6 items-center justify-center rounded-full border border-border/60 bg-background text-foreground shadow-2xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-muted/40 active:scale-[0.95] disabled:pointer-events-none disabled:opacity-35"
-                >
-                  <ChevronLeft className="size-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollByAmount("right")}
-                  disabled={!canScrollRight}
-                  aria-label={t("ui.scroll.right")}
-                  className="inline-flex size-6 items-center justify-center rounded-full border border-border/60 bg-background text-foreground shadow-2xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-muted/40 active:scale-[0.95] disabled:pointer-events-none disabled:opacity-35"
-                >
-                  <ChevronRight className="size-3.5" />
-                </button>
-              </div>
-            ) : null}
-          </div>
+    <div className="space-y-2">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-xs font-medium text-muted-foreground">
+          {t("deviceList.popPanel.title")}
+        </h2>
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-medium tabular-nums text-muted-foreground/70">
+            {t("deviceList.popPanel.popCount", { count: pops.length })}
+          </span>
+          {hasOverflow ? (
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => scrollByAmount("left")}
+                disabled={!canScrollLeft}
+                aria-label={t("ui.scroll.left")}
+                className="inline-flex size-6 items-center justify-center rounded-full border border-border/60 bg-background text-foreground transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-muted/40 active:scale-[0.95] disabled:pointer-events-none disabled:opacity-35"
+              >
+                <ChevronLeft className="size-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollByAmount("right")}
+                disabled={!canScrollRight}
+                aria-label={t("ui.scroll.right")}
+                className="inline-flex size-6 items-center justify-center rounded-full border border-border/60 bg-background text-foreground transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-muted/40 active:scale-[0.95] disabled:pointer-events-none disabled:opacity-35"
+              >
+                <ChevronRight className="size-3.5" />
+              </button>
+            </div>
+          ) : null}
         </div>
+      </div>
 
+      <div
+        ref={scrollRef}
+        onScroll={updateScrollState}
+        onWheel={(e) => {
+          const el = scrollRef.current;
+          if (!el || el.scrollWidth <= el.clientWidth) return;
+          if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+            el.scrollLeft += e.deltaY;
+          }
+        }}
+        className="overflow-x-auto pb-1.5 scroll-smooth [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border/60 hover:[&::-webkit-scrollbar-thumb]:bg-muted-foreground/50"
+      >
         <div
-          ref={scrollRef}
-          onScroll={updateScrollState}
-          onWheel={(e) => {
-            const el = scrollRef.current;
-            if (!el || el.scrollWidth <= el.clientWidth) return;
-            if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-              el.scrollLeft += e.deltaY;
-            }
-          }}
-          className="overflow-x-auto pb-1.5 scroll-smooth [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border/60 hover:[&::-webkit-scrollbar-thumb]:bg-muted-foreground/50"
+          className={cn(
+            "grid grid-flow-col auto-cols-[minmax(11rem,1fr)] gap-2 min-w-full",
+            useTwoRows ? "grid-rows-2" : "grid-rows-1"
+          )}
         >
-          <div
-            className={cn(
-              "grid grid-flow-col auto-cols-[minmax(11rem,1fr)] gap-2 min-w-full",
-              useTwoRows ? "grid-rows-2" : "grid-rows-1"
-            )}
-          >
-            {pops.map((pop, index) => {
-              const unassigned = isUnassignedPOP(pop.popId);
-              const isSelected = unassigned
-                ? activePopId === "__unassigned__"
-                : activePopId === pop.popId;
-              const validationStats = formatValidationRate(pop.validated, pop.total);
+          {pops.map((pop, index) => {
+            const unassigned = isUnassignedPOP(pop.popId);
+            const isSelected = unassigned
+              ? activePopId === "__unassigned__"
+              : activePopId === pop.popId;
+            const validationStats = formatValidationRate(pop.validated, pop.total);
 
-              return (
-                <button
-                  key={pop.popId ? `pop-${pop.popId}` : `unassigned-${index}`}
-                  type="button"
-                  onClick={() => onPopSelect?.(pop.popId)}
-                  className={cn(
-                    "group flex min-w-44 flex-col gap-1.5 rounded-xl border p-2.5 text-left transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none ease-[cubic-bezier(0.32,0.72,0,1)]",
-                    "hover:border-primary/40 hover:bg-muted/15 active:scale-[0.97]",
-                    isSelected
-                      ? "border-primary/60 bg-primary/5 shadow-xs"
-                      : "border-border/60 bg-background dark:bg-background/50 shadow-2xs",
-                    unassigned && !isSelected && "border-amber-300/60 bg-amber-50/30 dark:border-amber-900/40 dark:bg-amber-950/30"
+            return (
+              <button
+                key={pop.popId ? `pop-${pop.popId}` : `unassigned-${index}`}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => onPopSelect?.(pop.popId)}
+                className={cn(
+                  "group flex min-w-44 flex-col gap-1.5 rounded-xl border p-2.5 text-left transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none ease-[cubic-bezier(0.32,0.72,0,1)]",
+                  "hover:border-primary/40 hover:bg-muted/15 active:scale-[0.97]",
+                  isSelected
+                    ? "border-primary/60 bg-primary/5 shadow-xs"
+                    : "border-border/60 bg-background dark:bg-background/50 shadow-2xs",
+                  unassigned && !isSelected && "border-amber-300/60 bg-amber-50/30 dark:border-amber-900/40 dark:bg-amber-950/30"
+                )}
+              >
+                <div className="flex items-center justify-between gap-1">
+                  <span className="truncate text-xs font-medium text-foreground">
+                    {unassigned ? t("deviceList.popPanel.unassigned") : pop.label}
+                  </span>
+                  {unassigned && (
+                    <span className="shrink-0 rounded border border-amber-300 bg-amber-50 px-1 py-0.5 font-mono text-xs text-amber-700 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-400">
+                      !
+                    </span>
                   )}
-                >
-                  <div className="flex items-center justify-between gap-1">
-                    <span className="truncate text-xs font-medium text-foreground">
-                      {unassigned ? UNASSIGNED_POP_LABEL : pop.label}
-                    </span>
-                    {unassigned && (
-                      <span className="shrink-0 rounded border border-amber-300 bg-amber-50 px-1 py-0.5 font-mono text-[10px] text-amber-700 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-400">
-                        !
-                      </span>
-                    )}
-                  </div>
+                </div>
 
-                  <div className="flex items-baseline gap-1">
-                    <span className="font-mono text-lg font-semibold tabular-nums text-foreground">
-                      {pop.total}
-                    </span>
-                    <span className="text-xs font-medium text-muted-foreground">
-                      {unitLabel}
-                    </span>
-                  </div>
+                <div className="flex items-baseline gap-1">
+                  <span className="font-mono text-lg font-semibold tabular-nums text-foreground">
+                    {pop.total}
+                  </span>
+                  <span className="text-xs font-medium text-muted-foreground">
+                    {unitLabel}
+                  </span>
+                </div>
 
-                  <div className="flex items-center justify-between text-[10px] text-muted-foreground">
-                    <span className="font-mono tabular-nums">
-                      {["ODC", "OTB", "JC"].includes(normalizedType) && ((pop.totalCores ?? 0) > 0 || pop.totalPorts === 0)
-                        ? t("deviceList.popPanel.coreUsage", { used: pop.usedCores ?? 0, total: pop.totalCores ?? 0 })
-                        : normalizedType === "CABLE"
-                          ? t("deviceList.popPanel.cableUsage", { length: Math.round(pop.cableLengthM ?? 0) })
-                          : ["ONT", "RACK", "RECTIFIER"].includes(normalizedType) && pop.totalPorts === 0
-                            ? `${pop.validated}/${pop.total}`
-                            : t("deviceList.popPanel.portUsage", { used: pop.usedPorts, total: pop.totalPorts })}
+                <div className="flex items-center justify-between text-xs text-muted-foreground">
+                  <span className="font-mono tabular-nums">
+                    {["ODC", "OTB", "JC"].includes(normalizedType) && ((pop.totalCores ?? 0) > 0 || pop.totalPorts === 0)
+                      ? t("deviceList.popPanel.coreUsage", { used: pop.usedCores ?? 0, total: pop.totalCores ?? 0 })
+                      : normalizedType === "CABLE"
+                        ? t("deviceList.popPanel.cableUsage", { length: Math.round(pop.cableLengthM ?? 0) })
+                        : ["ONT", "RACK", "RECTIFIER"].includes(normalizedType) && pop.totalPorts === 0
+                          ? `${pop.validated}/${pop.total}`
+                          : t("deviceList.popPanel.portUsage", { used: pop.usedPorts, total: pop.totalPorts })}
+                  </span>
+                  {validationStats.rate ? (
+                    <span
+                      className={cn(
+                        "font-mono tabular-nums font-semibold",
+                        validationStats.isHigh ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"
+                      )}
+                    >
+                      {validationStats.rate}
                     </span>
-                    {validationStats.rate ? (
-                      <span
-                        className={cn(
-                          "font-mono tabular-nums font-semibold",
-                          validationStats.isHigh ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"
-                        )}
-                      >
-                        {validationStats.rate}
-                      </span>
-                    ) : (
-                      <span className="font-mono text-muted-foreground/50">--</span>
-                    )}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+                  ) : (
+                    <span className="font-mono text-muted-foreground/50">--</span>
+                  )}
+                </div>
+              </button>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
-}
-
-function Skeleton({ className }: { className?: string }) {
-  return <div className={cn("animate-pulse rounded-md bg-muted", className)} />;
 }

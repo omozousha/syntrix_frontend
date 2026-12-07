@@ -1853,7 +1853,6 @@ const id = {
   "validation.adapter.assetSummary": "{operation} {resource} | Status {status} | Region {region}",
 
   // Data management — device list (Cluster 3)
-  "deviceList.header.control": "Kontrol Daftar",
   "deviceList.header.regionScoped": "Cakupan Wilayah",
   "deviceList.header.allRegions": "Semua Wilayah",
   "deviceList.header.add": "Tambah {label}",
@@ -1954,7 +1953,7 @@ const id = {
   // Data management — POP distribution panel
   "deviceList.popPanel.title": "Distribusi POP",
   "deviceList.popPanel.popCount": "{count} POP",
-  "deviceList.popPanel.odp": "ODP",
+  "deviceList.popPanel.unassigned": "Belum ditentukan",
   "deviceList.popPanel.portUsage": "{used}/{total} port",
   "deviceList.popPanel.coreUsage": "{used}/{total} core",
   "deviceList.popPanel.cableUsage": "{length} m",
@@ -2661,7 +2660,6 @@ const id = {
   "tech.odcSplitter": "Splitter ODC",
 
   // Data List (/data-management/list/[slug])
-  "dataList.inventoryBadge": "Data Inventaris",
   "dataList.unassignedPop": "POP Belum Ditentukan",
   "dataList.categoryNotFound": "Kategori tidak ditemukan.",
   "dataList.backToDataManagement": "Kembali ke Data Management",
@@ -2689,7 +2687,6 @@ const id = {
   "dataList.bulkQrDownloadFailed": "Gagal membuat bulk QR download.",
   "dataList.restoreFailed": "Gagal restore data.",
   "dataList.createFailed": "Gagal membuat data baru.",
-  "dataList.dataTitle": "Data {label}",
   "dataList.cardDesc": "Total data: {total}. Klik kanan pada baris untuk aksi cepat.",
   "dataList.popFilterLabel": " Filter POP: {label}.",
   "dataList.closeNotification": "Tutup notifikasi",
@@ -6013,7 +6010,6 @@ const en: Messages = {
   "validation.adapter.assetSummary": "{operation} {resource} | Status {status} | Region {region}",
 
   // Data management — device list (Cluster 3)
-  "deviceList.header.control": "List Control",
   "deviceList.header.regionScoped": "Region Scoped",
   "deviceList.header.allRegions": "All Regions",
   "deviceList.header.add": "Add {label}",
@@ -6118,7 +6114,7 @@ const en: Messages = {
   // Data management — POP distribution panel
   "deviceList.popPanel.title": "POP Distribution",
   "deviceList.popPanel.popCount": "{count} POPs",
-  "deviceList.popPanel.odp": "ODP",
+  "deviceList.popPanel.unassigned": "Unassigned",
   "deviceList.popPanel.portUsage": "{used}/{total} ports",
   "deviceList.popPanel.coreUsage": "{used}/{total} cores",
   "deviceList.popPanel.cableUsage": "{length} m",
@@ -6825,7 +6821,6 @@ const en: Messages = {
   "tech.odcSplitter": "ODC Splitter",
 
   // Data List (/data-management/list/[slug])
-  "dataList.inventoryBadge": "Inventory data",
   "dataList.unassignedPop": "Unassigned POP",
   "dataList.categoryNotFound": "Category not found.",
   "dataList.backToDataManagement": "Back to Data Management",
@@ -6853,7 +6848,6 @@ const en: Messages = {
   "dataList.bulkQrDownloadFailed": "Failed to generate bulk QR download.",
   "dataList.restoreFailed": "Failed to restore data.",
   "dataList.createFailed": "Failed to create new data.",
-  "dataList.dataTitle": "{label} Data",
   "dataList.cardDesc": "Total records: {total}. Right-click row for quick actions.",
   "dataList.popFilterLabel": " POP Filter: {label}.",
   "dataList.closeNotification": "Close notification",
