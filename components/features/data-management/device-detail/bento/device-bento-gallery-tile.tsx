@@ -79,7 +79,7 @@ export function DeviceBentoGalleryTile({
               </p>
             </div>
           </div>
-          <Badge variant="outline" className="rounded-full px-2.5 font-mono text-[10px] tabular-nums">
+          <Badge variant="outline" className="rounded-full px-2.5 font-mono text-xs tabular-nums">
             {t("detailPage.galleryTile.registeredCount", { count: attachments.length })}
           </Badge>
         </div>
@@ -107,11 +107,11 @@ export function DeviceBentoGalleryTile({
                       onClick={() => onOpenGallery(index)}
                     />
                     <div className="px-1 pt-0.5 space-y-0.5">
-                      <p className="truncate text-[10px] font-mono text-foreground font-medium" title={fileName}>
+                      <p className="truncate text-xs font-mono text-foreground font-medium" title={fileName}>
                         {fileName}
                       </p>
                       {formattedDate ? (
-                        <p className="truncate text-[9px] font-mono tabular-nums text-muted-foreground">
+                        <p className="truncate text-xs font-mono tabular-nums text-muted-foreground">
                           {formattedDate}
                         </p>
                       ) : null}
@@ -137,9 +137,9 @@ export function DeviceBentoGalleryTile({
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs font-semibold text-foreground">{t("detailPage.galleryTile.uploadTitle")}</p>
-                <p className="text-[11px] text-muted-foreground">{t("detailPage.galleryTile.uploadHint", { max: maxImageAttachments })}</p>
+                <p className="text-xs text-muted-foreground">{t("detailPage.galleryTile.uploadHint", { max: maxImageAttachments })}</p>
               </div>
-              <Badge variant="secondary" className="font-mono text-[10px]">
+              <Badge variant="secondary" className="font-mono text-xs">
                 {t("detailPage.galleryTile.newFilesCount", { count: newImageFiles.length })}
               </Badge>
             </div>

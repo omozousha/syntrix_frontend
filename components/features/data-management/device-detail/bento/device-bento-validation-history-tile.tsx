@@ -69,7 +69,7 @@ export function DeviceBentoValidationHistoryTile({
               </p>
             </div>
           </div>
-          <Badge variant="outline" className="rounded-full px-2.5 font-mono text-[10px] tabular-nums">
+          <Badge variant="outline" className="rounded-full px-2.5 font-mono text-xs tabular-nums">
             {t("detailPage.validationHistoryTile.countBadge", { count: records.length })}
           </Badge>
         </div>
@@ -94,11 +94,11 @@ export function DeviceBentoValidationHistoryTile({
                       <span className="font-mono text-xs font-bold text-foreground">
                         {rec.validation_id || t("detailPage.validationHistoryTile.itemFallback", { index: index + 1 })}
                       </span>
-                      <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
+                      <span className="font-mono text-xs text-muted-foreground tabular-nums">
                         {formatDate(rec.validated_at || rec.created_at)}
                       </span>
                     </div>
-                    <Badge variant="outline" className={`rounded-full font-mono text-[10px] ${statusUi.className}`}>
+                    <Badge variant="outline" className={`rounded-full font-mono text-xs ${statusUi.className}`}>
                       {statusUi.label}
                     </Badge>
                   </div>
@@ -135,19 +135,19 @@ export function DeviceBentoValidationHistoryTile({
                     <div className="rounded-lg bg-muted/30 p-2.5 border border-border/30 text-xs space-y-1">
                       {rec.findings ? (
                         <p className="text-foreground leading-relaxed">
-                          <span className="font-mono text-[10px] text-muted-foreground">{t("detailPage.validationHistoryTile.validatorNote")}</span>
+                          <span className="font-mono text-xs text-muted-foreground">{t("detailPage.validationHistoryTile.validatorNote")}</span>
                           {rec.findings}
                         </p>
                       ) : null}
                       {rec.adminregion_review_note ? (
                         <p className="text-foreground leading-relaxed">
-                          <span className="font-mono text-[10px] text-muted-foreground">{t("detailPage.validationHistoryTile.adminRegionNote")}</span>
+                          <span className="font-mono text-xs text-muted-foreground">{t("detailPage.validationHistoryTile.adminRegionNote")}</span>
                           {rec.adminregion_review_note}
                         </p>
                       ) : null}
                       {rec.superadmin_review_note ? (
                         <p className="text-foreground leading-relaxed">
-                          <span className="font-mono text-[10px] text-muted-foreground">{t("detailPage.validationHistoryTile.superadminNote")}</span>
+                          <span className="font-mono text-xs text-muted-foreground">{t("detailPage.validationHistoryTile.superadminNote")}</span>
                           {rec.superadmin_review_note}
                         </p>
                       ) : null}

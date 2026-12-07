@@ -63,7 +63,7 @@ export function DeviceBentoQrTile({
               ) : (
                 <div className="flex flex-col items-center justify-center gap-1 text-slate-400">
                   <QrCode className="size-8 animate-pulse" />
-                  <span className="font-mono text-[9px]">{t("qrBento.generating")}</span>
+                  <span className="font-mono text-xs">{t("qrBento.generating")}</span>
                 </div>
               )}
             </div>

@@ -88,13 +88,13 @@ export function DeviceBentoHeroTile({
           <div className="flex flex-wrap items-center gap-2">
             <Badge
               variant="outline"
-              className="rounded-full px-3 py-1 font-mono text-[11px] font-semibold border-primary/40 bg-primary/10 text-primary"
+              className="rounded-full px-3 py-1 font-mono text-xs font-semibold border-primary/40 bg-primary/10 text-primary"
             >
               {deviceTypeLabel || deviceTypeKey}
             </Badge>
             <Badge
               variant="outline"
-              className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] border ${statusColorClass}`}
+              className={`rounded-full px-2.5 py-0.5 font-mono text-xs border ${statusColorClass}`}
             >
               <span
                 className={`mr-1.5 size-1.5 rounded-full ${
@@ -111,7 +111,7 @@ export function DeviceBentoHeroTile({
 
           <div className="flex items-center gap-2">
             {updatedAt ? (
-              <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
+              <span className="font-mono text-xs text-muted-foreground tabular-nums">
                 {t("deviceDetail.hero.updated")} {formatDate(updatedAt)}
               </span>
             ) : null}
@@ -203,7 +203,7 @@ export function DeviceBentoHeroTile({
             {tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-md border border-border/50 bg-muted/30 px-2 py-0.5 font-mono text-[10px] text-muted-foreground"
+                className="rounded-md border border-border/50 bg-muted/30 px-2 py-0.5 font-mono text-xs text-muted-foreground"
               >
                 #{tag}
               </span>

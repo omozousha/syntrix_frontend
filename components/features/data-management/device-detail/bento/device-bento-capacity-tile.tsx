@@ -107,7 +107,7 @@ export function DeviceBentoCapacityTile({
             <div className="h-2 w-full overflow-hidden rounded-full bg-muted/60 border border-border/40">
               <div className="h-full rounded-full bg-sky-500 transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${coreUtilPercent}%` }} />
             </div>
-            <div className="flex items-center justify-between font-mono text-[11px] text-muted-foreground pt-0.5">
+            <div className="flex items-center justify-between font-mono text-xs text-muted-foreground pt-0.5">
               <span>{t("deviceDetail.capacity.available", { count: idleCores })}</span>
               <span>{t("deviceDetail.capacity.connected", { count: uCores })}</span>
             </div>
@@ -171,7 +171,7 @@ export function DeviceBentoCapacityTile({
             <div className="h-2 w-full overflow-hidden rounded-full bg-muted/60 border border-border/40">
               <div className="h-full rounded-full bg-violet-500 transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${coreUtilPercent}%` }} />
             </div>
-            <div className="flex items-center justify-between font-mono text-[11px] text-muted-foreground pt-0.5">
+            <div className="flex items-center justify-between font-mono text-xs text-muted-foreground pt-0.5">
               <span>{t("deviceDetail.capacity.idle", { count: idleCores })}</span>
               <span>{t("deviceDetail.capacity.used", { count: uCores })}</span>
             </div>
@@ -232,12 +232,12 @@ export function DeviceBentoCapacityTile({
             <div className="rounded-xl bg-muted/20 p-3 space-y-1">
               <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.ponPorts")}</p>
               <p className="font-mono tabular-nums text-lg font-bold text-foreground">{ponPorts}</p>
-              <p className="text-[11px] text-muted-foreground">{t("deviceDetail.capacity.gponEpon")}</p>
+              <p className="text-xs text-muted-foreground">{t("deviceDetail.capacity.gponEpon")}</p>
             </div>
             <div className="rounded-xl bg-muted/20 p-3 space-y-1">
               <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.uplinkPorts")}</p>
               <p className="font-mono tabular-nums text-lg font-bold text-foreground">{uplinkPorts}</p>
-              <p className="text-[11px] text-muted-foreground">{t("deviceDetail.capacity.sfpRates")}</p>
+              <p className="text-xs text-muted-foreground">{t("deviceDetail.capacity.sfpRates")}</p>
             </div>
           </div>
 
@@ -311,7 +311,7 @@ export function DeviceBentoCapacityTile({
             <div className="h-2 w-full overflow-hidden rounded-full bg-muted/60 border border-border/40">
               <div className="h-full rounded-full bg-emerald-500 transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${coreUtilPercent}%` }} />
             </div>
-            <div className="flex items-center justify-between font-mono text-[11px] text-muted-foreground pt-0.5">
+            <div className="flex items-center justify-between font-mono text-xs text-muted-foreground pt-0.5">
               <span>{t("deviceDetail.capacity.idle", { count: idleCores })}</span>
               <span>{t("deviceDetail.capacity.used", { count: uCores })}</span>
             </div>
@@ -321,7 +321,7 @@ export function DeviceBentoCapacityTile({
           <div className="mt-5 grid grid-cols-2 gap-2 border-t border-border/40 pt-4 text-xs">
             <div className="space-y-0.5">
               <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.adapterType")}</p>
-              <Badge variant="outline" className="font-mono text-[10px]">
+              <Badge variant="outline" className="font-mono text-xs">
                 {odpType || "SC/UPC"}
               </Badge>
             </div>
@@ -368,7 +368,7 @@ export function DeviceBentoCapacityTile({
           <div className="rounded-xl border border-sky-500/30 bg-sky-500/10 p-3 space-y-1">
             <p className="text-xs font-medium text-sky-600 dark:text-sky-400 font-semibold">{t("deviceDetail.capacity.connectedCustomer")}</p>
             <p className="font-bold text-sm text-foreground truncate">{customerName || t("deviceDetail.capacity.noCustomerConnected")}</p>
-            <p className="font-mono text-[11px] text-muted-foreground tabular-nums">{t("deviceDetail.capacity.customerId")} {customerNumber || "—"}</p>
+            <p className="font-mono text-xs text-muted-foreground tabular-nums">{t("deviceDetail.capacity.customerId")} {customerNumber || "—"}</p>
           </div>
 
           {/* ONT Specs Grid */}
@@ -381,7 +381,7 @@ export function DeviceBentoCapacityTile({
             </div>
             <div className="space-y-0.5">
               <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.cpeStatus")}</p>
-              <Badge variant="outline" className="font-mono text-[10px] border-emerald-500/30 text-emerald-600 dark:text-emerald-400">
+              <Badge variant="outline" className="font-mono text-xs border-emerald-500/30 text-emerald-600 dark:text-emerald-400">
                 {operationalStatus || "Active"}
               </Badge>
             </div>
@@ -437,7 +437,7 @@ export function DeviceBentoCapacityTile({
                 style={{ width: `${portUtilPercent}%` }}
               />
             </div>
-            <div className="flex items-center justify-between font-mono text-[11px] text-muted-foreground pt-0.5">
+            <div className="flex items-center justify-between font-mono text-xs text-muted-foreground pt-0.5">
               <span>{t("deviceDetail.capacity.idle", { count: idlePorts })}</span>
               <span>{t("deviceDetail.capacity.used", { count: uPorts })}</span>
             </div>
@@ -459,7 +459,7 @@ export function DeviceBentoCapacityTile({
                   style={{ width: `${coreUtilPercent}%` }}
                 />
               </div>
-              <div className="flex items-center justify-between font-mono text-[11px] text-muted-foreground pt-0.5">
+              <div className="flex items-center justify-between font-mono text-xs text-muted-foreground pt-0.5">
                 <span>{t("deviceDetail.capacity.idle", { count: idleCores })}</span>
                 <span>{t("deviceDetail.capacity.used", { count: uCores })}</span>
               </div>
