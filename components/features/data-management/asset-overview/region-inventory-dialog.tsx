@@ -82,52 +82,41 @@ export function RegionInventoryDialog({
           <DialogDescription className="text-xs sm:text-sm">{t("regionDialog.description")}</DialogDescription>
         </DialogHeader>
 
-        <div className="shrink-0 flex flex-col gap-2 px-4 py-3 sm:px-6 sm:flex-row sm:items-center sm:justify-between border-b border-border/30 bg-muted/5">
+        <div className="shrink-0 flex flex-col gap-2 px-4 py-2.5 sm:px-6 sm:flex-row sm:items-center sm:justify-between border-b border-border/30 bg-muted/5">
           <div className="relative w-full sm:max-w-sm">
             <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={typeSearch}
               onChange={(event) => setTypeSearch(event.target.value)}
               placeholder={t("regionDialog.searchPlaceholder")}
-              className="h-9 rounded-full border-border/60 bg-card pl-9 text-xs shadow-2xs"
+              className="h-8 rounded-full border-border/60 bg-card pl-9 text-xs shadow-2xs focus-visible:border-ring/50 focus-visible:ring-1"
             />
           </div>
-          {typeCountQuery.isFetching ? (
-            <InlineLoader label={t("regionDialog.countingDevice")} />
-          ) : null}
-        </div>
-
-        {/* Customer Quick Summary Strip */}
-        <div className="shrink-0 px-4 py-2 sm:px-6">
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-border/60 bg-muted/10 p-3">
-            <div className="flex items-center gap-3">
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary border border-primary/20">
-                <Users className="size-4" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-xs font-medium text-muted-foreground">{t("regionDialog.regionCustomers")}</p>
-                <p className="font-mono text-base font-bold tabular-nums text-foreground">
-                  {customerCountQuery.isPending ? "..." : (customerCountQuery.data ?? 0).toLocaleString("id-ID")}
-                </p>
-              </div>
-            </div>
+          <div className="flex items-center gap-3">
+            {typeCountQuery.isFetching ? (
+              <InlineLoader label={t("regionDialog.countingDevice")} />
+            ) : null}
             <Button
-              variant="outline"
+              variant="ghost"
               size="sm"
-              className="w-full sm:w-auto rounded-full text-xs font-medium gap-1.5 transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
+              className="h-8 rounded-full text-xs font-medium gap-1 text-muted-foreground hover:text-foreground"
               onClick={() => {
                 if (!region?.id) return;
                 onOpenChange(false);
                 router.push(`/data-management/list/customer?region_id=${encodeURIComponent(region.id)}`);
               }}
             >
-              {t("regionDialog.viewCustomers")}
+              <Users className="size-3.5" />
+              {t("regionDialog.regionCustomers")}
+              <span className="font-mono font-bold tabular-nums text-foreground">
+                {customerCountQuery.isPending ? "..." : (customerCountQuery.data ?? 0).toLocaleString("id-ID")}
+              </span>
               <ArrowRight className="size-3" />
             </Button>
           </div>
         </div>
 
-        <div className="flex-1 min-h-0 overflow-y-auto px-4 py-2 sm:px-6">
+        <div className="flex-1 min-h-0 overflow-y-auto px-4 py-3 sm:px-6">
           <DeviceTypeOverview
             deviceTypes={visibleDeviceTypes}
             counts={typeCountQuery.data}
@@ -138,7 +127,7 @@ export function RegionInventoryDialog({
           />
         </div>
 
-        <div className="shrink-0 border-t border-border/60 bg-muted/30 px-4 py-2.5 sm:px-6 sm:py-3 text-xs font-medium text-muted-foreground">
+        <div className="shrink-0 border-t border-border/60 bg-muted/30 px-4 py-2 sm:px-6 text-xs text-muted-foreground">
           {typeCountQuery.isPending ? t("regionDialog.countingDevice") : t("regionDialog.footerCount", { total: totalRegionDevices.toLocaleString("id-ID"), count: deviceTypes.length })}
         </div>
       </DialogContent>
@@ -169,7 +158,7 @@ function DeviceTypeOverview({
     return <OperationalState title={t("regionDialog.notFoundTitle")} description={t("regionDialog.notFoundDescription")} />;
   }
   return (
-    <div className="grid grid-cols-1 gap-3 pb-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <div className="grid grid-cols-2 gap-2 pb-1 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
       {deviceTypes.map((option) => (
         <RegionDeviceTypeCard
           key={option.value}
