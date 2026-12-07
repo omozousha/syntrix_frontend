@@ -602,24 +602,6 @@ const [creatingDraftLink, setCreatingDraftLink] = useState(false);
     };
   }, [category?.resource, item?.id, item?.pop_id, item?.region_id, token]);
 
-  const title = useMemo(() => {
-    if (!item || !category) return "Detail";
-    if (category.resource === "pops") {
-      const popName = valueOf(item.pop_name, "POP");
-      const popCode = valueOf(item.pop_code);
-      return popCode ? `${popName} (${popCode})` : popName;
-    }
-    if (category.resource === "customers") {
-      const custName = valueOf(item.customer_name || item.name, "Customer");
-      const cid = valueOf(item.customer_number || item.customer_code);
-      return cid ? `${custName} (${cid})` : custName;
-    }
-    if (category.resource === "devices") {
-      return `${valueOf(item.device_name)} (${valueOf(item.device_id)})`;
-    }
-    return `Detail ${category.label}`;
-  }, [item, category]);
-
   const infoImageAttachments = useMemo(
     () => extractImageAttachments(item?.image_attachments, valueOf(item?.image_attachment_id), valueOf(item?.created_at)),
     [item],
@@ -2370,7 +2352,6 @@ if (!category) {
       <div className="space-y-4 pr-3">
         <DeviceDetailHeader
           categoryLabel={category.label}
-          title={title}
           backHref={backToListHref}
           actions={
             <>

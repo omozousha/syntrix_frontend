@@ -42,7 +42,7 @@ export function DeviceBentoLocationTile({
   }
 
   return (
-    <Card className="flex flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
+    <Card className="flex h-full flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
       <CardContent className="p-5 sm:p-6 space-y-4">
         {/* Header */}
         <div className="flex items-center justify-between">
@@ -50,7 +50,6 @@ export function DeviceBentoLocationTile({
             <Compass className="size-4 text-sky-500" />
             <span>{t("deviceDetail.location.title")}</span>
           </div>
-          <span className="text-xs font-medium text-muted-foreground">WGS84</span>
         </div>
 
         {/* Address / Regional description */}
@@ -66,12 +65,12 @@ export function DeviceBentoLocationTile({
           ) : null}
         </div>
 
-        {/* Coordinates Box */}
-        <div className="rounded-xl border border-border/60 bg-muted/20 p-3">
-          <div className="flex items-center justify-between">
-            <div>
+        {/* Coordinates Row */}
+        <div>
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
               <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.location.gpsCoordinates")}</p>
-              <p className="font-mono tabular-nums text-sm font-semibold text-foreground mt-0.5">
+              <p className={`font-mono tabular-nums text-sm font-semibold mt-0.5 ${hasCoords ? "text-foreground" : "text-muted-foreground"}`}>
                 {coordString}
               </p>
             </div>
@@ -80,7 +79,7 @@ export function DeviceBentoLocationTile({
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="size-7 rounded-lg hover:bg-muted"
+                className="size-8 rounded-lg hover:bg-muted shrink-0"
                 onClick={copyCoordinates}
                 title={t("deviceDetail.location.copyCoordinates")}
               >

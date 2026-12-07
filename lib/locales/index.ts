@@ -2445,13 +2445,16 @@ const id = {
 
   // Bento hero tile
   "deviceDetail.hero.updated": "Diperbarui:",
-  "deviceDetail.hero.deviceName": "Nama Perangkat",
   "deviceDetail.hero.unnamed": "Perangkat Tanpa Nama",
   "deviceDetail.hero.copyInventoryId": "Salin Inventory ID",
   "deviceDetail.hero.copyDeviceCode": "Salin Device Code",
   "deviceDetail.hero.copyDeviceId": "Salin Device ID",
   "deviceDetail.hero.installDate": "Pasang:",
   "deviceDetail.hero.notes": "Catatan:",
+  "deviceDetail.hero.pop": "POP",
+  "deviceDetail.hero.region": "Wilayah",
+  "deviceDetail.hero.tenant": "Tenant",
+  "deviceDetail.hero.project": "Proyek",
 
   // Bento capacity tile
   "deviceDetail.capacity.jcSplicingCapacity": "Kapasitas Sambungan Splicing",
@@ -2489,6 +2492,17 @@ const id = {
   "deviceDetail.capacity.mounting": "Pemasangan",
   "deviceDetail.capacity.ratio": "Rasio",
   "deviceDetail.capacity.poleWallDefault": "Tiang / Wall",
+  "deviceDetail.capacity.brandVendor": "Merek / Vendor",
+  "deviceDetail.capacity.serialNumber": "Nomor Seri",
+  "deviceDetail.capacity.modelVendor": "Model / Vendor",
+  "deviceDetail.capacity.managementIp": "IP Manajemen",
+  "deviceDetail.capacity.vlan": "VLAN",
+  "deviceDetail.capacity.ponPorts": "Port PON",
+  "deviceDetail.capacity.uplinkPorts": "Port Uplink",
+  "deviceDetail.capacity.gponEpon": "GPON / EPON",
+  "deviceDetail.capacity.sfpRates": "1G / 10G SFP+",
+  "deviceDetail.capacity.gponSerial": "Nomor Seri GPON",
+  "deviceDetail.capacity.customerId": "CID:",
 
   // Bento location tile
   "deviceDetail.location.title": "Lokasi & Geotagging",
@@ -6595,13 +6609,16 @@ const en: Messages = {
 
   // Bento hero tile
   "deviceDetail.hero.updated": "Update:",
-  "deviceDetail.hero.deviceName": "Device Name",
   "deviceDetail.hero.unnamed": "Unnamed Device",
   "deviceDetail.hero.copyInventoryId": "Copy Inventory ID",
   "deviceDetail.hero.copyDeviceCode": "Copy Device Code",
   "deviceDetail.hero.copyDeviceId": "Copy Device ID",
   "deviceDetail.hero.installDate": "Installed:",
   "deviceDetail.hero.notes": "Notes:",
+  "deviceDetail.hero.pop": "POP",
+  "deviceDetail.hero.region": "Region",
+  "deviceDetail.hero.tenant": "Tenant",
+  "deviceDetail.hero.project": "Project",
 
   // Bento capacity tile
   "deviceDetail.capacity.jcSplicingCapacity": "Splicing Connection Capacity",
@@ -6639,6 +6656,17 @@ const en: Messages = {
   "deviceDetail.capacity.mounting": "Mounting",
   "deviceDetail.capacity.ratio": "Ratio",
   "deviceDetail.capacity.poleWallDefault": "Pole / Wall",
+  "deviceDetail.capacity.brandVendor": "Brand / Vendor",
+  "deviceDetail.capacity.serialNumber": "Serial Number",
+  "deviceDetail.capacity.modelVendor": "Model / Vendor",
+  "deviceDetail.capacity.managementIp": "Management IP",
+  "deviceDetail.capacity.vlan": "VLAN",
+  "deviceDetail.capacity.ponPorts": "PON Ports",
+  "deviceDetail.capacity.uplinkPorts": "Uplink Ports",
+  "deviceDetail.capacity.gponEpon": "GPON / EPON",
+  "deviceDetail.capacity.sfpRates": "1G / 10G SFP+",
+  "deviceDetail.capacity.gponSerial": "GPON Serial Number",
+  "deviceDetail.capacity.customerId": "CID:",
 
   // Bento location tile
   "deviceDetail.location.title": "Location & Geotagging",

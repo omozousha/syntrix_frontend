@@ -81,14 +81,14 @@ export function DeviceBentoHeroTile({
       : "bg-muted text-muted-foreground border-border/60";
 
   return (
-    <Card className="flex flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
+    <Card className="flex h-full flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
       <CardContent className="p-5 sm:p-6 space-y-4">
         {/* Top Badges */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <Badge
               variant="outline"
-              className="rounded-full px-3 py-1 font-mono text-[11px] font-bold r border-primary/40 bg-primary/10 text-primary"
+              className="rounded-full px-3 py-1 font-mono text-[11px] font-semibold border-primary/40 bg-primary/10 text-primary"
             >
               {deviceTypeLabel || deviceTypeKey}
             </Badge>
@@ -124,7 +124,6 @@ export function DeviceBentoHeroTile({
 
         {/* Title / Name */}
         <div className="space-y-1">
-          <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.hero.deviceName")}</p>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground break-words">
             {deviceName || t("deviceDetail.hero.unnamed")}
           </h1>
@@ -181,12 +180,12 @@ export function DeviceBentoHeroTile({
             </div>
           ) : null}
 
-          <div className="flex items-center gap-1.5 rounded-xl border border-border/60 bg-muted/20 px-2.5 py-1 text-xs">
-            <span className="text-xs font-medium text-muted-foreground">{t("deviceDetail.hero.installDate")}</span>
-            <span className="font-mono tabular-nums font-medium text-foreground">
-              {installationDate ? formatDate(installationDate) : "-"}
-            </span>
-          </div>
+          {installationDate ? (
+            <div className="flex items-center gap-1.5 rounded-xl border border-border/60 bg-muted/20 px-2.5 py-1 text-xs">
+              <span className="text-xs font-medium text-muted-foreground">{t("deviceDetail.hero.installDate")}</span>
+              <span className="font-mono tabular-nums font-medium text-foreground">{formatDate(installationDate)}</span>
+            </div>
+          ) : null}
         </div>
 
         {/* Device Notes if present */}
@@ -219,32 +218,32 @@ export function DeviceBentoHeroTile({
           <div className="flex items-center gap-2 rounded-xl bg-muted/15 p-2.5">
             <Building2 className="size-4 shrink-0 text-primary" />
             <div className="min-w-0">
-              <p className="text-xs font-medium text-muted-foreground">POP</p>
-              <p className="truncate font-semibold text-foreground" title={popName || "-"}>{popName || "-"}</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.hero.pop")}</p>
+              <p className={`truncate font-semibold ${popName ? "text-foreground" : "text-muted-foreground"}`} title={popName || ""}>{popName || "—"}</p>
             </div>
           </div>
 
           <div className="flex items-center gap-2 rounded-xl bg-muted/15 p-2.5">
             <MapPin className="size-4 shrink-0 text-sky-500" />
             <div className="min-w-0">
-              <p className="text-xs font-medium text-muted-foreground">Region</p>
-              <p className="truncate font-semibold text-foreground" title={regionName || "-"}>{regionName || "-"}</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.hero.region")}</p>
+              <p className={`truncate font-semibold ${regionName ? "text-foreground" : "text-muted-foreground"}`} title={regionName || ""}>{regionName || "—"}</p>
             </div>
           </div>
 
           <div className="flex items-center gap-2 rounded-xl bg-muted/15 p-2.5">
             <Briefcase className="size-4 shrink-0 text-amber-500" />
             <div className="min-w-0">
-              <p className="text-xs font-medium text-muted-foreground">Tenant</p>
-              <p className="truncate font-semibold text-foreground" title={tenantName || "-"}>{tenantName || "-"}</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.hero.tenant")}</p>
+              <p className={`truncate font-semibold ${tenantName ? "text-foreground" : "text-muted-foreground"}`} title={tenantName || ""}>{tenantName || "—"}</p>
             </div>
           </div>
 
           <div className="flex items-center gap-2 rounded-xl bg-muted/15 p-2.5">
             <FolderKanban className="size-4 shrink-0 text-violet-500" />
             <div className="min-w-0">
-              <p className="text-xs font-medium text-muted-foreground">Project</p>
-              <p className="truncate font-semibold text-foreground" title={projectName || "-"}>{projectName || "-"}</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.hero.project")}</p>
+              <p className={`truncate font-semibold ${projectName ? "text-foreground" : "text-muted-foreground"}`} title={projectName || ""}>{projectName || "—"}</p>
             </div>
           </div>
         </div>

@@ -37,7 +37,7 @@ export function DeviceBentoQrTile({
   }
 
   return (
-    <Card className="flex flex-col items-center justify-between rounded-2xl border-border/60 shadow-xs text-center">
+    <Card className="flex h-full flex-col items-center justify-between rounded-2xl border-border/60 shadow-xs text-center">
       <CardContent className="w-full p-5 sm:p-6 flex flex-col justify-between h-full">
         <div className="w-full space-y-3">
           <div className="flex items-center justify-between">
@@ -79,10 +79,11 @@ export function DeviceBentoQrTile({
           {onDownloadQrLabel ? (
             <Button
               type="button"
-              className="w-full h-10 rounded-xl bg-primary text-primary-foreground text-xs font-semibold shadow-xs transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none hover:bg-primary/90"
+              variant="outline"
+              className="w-full h-10 rounded-xl border-border/60 bg-muted/20 text-xs font-semibold transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none hover:border-primary/40 hover:bg-muted/40 active:scale-[0.98]"
               onClick={onDownloadQrLabel}
             >
-              <Download className="mr-2 size-4" />
+              <Download className="mr-2 size-4 text-primary" />
               <span>{t("qrBento.download")}</span>
             </Button>
           ) : null}

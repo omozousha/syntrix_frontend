@@ -86,7 +86,7 @@ export function DeviceBentoCapacityTile({
   // ─────────────────────────────────────────────────────────────────────────────
   if (dtk === "JC") {
     return (
-      <Card className="flex flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
+      <Card className="flex h-full flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
         <CardContent className="p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
@@ -97,7 +97,7 @@ export function DeviceBentoCapacityTile({
           </div>
 
           {/* Splicing Core Capacity Meter */}
-          <div className="rounded-xl border border-border/50 bg-muted/20 p-3 space-y-1.5">
+          <div className="rounded-xl bg-muted/20 p-3 space-y-1.5">
             <div className="flex items-center justify-between text-xs">
               <span className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.coreSplicing")}</span>
               <span className="font-mono tabular-nums text-xs font-semibold text-foreground">
@@ -107,7 +107,7 @@ export function DeviceBentoCapacityTile({
             <div className="h-2 w-full overflow-hidden rounded-full bg-muted/60 border border-border/40">
               <div className="h-full rounded-full bg-sky-500 transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${coreUtilPercent}%` }} />
             </div>
-            <div className="flex items-center justify-between font-mono text-[9px] text-muted-foreground pt-0.5">
+            <div className="flex items-center justify-between font-mono text-[11px] text-muted-foreground pt-0.5">
               <span>{t("deviceDetail.capacity.available", { count: idleCores })}</span>
               <span>{t("deviceDetail.capacity.connected", { count: uCores })}</span>
             </div>
@@ -134,7 +134,7 @@ export function DeviceBentoCapacityTile({
               </p>
             </div>
             <div className="space-y-0.5">
-              <p className="text-xs font-medium text-muted-foreground">Brand / Vendor</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.brandVendor")}</p>
               <p className="truncate font-semibold text-foreground" title={brandName || manufacturerName || "-"}>
                 {[brandName, manufacturerName].filter(Boolean).join(" · ") || "-"}
               </p>
@@ -150,7 +150,7 @@ export function DeviceBentoCapacityTile({
   // ─────────────────────────────────────────────────────────────────────────────
   if (dtk === "CABLE") {
     return (
-      <Card className="flex flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
+      <Card className="flex h-full flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
         <CardContent className="p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
@@ -161,7 +161,7 @@ export function DeviceBentoCapacityTile({
           </div>
 
           {/* Core Capacity Meter */}
-          <div className="rounded-xl border border-border/50 bg-muted/20 p-3 space-y-1.5">
+          <div className="rounded-xl bg-muted/20 p-3 space-y-1.5">
             <div className="flex items-center justify-between text-xs">
               <span className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.coreFiber")}</span>
               <span className="font-mono tabular-nums text-xs font-semibold text-foreground">
@@ -171,7 +171,7 @@ export function DeviceBentoCapacityTile({
             <div className="h-2 w-full overflow-hidden rounded-full bg-muted/60 border border-border/40">
               <div className="h-full rounded-full bg-violet-500 transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${coreUtilPercent}%` }} />
             </div>
-            <div className="flex items-center justify-between font-mono text-[9px] text-muted-foreground pt-0.5">
+            <div className="flex items-center justify-between font-mono text-[11px] text-muted-foreground pt-0.5">
               <span>{t("deviceDetail.capacity.idle", { count: idleCores })}</span>
               <span>{t("deviceDetail.capacity.used", { count: uCores })}</span>
             </div>
@@ -198,7 +198,7 @@ export function DeviceBentoCapacityTile({
               </p>
             </div>
             <div className="space-y-0.5">
-              <p className="text-xs font-medium text-muted-foreground">Brand / Vendor</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.brandVendor")}</p>
               <p className="truncate font-semibold text-foreground" title={brandName || manufacturerName || "-"}>
                 {[brandName, manufacturerName].filter(Boolean).join(" · ") || "-"}
               </p>
@@ -217,7 +217,7 @@ export function DeviceBentoCapacityTile({
     const uplinkPorts = Number(feederPortCount) || 4;
 
     return (
-      <Card className="flex flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
+      <Card className="flex h-full flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
         <CardContent className="p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
@@ -229,22 +229,22 @@ export function DeviceBentoCapacityTile({
 
           {/* Active Ports Breakdown */}
           <div className="grid grid-cols-2 gap-2">
-            <div className="rounded-xl border border-border/50 bg-muted/20 p-3 space-y-1">
-              <p className="text-xs font-medium text-muted-foreground">PON Ports</p>
+            <div className="rounded-xl bg-muted/20 p-3 space-y-1">
+              <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.ponPorts")}</p>
               <p className="font-mono tabular-nums text-lg font-bold text-foreground">{ponPorts}</p>
-              <p className="text-[10px] text-muted-foreground">GPON / EPON</p>
+              <p className="text-[11px] text-muted-foreground">{t("deviceDetail.capacity.gponEpon")}</p>
             </div>
-            <div className="rounded-xl border border-border/50 bg-muted/20 p-3 space-y-1">
-              <p className="text-xs font-medium text-muted-foreground">Uplink Ports</p>
+            <div className="rounded-xl bg-muted/20 p-3 space-y-1">
+              <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.uplinkPorts")}</p>
               <p className="font-mono tabular-nums text-lg font-bold text-foreground">{uplinkPorts}</p>
-              <p className="text-[10px] text-muted-foreground">1G / 10G SFP+</p>
+              <p className="text-[11px] text-muted-foreground">{t("deviceDetail.capacity.sfpRates")}</p>
             </div>
           </div>
 
           {/* OLT Hardware & Network Details */}
           <div className="mt-5 grid grid-cols-2 gap-2 border-t border-border/40 pt-4 text-xs">
             <div className="space-y-0.5 col-span-2 sm:col-span-1">
-              <p className="text-xs font-medium text-muted-foreground">Management IP</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.managementIp")}</p>
               {managementIp ? (
                 <div className="flex items-center gap-1.5">
                   <span className="font-mono tabular-nums font-semibold text-foreground">{managementIp}</span>
@@ -264,17 +264,17 @@ export function DeviceBentoCapacityTile({
               )}
             </div>
             <div className="space-y-0.5">
-              <p className="text-xs font-medium text-muted-foreground">VLAN</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.vlan")}</p>
               <p className="font-mono tabular-nums font-semibold text-foreground">{vlan || "-"}</p>
             </div>
             <div className="space-y-0.5">
-              <p className="text-xs font-medium text-muted-foreground">Model / Vendor</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.modelVendor")}</p>
               <p className="truncate font-semibold text-foreground" title={[brandName, modelName].filter(Boolean).join(" · ") || "-"}>
                 {[brandName, modelName].filter(Boolean).join(" · ") || "-"}
               </p>
             </div>
             <div className="space-y-0.5">
-              <p className="text-xs font-medium text-muted-foreground">Serial Number</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.serialNumber")}</p>
               <p className="truncate font-mono tabular-nums font-semibold text-foreground" title={serialNumber || "-"}>
                 {serialNumber || "-"}
               </p>
@@ -290,7 +290,7 @@ export function DeviceBentoCapacityTile({
   // ─────────────────────────────────────────────────────────────────────────────
   if (dtk === "OTB") {
     return (
-      <Card className="flex flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
+      <Card className="flex h-full flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
         <CardContent className="p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
@@ -301,7 +301,7 @@ export function DeviceBentoCapacityTile({
           </div>
 
           {/* Core Termination Meter */}
-          <div className="rounded-xl border border-border/50 bg-muted/20 p-3 space-y-1.5">
+          <div className="rounded-xl bg-muted/20 p-3 space-y-1.5">
             <div className="flex items-center justify-between text-xs">
               <span className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.coreTermination")}</span>
               <span className="font-mono tabular-nums text-xs font-semibold text-foreground">
@@ -311,7 +311,7 @@ export function DeviceBentoCapacityTile({
             <div className="h-2 w-full overflow-hidden rounded-full bg-muted/60 border border-border/40">
               <div className="h-full rounded-full bg-emerald-500 transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${coreUtilPercent}%` }} />
             </div>
-            <div className="flex items-center justify-between font-mono text-[9px] text-muted-foreground pt-0.5">
+            <div className="flex items-center justify-between font-mono text-[11px] text-muted-foreground pt-0.5">
               <span>{t("deviceDetail.capacity.idle", { count: idleCores })}</span>
               <span>{t("deviceDetail.capacity.used", { count: uCores })}</span>
             </div>
@@ -332,13 +332,13 @@ export function DeviceBentoCapacityTile({
               </p>
             </div>
             <div className="space-y-0.5">
-              <p className="text-xs font-medium text-muted-foreground">Model / Vendor</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.modelVendor")}</p>
               <p className="truncate font-semibold text-foreground" title={[brandName, modelName].filter(Boolean).join(" · ") || "-"}>
                 {[brandName, modelName].filter(Boolean).join(" · ") || "-"}
               </p>
             </div>
             <div className="space-y-0.5">
-              <p className="text-xs font-medium text-muted-foreground">Serial Number</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.serialNumber")}</p>
               <p className="truncate font-mono tabular-nums font-semibold text-foreground" title={serialNumber || "-"}>
                 {serialNumber || "-"}
               </p>
@@ -354,7 +354,7 @@ export function DeviceBentoCapacityTile({
   // ─────────────────────────────────────────────────────────────────────────────
   if (dtk === "ONT") {
     return (
-      <Card className="flex flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
+      <Card className="flex h-full flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
         <CardContent className="p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
@@ -368,13 +368,13 @@ export function DeviceBentoCapacityTile({
           <div className="rounded-xl border border-sky-500/30 bg-sky-500/10 p-3 space-y-1">
             <p className="text-xs font-medium text-sky-600 dark:text-sky-400 font-semibold">{t("deviceDetail.capacity.connectedCustomer")}</p>
             <p className="font-bold text-sm text-foreground truncate">{customerName || t("deviceDetail.capacity.noCustomerConnected")}</p>
-            <p className="font-mono text-[10px] text-muted-foreground tabular-nums">CID: {customerNumber || "-"}</p>
+            <p className="font-mono text-[11px] text-muted-foreground tabular-nums">{t("deviceDetail.capacity.customerId")} {customerNumber || "—"}</p>
           </div>
 
           {/* ONT Specs Grid */}
           <div className="mt-5 grid grid-cols-2 gap-2 border-t border-border/40 pt-4 text-xs">
             <div className="space-y-0.5">
-              <p className="text-xs font-medium text-muted-foreground">GPON Serial Number</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.gponSerial")}</p>
               <p className="truncate font-mono tabular-nums font-semibold text-foreground" title={serialNumber || "-"}>
                 {serialNumber || "-"}
               </p>
@@ -392,7 +392,7 @@ export function DeviceBentoCapacityTile({
               </p>
             </div>
             <div className="space-y-0.5">
-              <p className="text-xs font-medium text-muted-foreground">Brand / Vendor</p>
+              <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.brandVendor")}</p>
               <p className="truncate font-semibold text-foreground" title={brandName || manufacturerName || "-"}>
                 {[brandName, manufacturerName].filter(Boolean).join(" · ") || "-"}
               </p>
@@ -407,7 +407,7 @@ export function DeviceBentoCapacityTile({
   // 6. ODP & ODC & DEFAULT — Kapasitas Port & Core Pasif
   // ─────────────────────────────────────────────────────────────────────────────
   return (
-    <Card className="flex flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
+    <Card className="flex h-full flex-col justify-between rounded-2xl border-border/60 shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none">
       <CardContent className="p-5 sm:p-6 space-y-4">
         {/* Header */}
         <div className="flex items-center justify-between">
@@ -423,7 +423,7 @@ export function DeviceBentoCapacityTile({
         {/* Meters */}
         <div className="space-y-3">
           {/* Port Capacity Meter */}
-          <div className="rounded-xl border border-border/50 bg-muted/20 p-3 space-y-1.5">
+          <div className="rounded-xl bg-muted/20 p-3 space-y-1.5">
             <div className="flex items-center justify-between text-xs">
               <span className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.portStatus")}</span>
               <span className="font-mono tabular-nums text-xs font-semibold text-foreground">
@@ -437,7 +437,7 @@ export function DeviceBentoCapacityTile({
                 style={{ width: `${portUtilPercent}%` }}
               />
             </div>
-            <div className="flex items-center justify-between font-mono text-[9px] text-muted-foreground pt-0.5">
+            <div className="flex items-center justify-between font-mono text-[11px] text-muted-foreground pt-0.5">
               <span>{t("deviceDetail.capacity.idle", { count: idlePorts })}</span>
               <span>{t("deviceDetail.capacity.used", { count: uPorts })}</span>
             </div>
@@ -445,7 +445,7 @@ export function DeviceBentoCapacityTile({
 
           {/* Core Capacity Meter (if device has core specs) */}
           {totCores > 0 ? (
-            <div className="rounded-xl border border-border/50 bg-muted/20 p-3 space-y-1.5">
+            <div className="rounded-xl bg-muted/20 p-3 space-y-1.5">
               <div className="flex items-center justify-between text-xs">
                 <span className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.coreFiber")}</span>
                 <span className="font-mono tabular-nums text-xs font-semibold text-foreground">
@@ -459,7 +459,7 @@ export function DeviceBentoCapacityTile({
                   style={{ width: `${coreUtilPercent}%` }}
                 />
               </div>
-              <div className="flex items-center justify-between font-mono text-[9px] text-muted-foreground pt-0.5">
+              <div className="flex items-center justify-between font-mono text-[11px] text-muted-foreground pt-0.5">
                 <span>{t("deviceDetail.capacity.idle", { count: idleCores })}</span>
                 <span>{t("deviceDetail.capacity.used", { count: uCores })}</span>
               </div>
@@ -477,7 +477,7 @@ export function DeviceBentoCapacityTile({
           </div>
 
           <div className="space-y-0.5">
-            <p className="text-xs font-medium text-muted-foreground">Brand / Vendor</p>
+            <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.brandVendor")}</p>
             <p className="truncate font-semibold text-foreground" title={brandName || manufacturerName || "-"}>
               {[brandName, manufacturerName].filter(Boolean).join(" · ") || "-"}
             </p>
@@ -493,7 +493,7 @@ export function DeviceBentoCapacityTile({
           </div>
 
           <div className="space-y-0.5">
-            <p className="text-xs font-medium text-muted-foreground">Serial Number</p>
+            <p className="text-xs font-medium text-muted-foreground">{t("deviceDetail.capacity.serialNumber")}</p>
             <p className="truncate font-mono tabular-nums font-semibold text-foreground" title={serialNumber || "-"}>
               {serialNumber || "-"}
             </p>
