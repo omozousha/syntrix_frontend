@@ -298,14 +298,14 @@ export function MapOverviewTab({
                   <div className="flex items-center justify-between gap-1">
                     <div className="flex items-center gap-1.5 min-w-0">
                       <span className="font-mono text-[8px] font-bold text-muted-foreground bg-muted px-1.5 py-0.2 rounded">
-                        {device.device_type_key || "DEV"}
+                        {device.device_type_key || t("mapOverview.devFallback")}
                       </span>
                       <h4
                         className="font-semibold text-xs text-foreground truncate cursor-pointer hover:text-primary"
                         onClick={() => onSelectDevice?.(device)}
-                        title={device.device_name || device.device_id || "Device"}
+                        title={device.device_name || device.device_id || t("mapOverview.deviceFallback")}
                       >
-                        {device.device_name || device.device_id || "Device"}
+                        {device.device_name || device.device_id || t("mapOverview.deviceFallback")}
                       </h4>
                     </div>
 
@@ -317,14 +317,14 @@ export function MapOverviewTab({
                           : "border-amber-500/30 bg-amber-500/10 text-amber-500",
                       )}
                     >
-                      {reason === "no_coords" ? t("mapOverview.noGpsBadge") : "Unvalidated"}
+                      {reason === "no_coords" ? t("mapOverview.noGpsBadge") : t("mapOverview.unvalidatedBadge")}
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between text-[9px] font-mono text-muted-foreground">
-                    <span className="truncate">POP: <strong className="text-foreground">{popName}</strong></span>
+                    <span className="truncate">{t("mapOverview.popLabel")} <strong className="text-foreground">{popName}</strong></span>
                     {device.splitter_ratio && (
-                      <span>Splitter: <strong className="text-foreground">{device.splitter_ratio}</strong></span>
+                      <span>{t("mapOverview.splitterLabel")} <strong className="text-foreground">{device.splitter_ratio}</strong></span>
                     )}
                   </div>
 

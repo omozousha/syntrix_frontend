@@ -64,7 +64,7 @@ export function BottomContextualStudio({
   impactData,
 }: BottomContextualStudioProps) {
   const { t } = useTranslate();
-  const [isMinimized, setIsMinimized] = useState(false);
+  const [isMinimized, setIsMinimized] = useState(true);
 
   const handleDownloadGeoJson = () => {
     if (!homepassedResult?.mergedPolygonFeature) return;
@@ -109,7 +109,7 @@ export function BottomContextualStudio({
                 </span>
                 <span>•</span>
                 <span>
-                  HP:{" "}
+                  {t("mapStudio.hpShort")}{" "}
                   <strong className="text-cyan-500">
                     {(homepassedResult?.exactHomepassedCount || homepassedResult?.estimatedHomepassedCount || 0).toLocaleString("id-ID")}
                   </strong>
@@ -182,7 +182,7 @@ export function BottomContextualStudio({
                           : "border-border/60 text-muted-foreground"
                       )}
                     >
-                      {homepassedEnabled ? "Active GIS" : "Disabled"}
+                      {homepassedEnabled ? t("mapStudio.gisActive") : t("mapStudio.gisDisabled")}
                     </Badge>
                   ) : (
                     <Badge
