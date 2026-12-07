@@ -144,7 +144,7 @@ export function DevicePortSummarySection({
                     <div className="min-w-0">
                       <p className="truncate text-xs font-medium">{port.port_label || `Port ${port.port_index}`}</p>
                       <p className="truncate text-[11px] text-muted-foreground">
-                        {[port.port_type, port.direction].filter(Boolean).join(" | ") || "Port inventory"}
+                        {[port.port_type, port.direction].filter(Boolean).join(" | ") || t("portSummary.portInventory")}
                       </p>
                     </div>
                     <Badge variant="outline" className="shrink-0 text-[10px]">
@@ -172,7 +172,7 @@ export function DevicePortSummarySection({
           </SheetHeader>
           {selectedPort ? (
             <div className="mt-4 space-y-3">
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 <PortDetail label={t("portSummary.detailStatus")} value={selectedPort.status || "idle"} />
                 <PortDetail label={t("portSummary.detailType")} value={selectedPort.port_type || "-"} />
                 <PortDetail label={t("portSummary.detailDirection")} value={selectedPort.direction || "-"} />
@@ -180,24 +180,24 @@ export function DevicePortSummarySection({
                 <PortDetail label={t("portSummary.detailCustomer")} value={customerLabel(selectedPort, t)} />
                 <PortDetail label={t("portSummary.detailOnt")} value={selectedPort.ont_device_id ? t("portSummary.assigned") : "-"} />
               </div>
-              <div className="rounded-md border bg-muted/20 p-3">
+              <div className="rounded-lg border bg-muted/20 p-3">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-[10px] font-medium text-muted-foreground">Connection</p>
+                  <p className="text-[10px] font-medium text-muted-foreground">{t("portSummary.connection")}</p>
                   <Badge variant={selectedPortConnections.length ? "secondary" : "outline"}>{selectedPortConnections.length}</Badge>
                 </div>
                 {selectedPortConnections.length ? (
                   <div className="mt-2 space-y-2">
                     {selectedPortConnections.map((connection) => (
-                      <div key={connection.id} className="rounded-md border bg-background p-2">
+                      <div key={connection.id} className="rounded-lg border bg-background p-2.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <Badge variant="outline">{connection.status || "draft"}</Badge>
+                          <Badge variant="outline">{connection.status || t("portSummary.draft")}</Badge>
                           <p className="text-xs font-medium">{connection.connection_id || connection.id}</p>
                         </div>
-                        <div className="mt-1 grid grid-cols-1 gap-1 text-xs text-muted-foreground sm:grid-cols-2">
-                          <span>{t("portSummary.detailType")}: {connection.connection_type || "-"}</span>
-                          <span>Role: {connection.from_port_id === selectedPort.id ? t("portSummary.fromPort") : t("portSummary.toPort")}</span>
+                        <div className="mt-1.5 grid grid-cols-2 gap-1 text-xs text-muted-foreground">
+                          <span>{t("portSummary.connectionType")}: {connection.connection_type || "-"}</span>
+                          <span>{t("portSummary.role")}: {connection.from_port_id === selectedPort.id ? t("portSummary.fromPort") : t("portSummary.toPort")}</span>
                           <span>{t("portSummary.detailCore")}: {formatCoreRange(connection)}</span>
-                          <span>Fiber: {connection.fiber_count ?? "-"}</span>
+                          <span>{t("portSummary.fiber")}: {connection.fiber_count ?? "-"}</span>
                         </div>
                         {connection.notes ? <p className="mt-1 text-xs text-muted-foreground">{connection.notes}</p> : null}
                       </div>
@@ -207,7 +207,7 @@ export function DevicePortSummarySection({
                   <p className="mt-1 text-sm text-muted-foreground">{t("portSummary.noConnection")}</p>
                 )}
               </div>
-              <div className="rounded-md border bg-muted/20 p-3">
+              <div className="rounded-lg border bg-muted/20 p-3">
                 <p className="text-[10px] font-medium text-muted-foreground">{t("portSummary.notes")}</p>
                 <p className="mt-1 text-sm">{selectedPort.notes || "-"}</p>
               </div>
@@ -241,7 +241,7 @@ function TopologyReadinessStrip({
       <div className="rounded-md border bg-muted/20 p-2">
         <div className="flex items-center gap-2">
           <Network className="size-3.5 text-muted-foreground" />
-          <p className="text-[10px] font-medium text-muted-foreground">Connection</p>
+          <p className="text-[10px] font-medium text-muted-foreground">{t("portSummary.connection")}</p>
         </div>
         <p className="mt-1 text-sm font-semibold">{connections}</p>
         <p className="text-[11px] text-muted-foreground">
@@ -251,21 +251,21 @@ function TopologyReadinessStrip({
       <div className="rounded-md border bg-muted/20 p-2">
         <div className="flex items-center gap-2">
           <Cable className="size-3.5 text-muted-foreground" />
-          <p className="text-[10px] font-medium text-muted-foreground">Core Summary</p>
+          <p className="text-[10px] font-medium text-muted-foreground">{t("portSummary.coreSummary")}</p>
         </div>
         <p className="mt-1 text-sm font-semibold">{coreSummary?.core_count ?? 0}</p>
         <p className="text-[11px] text-muted-foreground">
-          Used {coreSummary?.used_count ?? 0} / Reserved {coreSummary?.reserved_count ?? 0}
+          {t("portSummary.usedReserved", { used: coreSummary?.used_count ?? 0, reserved: coreSummary?.reserved_count ?? 0 })}
         </p>
       </div>
       <div className="rounded-md border bg-muted/20 p-2">
         <div className="flex items-center gap-2">
           <Cable className="size-3.5 text-muted-foreground" />
-          <p className="text-[10px] font-medium text-muted-foreground">Fiber Core</p>
+          <p className="text-[10px] font-medium text-muted-foreground">{t("portSummary.fiberCore")}</p>
         </div>
         <p className="mt-1 text-sm font-semibold">{fiberSummary?.total ?? 0}</p>
         <p className="text-[11px] text-muted-foreground">
-          Warning {fiberSummary?.loss_warnings ?? 0} / Damaged {fiberSummary?.damaged ?? 0}
+          {t("portSummary.warningDamaged", { warning: fiberSummary?.loss_warnings ?? 0, damaged: fiberSummary?.damaged ?? 0 })}
         </p>
       </div>
     </div>
