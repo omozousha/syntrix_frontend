@@ -324,8 +324,7 @@ export function NavUser({ me, onLogout }: { me: SessionUser; onLogout: () => voi
               ) : null}
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-[calc(100vw-1rem)] max-w-80 rounded-2xl border border-border/40 bg-muted/10 p-1.5 shadow-xs dark:bg-white/[0.02]">
-            <div className="overflow-hidden rounded-[calc(1.25rem-0.25rem)] border border-border/60 bg-popover shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+          <DropdownMenuContent align="end" className="w-[calc(100vw-1rem)] max-w-80">
             <DropdownMenuLabel className="flex items-center justify-between px-2.5 py-2">
               <span className="text-xs font-medium text-muted-foreground">{t("nav.requestInbox")}</span>
               <Badge variant="outline" className="text-xs font-medium">{notificationQueueLabel}</Badge>
@@ -424,7 +423,7 @@ export function NavUser({ me, onLogout }: { me: SessionUser; onLogout: () => voi
                         </div>
                         <span className="line-clamp-1 text-xs font-semibold tracking-tight">
                           {copy.title}
-                          {item.urgent ? <span className="ml-1 font-mono text-[10px] font-bold text-amber-600 dark:text-amber-400">URGENT</span> : null}
+                          {item.urgent ? <span className="ml-1 font-mono text-[10px] font-bold text-amber-600 dark:text-amber-400">{t("nav.urgentSuffix")}</span> : null}
                         </span>
                         <span className="line-clamp-1 text-[11px] text-muted-foreground">
                           {copy.targetName || t("nav.assetRelated")} - {copy.stageLabel}
@@ -464,7 +463,6 @@ export function NavUser({ me, onLogout }: { me: SessionUser; onLogout: () => voi
               >
                 {t("nav.openRequests")}
               </DropdownMenuItem>
-            </div>
             </div>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -522,7 +520,7 @@ function NavUserAccountMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" className="h-9 w-auto rounded-full pl-1 pr-3 py-1 shadow-2xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none hover:bg-muted/30 focus-visible:ring-ring/45 active:translate-y-px motion-reduce:transform-none">
+        <Button variant="outline" className="h-9 w-auto rounded-full pl-1 pr-3 py-1 shadow-2xs transition-[color,background-color,border-color,box-shadow] duration-200 hover:bg-muted/30 focus-visible:ring-ring/45 active:translate-y-px motion-reduce:transform-none">
           <Avatar className="size-7 border border-border/40">
             {avatarUrl ? <AvatarImage src={avatarUrl} alt={me.app_user.full_name} /> : null}
             <AvatarFallback>{initials}</AvatarFallback>
