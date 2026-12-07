@@ -37,7 +37,6 @@ export default function ProfilePage() {
 
   const [savingProfile, setSavingProfile] = useState(false);
   const [savingPassword, setSavingPassword] = useState(false);
-  const [sendingReset, setSendingReset] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
@@ -265,28 +264,7 @@ export default function ProfilePage() {
     }
   }
 
-  async function handleSendResetEmail() {
-    setMessage("");
-    setError("");
-    setSendingReset(true);
-    try {
-      await apiFetch("/auth/reset-password", {
-        method: "POST",
-        body: JSON.stringify({
-          email: me.app_user.email,
-        }),
-        timeoutMs: 20_000,
-        retryCount: 0,
-      });
-      setMessage(t("profile.success.resetEmail"));
-    } catch (err) {
-      setError((err as Error).message || t("profile.error.resetEmail"));
-    } finally {
-      setSendingReset(false);
-    }
-  }
-
-  const busy = savingProfile || savingPassword || sendingReset;
+  const busy = savingProfile || savingPassword;
   const displayedAvatarUrl = avatarPreviewUrl || avatarUrl;
 
   return (
@@ -532,32 +510,9 @@ export default function ProfilePage() {
                   </CardContent>
                 </Card>
 
-                <Card className="rounded-xl border-border/60 bg-background/50 shadow-2xs">
-                  <CardHeader className="p-4 pb-2">
-                    <CardTitle className="text-sm font-semibold tracking-tight">{t("profile.resetLinkTitle")}</CardTitle>
-                    <CardDescription className="text-xs">
-                      {t("profile.resetLinkDescription")}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent className="p-4 pt-1 space-y-3">
-                    <div className="space-y-1.5">
-                      <Label className="text-xs font-medium text-muted-foreground">{t("profile.recoveryEmail")}</Label>
-                      <Input value={me.app_user.email} disabled className="font-mono text-xs bg-muted/30 rounded-xl" />
-                    </div>
-                    <div className="flex justify-end pt-1">
-                      <Button
-                        type="button"
-                        variant="outline"
-                        onClick={() => void handleSendResetEmail()}
-                        disabled={busy}
-                        className="h-9 rounded-xl border-border/60 text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
-                      >
-                        {sendingReset ? <ButtonLoader className="mr-2" /> : null}
-                        {t("profile.sendResetLink")}
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
+                <div className="rounded-xl border border-border/60 bg-muted/10 p-3 text-xs text-muted-foreground">
+                  {t("profile.passwordResetContact")}
+                </div>
               </TabsContent>
             </Tabs>
 
