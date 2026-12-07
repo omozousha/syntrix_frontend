@@ -47,11 +47,23 @@ export function RegionCard({
   const regionLastUpdated = latestDate(summary?.popLatestUpdatedAt, summary?.deviceLatestUpdatedAt);
 
   return (
-    <button type="button" className="group/btn block w-full rounded-2xl text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50" onClick={onOpen}>
-      <Card className="flex min-h-52 flex-col rounded-2xl border border-border/60 bg-card shadow-2xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none group-hover/btn:border-primary/45 group-hover/btn:bg-muted/15 group-hover/btn:shadow-xs active:scale-[0.98]">
-        <CardHeader className="space-y-1.5 px-4 pb-2 pt-4">
+    <div
+      role="button"
+      tabIndex={0}
+      aria-label={display.name}
+      onClick={onOpen}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onOpen();
+        }
+      }}
+      className="group/btn block w-full cursor-pointer rounded-2xl text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+    >
+      <Card className="flex flex-col rounded-2xl border border-border/60 bg-card shadow-2xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none group-hover/btn:border-primary/45 group-hover/btn:bg-muted/15 group-hover/btn:shadow-xs active:scale-[0.98]">
+        <CardHeader className="space-y-1 px-3.5 pb-1.5 pt-3.5">
           <div className="flex min-w-0 items-start justify-between gap-2">
-            <CardTitle className="min-w-0 truncate text-base font-semibold tracking-tight" title={display.name}>
+            <CardTitle className="min-w-0 truncate text-sm font-semibold tracking-tight" title={display.name}>
               {display.name}
             </CardTitle>
             {display.code ? (
@@ -60,10 +72,10 @@ export function RegionCard({
               </Badge>
             ) : null}
           </div>
-          <p className="text-xs font-medium text-muted-foreground">{t("regionCard.lastUpdatePrefix")} {loading ? t("regionCard.loading") : formatDateTime(regionLastUpdated)}</p>
+          <p className="text-xs text-muted-foreground">{t("regionCard.lastUpdatePrefix")} {loading ? t("regionCard.loading") : formatDateTime(regionLastUpdated)}</p>
         </CardHeader>
 
-        <CardContent className="grid flex-1 grid-cols-2 gap-2.5 px-4 py-2">
+        <CardContent className="grid flex-1 grid-cols-2 gap-x-3 px-3.5 py-1">
           <Metric icon={MapPin} labelKey="regionCard.metric.pop" value={loading ? undefined : String(summary?.pops ?? 0)} />
           <Metric icon={Database} labelKey="regionCard.metric.device" value={loading ? undefined : String(summary?.devices ?? 0)} />
           <Metric icon={Network} labelKey="regionCard.metric.route" value={loading ? undefined : formatKilometers(summary?.routeDistanceMeters ?? 0)} />
@@ -73,34 +85,38 @@ export function RegionCard({
           </div>
         </CardContent>
 
-        <CardFooter className="px-4 pb-4 pt-2">
+        <CardFooter className="px-3.5 pb-3.5 pt-1">
           <Link
             href={`/data-management/list/pop?region_id=${encodeURIComponent(region.id)}`}
             onClick={(e) => e.stopPropagation()}
-            className="flex h-9 w-full items-center justify-between rounded-full border border-border/60 bg-background px-3 text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none hover:bg-muted active:scale-[0.98]"
+            onKeyDown={(e) => e.stopPropagation()}
+            className="flex h-8 w-full items-center justify-between rounded-full border border-border/60 bg-background px-3 text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none hover:bg-muted active:scale-[0.98]"
           >
             {t("regionCard.listPop")}
             <ArrowUpRight className="size-4 text-muted-foreground group-hover/btn:text-foreground group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform duration-200" />
           </Link>
         </CardFooter>
       </Card>
-    </button>
+    </div>
   );
 }
 
 function Metric({ icon: Icon, labelKey, value }: { icon: typeof MapPin; labelKey: MessageKey; value?: string }) {
   const { t } = useTranslate();
+  const isEmpty = value !== undefined && Number(String(value).replace(/[^\d.]/g, "")) === 0;
   return (
-    <div className="flex min-w-0 items-center gap-2 rounded-xl border border-border/60 bg-muted/5 px-2.5 py-2 transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none group-hover/btn:border-border/80 group-hover/btn:bg-background">
-      <Icon className="size-4 shrink-0 text-muted-foreground/80" />
-      <div className="min-w-0">
-        <p className="truncate text-xs font-medium text-muted-foreground">{t(labelKey)}</p>
-        {value === undefined ? (
-          <Skeleton className="mt-1.5 h-4 w-12 rounded" />
-        ) : (
-          <p className="truncate text-sm font-bold font-mono tabular-nums leading-tight mt-0.5">{value}</p>
-        )}
-      </div>
+    <div className="flex min-w-0 items-center justify-between gap-2 border-b border-border/40 py-1 last:border-b-0">
+      <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+        <Icon className="size-3.5 shrink-0 text-muted-foreground/80" />
+        <span className="truncate">{t(labelKey)}</span>
+      </span>
+      {value === undefined ? (
+        <Skeleton className="h-3.5 w-8 shrink-0 rounded" />
+      ) : (
+        <span className={`shrink-0 font-mono text-xs font-semibold tabular-nums ${isEmpty ? "text-muted-foreground/60" : "text-foreground"}`}>
+          {value}
+        </span>
+      )}
     </div>
   );
 }
