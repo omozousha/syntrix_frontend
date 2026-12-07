@@ -648,7 +648,14 @@ function MapsHostContent({ visible }: { visible: boolean }) {
 
           {/* Zone 3: Bottom Contextual Studio (Active when mode is homepassed or fibercut) */}
           {!isZenMode && (mapMode === "homepassed" || mapMode === "fibercut") && (
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 w-[min(980px,calc(100vw-2rem))] pointer-events-none px-2 sm:px-0">
+            <div
+              className={cn(
+                "absolute bottom-4 z-20 pointer-events-none px-2 sm:px-0",
+                sidebarOpen
+                  ? "left-1/2 hidden -translate-x-1/2 sm:left-[362px] sm:right-3 sm:block sm:w-auto sm:translate-x-0"
+                  : "left-1/2 w-[min(980px,calc(100vw-2rem))] -translate-x-1/2",
+              )}
+            >
               <BottomContextualStudio
                 mode={mapMode}
                 onClose={() => setMapMode("overview")}
