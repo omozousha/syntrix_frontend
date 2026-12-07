@@ -354,7 +354,7 @@ export function NavUser({ me, onLogout }: { me: SessionUser; onLogout: () => voi
                   </SelectContent>
                 </Select>
               ) : null}
-              <div className="rounded-xl border border-border/60 bg-muted/20 p-2 shadow-2xs">
+              <div className="rounded-xl bg-muted/20 p-2">
                 {digestLoading ? (
                   <span className="text-[11px] text-muted-foreground">{t("nav.loadingSummary")}</span>
                 ) : (
@@ -404,26 +404,21 @@ export function NavUser({ me, onLogout }: { me: SessionUser; onLogout: () => voi
                     return (
                       <DropdownMenuItem
                         key={item.id}
-                        className={`relative flex cursor-pointer flex-col items-start gap-1 rounded-xl border border-border/60 bg-background p-2 shadow-2xs transition-[color,background-color,border-color,box-shadow,transform] duration-200 hover:bg-muted/40 hover:shadow-xs ${
-                          item.unread ? "border-primary/25" : ""
-                        }`}
+                        className="relative flex cursor-pointer flex-col items-start gap-1 rounded-lg px-2 py-2 transition-colors duration-200 hover:bg-muted/40"
                         onClick={() => {
                           void markOneAsRead(item.id);
                           router.push(REQUESTS_PATH);
                         }}
                       >
                         {item.unread ? <span className="absolute bottom-2 left-1 top-2 w-[2px] rounded-full bg-primary" aria-hidden="true" /> : null}
-                        <div className="flex w-full items-center justify-between gap-2">
-                          <Badge variant="outline" className="h-4 max-w-[150px] px-1.5 text-xs font-medium">
-                            <span className="truncate">{copy.requestType}</span>
-                          </Badge>
-                          <Badge variant="outline" className={`text-xs font-medium ${mappedStatus.className}`}>
+                        <span className="flex w-full items-center justify-between gap-2">
+                          <span className="line-clamp-1 text-xs font-semibold tracking-tight">
+                            {copy.title}
+                            {item.urgent ? <span className="ml-1 font-mono text-[10px] font-bold text-amber-600 dark:text-amber-400">{t("nav.urgentSuffix")}</span> : null}
+                          </span>
+                          <Badge variant="outline" className={`shrink-0 text-xs font-medium ${mappedStatus.className}`}>
                             {mappedStatus.label}
                           </Badge>
-                        </div>
-                        <span className="line-clamp-1 text-xs font-semibold tracking-tight">
-                          {copy.title}
-                          {item.urgent ? <span className="ml-1 font-mono text-[10px] font-bold text-amber-600 dark:text-amber-400">{t("nav.urgentSuffix")}</span> : null}
                         </span>
                         <span className="line-clamp-1 text-[11px] text-muted-foreground">
                           {copy.targetName || t("nav.assetRelated")} - {copy.stageLabel}
