@@ -72,7 +72,7 @@ export function AppLoading({
           aria-hidden="true"
         />
         {resolvedLabel ? (
-          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+          <span className="text-xs font-medium text-muted-foreground">
             {resolvedLabel}
           </span>
         ) : null}
@@ -112,7 +112,7 @@ export function AppLoading({
         {...props}
       >
         <div className="rounded-2xl border border-border/40 bg-muted/10 p-1.5 shadow-xs dark:bg-white/[0.02]">
-          <div className="flex min-w-[220px] flex-col items-center justify-center gap-3 rounded-[calc(1.25rem-0.25rem)] border border-border/60 bg-background px-8 py-6 shadow-xs glass-inset text-center">
+          <div className="flex min-w-[220px] flex-col items-center justify-center gap-3 rounded-[calc(1.25rem-0.25rem)] border border-border/60 bg-background px-8 py-6 shadow-xs text-center">
             {resolvedStatus === "error" ? (
               <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-2.5 text-destructive shadow-2xs">
                 <AlertTriangle className="size-6" />
@@ -127,7 +127,7 @@ export function AppLoading({
             {resolvedLabel ? (
               <p
                 className={cn(
-                  "font-mono text-[10px] uppercase tracking-[0.15em]",
+                  "text-xs font-medium",
                   resolvedStatus === "error" ? "text-destructive" : "text-muted-foreground"
                 )}
               >
@@ -141,11 +141,11 @@ export function AppLoading({
     );
   }
 
-  // 5. Default Card loader (rounded-2xl glass-inset)
+  // 5. Default Card loader (rounded-2xl)
   return (
     <div
       className={cn(
-        "relative flex min-h-28 flex-col items-center justify-center rounded-2xl border border-border/60 bg-card px-4 py-6 text-center shadow-2xs glass-inset",
+        "relative flex min-h-28 flex-col items-center justify-center rounded-2xl border border-border/60 bg-card px-4 py-6 text-center shadow-2xs",
         className
       )}
       role="status"
@@ -169,7 +169,7 @@ export function AppLoading({
         {resolvedLabel ? (
           <p
             className={cn(
-              "font-mono text-[10px] uppercase tracking-[0.12em]",
+              "text-xs font-medium",
               resolvedStatus === "error" ? "text-destructive" : "text-muted-foreground"
             )}
           >

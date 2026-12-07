@@ -13,7 +13,7 @@ export function MetricTile({ icon, label, value, description, className, ...prop
     <div className={cn("rounded-xl border bg-card p-3 text-card-foreground shadow-xs", className)} {...props}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{label}</p>
+          <p className="text-xs font-medium text-muted-foreground">{label}</p>
           <p className="mt-2 text-2xl font-semibold tabular-nums tracking-tight">{value}</p>
         </div>
         {icon ? <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">{icon}</div> : null}

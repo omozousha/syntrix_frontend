@@ -36,16 +36,16 @@ export function OperationalKpiCard({
   compact = false,
 }: OperationalKpiCardProps) {
   return (
-    <Card className="rounded-2xl border border-border/60 bg-card shadow-2xs glass-inset transition-all duration-300 hover:border-primary/45 hover:bg-muted/15 active:scale-[0.98]">
+    <Card className="rounded-2xl border border-border/60 bg-card shadow-2xs transition-[color,background-color,border-color,box-shadow] duration-200 hover:border-primary/45 hover:bg-muted/15 active:scale-[0.98]">
       <CardContent className={compact ? "flex flex-col items-stretch gap-1.5 p-2.5" : "flex items-center gap-3 p-3"}>
         <div className={`flex shrink-0 items-center justify-center rounded-xl border shadow-2xs ${KPI_TONE_CLASS[tone]} ${compact ? "size-7 self-start" : "size-9"}`}>
           <Icon className={compact ? "size-3.5" : "size-4"} />
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
-            <p className={`font-mono font-medium uppercase tracking-[0.14em] text-muted-foreground ${compact ? "text-[9px] leading-tight" : "truncate text-[9px]"}`}>{label}</p>
+            <p className={`text-xs font-medium text-muted-foreground`}>{label}</p>
             {badge ? (
-              <Badge variant="outline" className="h-4 px-1 font-mono text-[9px] uppercase tracking-wider">
+              <Badge variant="outline" className="h-4 px-1 text-xs font-medium">
                 {badge}
               </Badge>
             ) : null}
@@ -78,7 +78,7 @@ export function OperationalState({
   const Icon = variant === "error" ? AlertTriangle : variant === "loading" ? Loader2 : Database;
 
   return (
-    <div className="flex min-h-32 flex-col items-center justify-center rounded-2xl border border-dashed border-border/60 bg-muted/10 p-6 text-center shadow-2xs glass-inset">
+    <div className="flex min-h-32 flex-col items-center justify-center rounded-2xl border border-dashed border-border/60 bg-muted/10 p-6 text-center shadow-2xs">
       <div className="mb-3 flex size-10 items-center justify-center rounded-xl border border-border/50 bg-muted/30 text-muted-foreground shadow-2xs">
         <Icon className={`size-5 ${variant === "loading" ? "animate-spin text-primary" : variant === "error" ? "text-destructive" : ""}`} />
       </div>
@@ -89,7 +89,7 @@ export function OperationalState({
           type="button"
           variant="outline"
           size="sm"
-          className="mt-3 rounded-full font-mono text-[10px] uppercase tracking-[0.08em] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]"
+          className="mt-3 rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
           onClick={onAction}
         >
           {actionLabel}

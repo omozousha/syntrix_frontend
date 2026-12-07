@@ -117,7 +117,7 @@ export function SimpleTable({
         <div className="flex justify-end">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button type="button" variant="outline" size="sm" className="rounded-full gap-2 transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.98]">
+              <Button type="button" variant="outline" size="sm" className="rounded-full gap-2 transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none">
                 <SlidersHorizontal className="size-4" />
                 {resolvedColumnVisibilityLabel}
               </Button>
@@ -148,16 +148,16 @@ export function SimpleTable({
       ) : null}
 
       <div className="rounded-[2rem] border border-border/40 bg-muted/10 p-2 shadow-xs dark:bg-white/[0.02]">
-        <div className="rounded-[calc(2rem-0.5rem)] border border-border/60 bg-card shadow-xs glass-inset overflow-x-auto">
+        <div className="rounded-[calc(2rem-0.5rem)] border border-border/60 bg-card shadow-xs overflow-x-auto">
           <Table className="min-w-max w-full">
-            <TableHeader className="sticky top-0 z-10 bg-muted/80 backdrop-blur-md">
+            <TableHeader className="sticky top-0 z-10 bg-muted/80">
               <TableRow>
                 {visibleColumnIndices.map((columnIndex) => {
                   const columnId = `col_${columnIndex}`;
                   const canSort = enableSorting && !disableSortColumns.includes(columnIndex);
                   const sorted = sorting?.columnId === columnId ? (sorting.desc ? "desc" : "asc") : false;
                     return (
-                      <TableHead key={columnId} className="h-10 px-4 text-[10px] font-mono uppercase tracking-[0.12em] font-medium text-muted-foreground">
+                      <TableHead key={columnId} className="h-10 px-4 text-xs font-medium font-medium text-muted-foreground">
                         {canSort ? (
                           <button
                             type="button"

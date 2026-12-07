@@ -159,7 +159,7 @@ export function TopologyTracePanel({
               <div className="inline-flex min-w-full gap-3 pb-1 align-top">
                 {branching.columns.map((column, depth) => (
                   <div key={`col-${depth}`} className="min-w-[220px] max-w-[260px] space-y-2 rounded-md border bg-muted/20 p-2 align-top">
-                    <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{t("tracePanel.levelBadge", { depth })}</p>
+                    <p className="text-xs font-semibold text-muted-foreground">{t("tracePanel.levelBadge", { depth })}</p>
                     {column.map((nodeId) => {
                       const node = nodeMap.get(nodeId);
                       const label = node?.device_name || node?.device_id || nodeUnavailableLabel;

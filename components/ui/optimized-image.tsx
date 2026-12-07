@@ -87,7 +87,7 @@ export function OptimizedImage({
     <>
       <div
         className={cn(
-          "group relative overflow-hidden rounded-xl border border-border/60 bg-muted/20 shadow-2xs glass-inset transition-all duration-300",
+          "group relative overflow-hidden rounded-xl border border-border/60 bg-muted/20 shadow-2xs transition-[color,background-color,border-color,box-shadow] duration-200",
           aspectClass,
           allowLightbox && primarySrc && !hasError && "cursor-pointer hover:border-primary/50",
           className
@@ -126,7 +126,7 @@ export function OptimizedImage({
         ) : (
           <div className="flex h-full min-h-[80px] w-full flex-col items-center justify-center gap-1.5 p-3 text-muted-foreground">
             <ImageIcon className={cn("size-6 opacity-40", fallbackIconClass)} />
-            <span className="font-mono text-[9px] uppercase tracking-[0.12em] opacity-60">
+            <span className="text-xs font-medium opacity-60">
               {hasError ? t("ui.image.loadError") : t("ui.image.noPhoto")}
             </span>
           </div>
@@ -135,9 +135,9 @@ export function OptimizedImage({
         {/* Hover Lightbox Indicator Overlay */}
         {allowLightbox && primarySrc && !hasError && (
           <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-            <div className="flex items-center gap-1.5 rounded-full bg-background/80 px-2.5 py-1 text-xs font-medium text-foreground backdrop-blur-md shadow-xs">
+            <div className="flex items-center gap-1.5 rounded-full bg-background/80 px-2.5 py-1 text-xs font-medium text-foreground shadow-xs">
               <Maximize2Icon className="size-3.5" />
-              <span className="font-mono text-[9px] uppercase tracking-[0.12em]">{t("ui.image.openPreview")}</span>
+              <span className="text-xs font-medium">{t("ui.image.openPreview")}</span>
             </div>
           </div>
         )}
@@ -146,12 +146,12 @@ export function OptimizedImage({
       {/* Lightbox Modal Dialog */}
       {allowLightbox && (
         <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
-          <DialogContent className="max-w-4xl p-2 sm:p-4 rounded-2xl border border-border/60 bg-card/95 backdrop-blur-xl">
+          <DialogContent className="max-w-4xl p-2 sm:p-4 rounded-2xl border border-border/60 bg-card/95">
             <DialogHeader className="px-2 pt-1 pb-2 flex flex-row items-center justify-between border-b border-border/40">
               <div>
                 <DialogTitle className="font-heading text-sm font-medium flex items-center gap-2">
                   <span>{resolvedAlt}</span>
-                  <Badge variant="outline" className="font-mono text-[9px] uppercase tracking-[0.12em]">
+                  <Badge variant="outline" className="text-xs font-medium">
                     WebP Optimized
                   </Badge>
                 </DialogTitle>
@@ -168,7 +168,7 @@ export function OptimizedImage({
                   variant="outline"
                   size="sm"
                   onClick={handleDownload}
-                  className="rounded-full font-mono text-[10px] uppercase tracking-[0.12em] gap-1.5 mr-6"
+                  className="rounded-full text-xs font-medium gap-1.5 mr-6"
                 >
                   <DownloadIcon className="size-3.5" />
                   {t("ui.image.download")}

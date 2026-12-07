@@ -51,7 +51,7 @@ export function DataTableSkeleton({
 
       {/* Desktop Table View (>= 768px) */}
       <div className="hidden md:block rounded-[2rem] border border-border/40 bg-muted/10 p-2 shadow-xs dark:bg-white/[0.02]">
-        <div className="rounded-[calc(2rem-0.5rem)] border border-border/60 bg-card shadow-xs glass-inset overflow-hidden">
+        <div className="rounded-[calc(2rem-0.5rem)] border border-border/60 bg-card shadow-xs overflow-hidden">
           {/* Table Header Row */}
           <div className="flex items-center gap-4 border-b border-border/40 bg-muted/30 px-4 py-3">
             {showCheckbox ? (
@@ -120,7 +120,7 @@ export function DataTableSkeleton({
       {showMobileCards ? (
         <div className="space-y-2 md:hidden">
           {/* Mobile Select-All Bar Placeholder */}
-          <div className="flex items-center justify-between rounded-xl border border-border/60 bg-muted/40 px-3 py-2 glass-inset">
+          <div className="flex items-center justify-between rounded-xl border border-border/60 bg-muted/40 px-3 py-2">
             <div className="flex items-center gap-2">
               <Skeleton className="size-4 rounded-sm" />
               <Skeleton className="h-3 w-24 rounded" />
@@ -132,7 +132,7 @@ export function DataTableSkeleton({
           {Array.from({ length: mobileRowCount }).map((_, cardIndex) => (
             <div
               key={`m-card-${cardIndex}`}
-              className="rounded-2xl border border-border/60 bg-card p-3 shadow-2xs glass-inset space-y-2.5"
+              className="rounded-2xl border border-border/60 bg-card p-3 shadow-2xs space-y-2.5"
             >
               {/* Card Top: Checkbox, Name, Code & Badge */}
               <div className="flex items-start justify-between gap-2">
