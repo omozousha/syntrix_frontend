@@ -6,7 +6,7 @@ import { Cable, Network } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { MetricRowSkeleton, PortCardGridSkeleton } from "@/components/features/data-management/device-detail/device-section-skeletons";
 import { useTranslate, type TFn } from "@/lib/use-locale";
 
@@ -164,14 +164,14 @@ export function DevicePortSummarySection({
           </div>
         )}
       </CardContent>
-      <Sheet open={Boolean(selectedPort)} onOpenChange={(open) => !open && setSelectedPort(null)}>
-        <SheetContent side="bottom" className="max-h-[88vh] overflow-y-auto rounded-t-xl sm:mx-auto sm:max-w-2xl">
-          <SheetHeader>
-            <SheetTitle>{selectedPort?.port_label || `Port ${selectedPort?.port_index ?? "-"}`}</SheetTitle>
-            <SheetDescription>{t("portSummary.sheetDescription")}</SheetDescription>
-          </SheetHeader>
+      <Dialog open={Boolean(selectedPort)} onOpenChange={(open) => !open && setSelectedPort(null)}>
+        <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>{selectedPort?.port_label || `Port ${selectedPort?.port_index ?? "-"}`}</DialogTitle>
+            <DialogDescription>{t("portSummary.sheetDescription")}</DialogDescription>
+          </DialogHeader>
           {selectedPort ? (
-            <div className="mt-4 space-y-3">
+            <div className="space-y-3">
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 <PortDetail label={t("portSummary.detailStatus")} value={selectedPort.status || "idle"} />
                 <PortDetail label={t("portSummary.detailType")} value={selectedPort.port_type || "-"} />
@@ -211,15 +211,15 @@ export function DevicePortSummarySection({
                 <p className="text-[10px] font-medium text-muted-foreground">{t("portSummary.notes")}</p>
                 <p className="mt-1 text-sm">{selectedPort.notes || "-"}</p>
               </div>
-              <div className="flex justify-end">
-                <Button type="button" variant="outline" size="sm" onClick={() => setSelectedPort(null)}>
-                  {t("portSummary.close")}
-                </Button>
-              </div>
             </div>
           ) : null}
-        </SheetContent>
-      </Sheet>
+          <DialogFooter>
+            <Button type="button" variant="outline" size="sm" onClick={() => setSelectedPort(null)}>
+              {t("portSummary.close")}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </Card>
   );
 }
