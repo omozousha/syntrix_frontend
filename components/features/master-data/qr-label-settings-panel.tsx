@@ -8,7 +8,6 @@ import { Eye, ImageUp, QrCode, RefreshCw, Save } from "lucide-react";
 import { ResponseDialog } from "@/components/response-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-// ponytail: Card imports removed — now uses Double-Bezel pattern directly
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
@@ -303,8 +302,7 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
 
   return (
     <>
-      <div className="rounded-[1.5rem] border border-border/40 bg-muted/10 p-1 shadow-2xs dark:bg-white/[0.01]">
-        <div className="rounded-[calc(1.5rem-0.25rem)] border border-border/60 bg-card">
+      <div className="rounded-2xl border border-border/60 bg-card shadow-xs">
           {/* Header */}
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border/40 p-5 pb-4">
             <div className="min-w-0">
@@ -483,7 +481,7 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
                 {/* Crop Controls */}
                 {cropSourceDataUrl ? (
                   <div className="rounded-2xl border border-border/60 bg-muted/10 p-4 shadow-2xs">
-                    <p className="mb-3 text-xs font-medium font-semibold text-muted-foreground">{t("qrLabel.cropTitle")}</p>
+                    <p className="mb-3 text-xs font-semibold text-muted-foreground">{t("qrLabel.cropTitle")}</p>
                     <div className="grid gap-4 sm:grid-cols-[160px_minmax(0,1fr)]">
                       <div className="flex aspect-square items-center justify-center overflow-hidden rounded-xl border border-border/60 bg-white shadow-2xs">
                         {cropPreviewDataUrl ? (
@@ -756,7 +754,6 @@ export function QrLabelSettingsPanel({ token }: QrLabelSettingsPanelProps) {
           </div>
         </div>
       </div>
-    </div>
 
       <ResponseDialog
         open={successDialogOpen}

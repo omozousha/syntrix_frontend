@@ -150,7 +150,7 @@ export default function MasterDataPage() {
           </div>
         </div>
 
-        {/* Double-Bezel Metric Summary */}
+        {/* Metric Summary */}
         <MasterDataStatBar
           totalItems={totalCatalogItems}
           totalCategories={MASTER_DATA_CATEGORIES.length}
@@ -180,7 +180,7 @@ export default function MasterDataPage() {
             <TabsContent value="references" className="space-y-4">
               {failedCatalogs.length ? (
                 <div className="rounded-2xl border border-amber-300/60 bg-amber-50/50 p-4 shadow-xs dark:bg-amber-950/10">
-                  <p className="text-xs font-medium font-semibold text-amber-700 dark:text-amber-400">{t("masterData.syncWarningTitle")}</p>
+                  <p className="text-xs font-semibold text-amber-700 dark:text-amber-400">{t("masterData.syncWarningTitle")}</p>
                   <p className="mt-0.5 text-xs text-muted-foreground">
                     {t("masterData.syncWarningBody")}
                   </p>
