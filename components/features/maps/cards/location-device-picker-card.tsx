@@ -61,7 +61,7 @@ export function LocationDevicePickerCard({
         </div>
 
         {/* Device List */}
-        <ScrollArea className="max-h-56 pr-0.5">
+        <ScrollArea className="max-h-56 pr-0.5 [&>[data-slot=scroll-area-viewport]]:max-h-56">
           <div className="space-y-1.5">
           {devices.map((device) => {
             const isSelected = inspectDevices.some((d) => d.id === device.id);

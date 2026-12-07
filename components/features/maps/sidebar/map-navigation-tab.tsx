@@ -222,7 +222,7 @@ export function MapNavigationTab({
               </span>
             </div>
 
-            <ScrollArea className="max-h-[340px] pr-0.5">
+            <ScrollArea className="max-h-[340px] pr-0.5 [&>[data-slot=scroll-area-viewport]]:max-h-[340px]">
               <div className="space-y-1.5">
               {routeResult.steps.map((step) => {
                 const isArrive = (step.type || "").toLowerCase() === "arrive";
