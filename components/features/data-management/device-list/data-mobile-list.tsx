@@ -71,7 +71,7 @@ export function DataMobileList({
                 onChange={onSelectAllPage}
                 className="size-4 cursor-pointer rounded border-input bg-background text-primary"
               />
-              <span className="text-xs font-medium font-medium text-foreground">
+              <span className="text-xs font-medium text-foreground">
                 {allDatasetSelected
                   ? t("deviceList.bulk.clear")
                   : allCurrentPageSelected

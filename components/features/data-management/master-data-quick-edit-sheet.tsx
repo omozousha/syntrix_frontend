@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { useTranslate } from "@/lib/use-locale";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Sheet,
   SheetContent,
@@ -49,7 +50,7 @@ export function MasterDataQuickEditSheet({
       <SheetContent side="right" className="flex w-full flex-col sm:max-w-lg">
         <SheetHeader>
           <p className="text-xs font-medium text-muted-foreground">
-            MASTER DATA / QUICK EDIT
+            {t("masterData.quickEdit.eyebrow")}
           </p>
           <SheetTitle className="text-base font-semibold text-foreground">
             {t("masterData.quickEdit.title", { label: categoryLabel })}
@@ -58,13 +59,13 @@ export function MasterDataQuickEditSheet({
             {t("masterData.quickEdit.description")}
           </SheetDescription>
         </SheetHeader>
-        <div className="flex-1 overflow-y-auto thin-scrollbar px-4">
+        <ScrollArea className="scroll-area-block flex-1 min-h-0 px-4">
           <div className="grid gap-3">
             {formContent}
             {showStatus ? (
               <div className="space-y-1.5">
                 <Label className="text-xs font-medium text-muted-foreground">
-                  Status
+                  {t("masterData.quickEdit.status")}
                 </Label>
                 <SimpleDropdown
                   value={statusValue}
@@ -82,7 +83,7 @@ export function MasterDataQuickEditSheet({
               </div>
             ) : null}
           </div>
-        </div>
+        </ScrollArea>
         <SheetFooter className="mt-2 shrink-0 border-t border-border/40 pt-4">
           <Button
             type="button"

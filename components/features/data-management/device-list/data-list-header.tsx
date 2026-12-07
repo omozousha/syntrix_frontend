@@ -25,7 +25,7 @@ export function DataListHeader({
   return (
     <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border/60 bg-card p-2.5 shadow-xs">
       <div className="flex min-w-0 flex-wrap items-center gap-2">
-        <span className="text-xs font-medium font-medium text-muted-foreground">{t("deviceList.header.control")}</span>
+        <span className="text-xs font-medium text-muted-foreground">{t("deviceList.header.control")}</span>
         <Badge variant="outline" className="text-xs font-medium border-border/60 bg-background/50">
           {isRegionScoped ? t("deviceList.header.regionScoped") : t("deviceList.header.allRegions")}
         </Badge>

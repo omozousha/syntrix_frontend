@@ -47,6 +47,7 @@ import { OdpListSummaryStrip } from "@/components/features/data-management/devic
 import { PopListSummaryStrip } from "@/components/features/data-management/device-list/pop-list-summary-strip";
 import { OdpPopDistributionPanel } from "@/components/features/data-management/device-list/odp-pop-distribution-panel";
 import { DataTableSkeleton } from "@/components/ui/data-table-skeleton";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { useOdpSummary } from "@/lib/hooks/useOdpSummary";
 import { MasterDataQuickEditSheet } from "@/components/features/data-management/master-data-quick-edit-sheet";
 import { MasterDataUsageCheckDialog, MasterDataDeleteConfirmDialog } from "@/components/features/data-management/master-data-delete-dialog";
@@ -1970,7 +1971,7 @@ export default function DataManagementListPage() {
 
   if (!category) {
     return (
-      <div className="h-full min-h-0 w-full overflow-auto">
+      <ScrollArea className="h-full min-h-0 w-full">
         <div className="space-y-3 pr-3">
           <p className="text-sm text-destructive">{t("dataList.categoryNotFound")}</p>
           <Button asChild variant="outline">
@@ -1980,12 +1981,12 @@ export default function DataManagementListPage() {
             </Link>
           </Button>
         </div>
-      </div>
+      </ScrollArea>
     );
   }
 
   return (
-    <div className="h-full min-h-0 w-full overflow-auto">
+    <ScrollArea className="h-full min-h-0 w-full">
       <div className="space-y-4 pr-3">
         <DataListHeader
           label={category.label}
@@ -2557,7 +2558,7 @@ export default function DataManagementListPage() {
           entityType={createModeDialogOpen}
         />
       )}
-    </div>
+    </ScrollArea>
   );
 }
 
