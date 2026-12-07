@@ -262,7 +262,7 @@ export function MapOverviewTab({
 
         {/* Queue Items List */}
         {filterMode === "routes" ? (
-          <ScrollArea className="max-h-[320px] pr-0.5 [&>[data-slot=scroll-area-viewport]]:max-h-[320px]">
+          <ScrollArea className="scroll-area-block max-h-[320px] pr-0.5 [&>[data-slot=scroll-area-viewport]]:max-h-[320px]">
             <div className="space-y-1.5">
             {routesWithoutGeometry.map((route) => (
               <div
@@ -291,7 +291,7 @@ export function MapOverviewTab({
             </div>
           </ScrollArea>
         ) : (
-          <ScrollArea className="max-h-[320px] pr-0.5 [&>[data-slot=scroll-area-viewport]]:max-h-[320px]">
+          <ScrollArea className="scroll-area-block max-h-[320px] pr-0.5 [&>[data-slot=scroll-area-viewport]]:max-h-[320px]">
             <div className="space-y-1.5">
             {filteredDevices.slice(0, 30).map(({ device, reason }) => {
               const detailHref = `/data-management/list/${(device.device_type_key || "devices").toLowerCase()}/${device.id}`;

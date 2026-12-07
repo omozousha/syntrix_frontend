@@ -359,6 +359,14 @@
   }
 }
 
+/* Vertical-only Radix ScrollArea: content wrapper is display:table (for horizontal
+   rails), which lets children overflow the viewport width and breaks truncate.
+   Force block layout so children stay viewport-constrained. */
+.scroll-area-block > [data-slot="scroll-area-viewport"] > div {
+  display: block !important;
+  width: 100%;
+}
+
 /* Thin custom scrollbar for overflow containers */
 .thin-scrollbar {
   scrollbar-width: thin;

@@ -201,7 +201,7 @@ export function MapLeftSidebar({
             </div>
 
             {/* Scrollable Content Area */}
-            <ScrollArea className="flex-1 min-h-0 pr-1">
+            <ScrollArea className="scroll-area-block flex-1 min-h-0 pr-1">
               <div className="space-y-3">
               {/* Option 1: 2-Pill Tab Bar (Navigasi vs Audit) */}
               <div
