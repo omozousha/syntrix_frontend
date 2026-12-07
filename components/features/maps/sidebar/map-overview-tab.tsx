@@ -112,7 +112,7 @@ export function MapOverviewTab({
           <div className="rounded-xl border border-border/60 bg-muted/20 p-2 text-center shadow-2xs">
             <div className="flex items-center justify-center gap-1 text-muted-foreground mb-0.5">
               <Server className="size-3" />
-              <span className="text-[8px]">Device</span>
+              <span className="text-[8px]">{t("mapOverview.device")}</span>
             </div>
             <span className="text-sm font-bold text-foreground">{devices.length}</span>
           </div>

@@ -27,17 +27,17 @@ export function MapStatusDock({
     <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/60 bg-card/90 px-3 py-2 text-xs shadow-2xs">
       <div className="flex items-center gap-3">
         <span className="font-mono text-xs font-medium text-muted-foreground">
-          Active Layer:
+          {t("mapStatusDock.activeLayer")}
         </span>
         <div className="flex items-center gap-2 font-mono tabular-nums text-[10px]">
           <Badge variant="outline" className="h-5 rounded-full px-2 text-[10px]">
-            {activeDevicesCount} Device
+            {t("mapStatusDock.deviceCount", { count: activeDevicesCount })}
           </Badge>
           <Badge variant="outline" className="h-5 rounded-full px-2 text-[10px]">
-            {activeRoutesCount} Route
+            {t("mapStatusDock.routeCount", { count: activeRoutesCount })}
           </Badge>
           <Badge variant="outline" className="h-5 rounded-full px-2 text-[10px]">
-            {activeConnectionsCount} Connection
+            {t("mapStatusDock.connectionCount", { count: activeConnectionsCount })}
           </Badge>
         </div>
       </div>
@@ -51,10 +51,10 @@ export function MapStatusDock({
         )}
 
         <div className="flex items-center gap-1.5 font-mono text-[10px]">
-          <span className="text-muted-foreground">OSRM Engine:</span>
+          <span className="text-muted-foreground">{t("mapStatusDock.osrmEngine")}</span>
           <span className="inline-flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-400">
             <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            {osrmStatus === "ready" ? "READY (ONLINE)" : osrmStatus === "loading" ? "CALCULATING..." : "ERROR"}
+            {osrmStatus === "ready" ? t("mapStatusDock.osrmReady") : osrmStatus === "loading" ? t("mapStatusDock.osrmCalculating") : t("mapStatusDock.osrmError")}
           </span>
         </div>
 

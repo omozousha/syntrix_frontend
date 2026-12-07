@@ -194,7 +194,7 @@ export function BottomContextualStudio({
                           : "border-border/60 text-muted-foreground"
                       )}
                     >
-                      {impactData?.active ? "Cut Simulated" : "No Cut"}
+                      {impactData?.active ? t("mapStudio.cutActive") : t("mapStudio.cutInactive")}
                     </Badge>
                   )}
                 </div>
@@ -300,7 +300,7 @@ export function BottomContextualStudio({
                             }
                             className="rounded border-border/60 text-primary focus:ring-primary/20"
                           />
-                          <span>Radius ODP Coverage</span>
+                          <span>{t("mapStudio.radiusOdpCoverage")}</span>
                         </label>
                         <span className="font-mono tabular-nums text-xs font-bold text-primary">
                           {homepassedConfig.odpRadiusMeters}m

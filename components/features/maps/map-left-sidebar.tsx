@@ -180,10 +180,10 @@ export function MapLeftSidebar({
                 <Radio className="size-4 text-primary animate-pulse shrink-0" />
                 <div className="min-w-0">
                   <span className="font-mono text-xs font-medium text-foreground block truncate">
-                    Spatial Command
+                    {t("mapSidebar.brandTitle")}
                   </span>
                   <span className="font-mono text-[8px] text-muted-foreground block">
-                    Turn-by-Turn & Audit
+                    {t("mapSidebar.brandSubtitle")}
                   </span>
                 </div>
               </div>
@@ -346,8 +346,8 @@ export function MapLeftSidebar({
 
             {/* Sidebar Footer */}
             <div className="border-t border-border/60 pt-2 flex items-center justify-between text-[9px] font-mono text-muted-foreground">
-              <span>Syntrix GIS v3.0</span>
-              <span className="text-primary">OSRM & Quality Engine</span>
+              <span>{t("mapSidebar.gisVersion")}</span>
+              <span className="text-primary">{t("mapSidebar.gisEngine")}</span>
             </div>
       </div>
       </aside>

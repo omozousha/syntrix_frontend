@@ -38,7 +38,7 @@ export function LocationDevicePickerCard({
             <div className="flex items-center gap-1.5 mb-0.5">
               <span className="inline-block size-2 rounded-full bg-primary animate-pulse" />
               <p className="font-mono text-xs font-medium text-muted-foreground">
-                Grouped Devices
+                {t("mapPicker.groupedDevices")}
               </p>
             </div>
             <h4 className="font-semibold text-xs text-foreground">
