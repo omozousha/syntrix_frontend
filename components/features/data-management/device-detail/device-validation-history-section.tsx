@@ -107,14 +107,14 @@ function GenericValidationHistoryCard({
 }) {
   const { t, locale } = useTranslate();
   const evidenceCount = countEvidence(record);
-  const validationType = valueOf(record.payload?.field_validation_type, deviceTypeLabel || "DEVICE");
+  const validationType = valueOf(record.payload?.field_validation_type, deviceTypeLabel || t("portTray.deviceFallback"));
   const sectionCandidates: Array<[string, Record<string, unknown> | undefined]> = [
-    ["General", record.payload?.general_validation],
-    ["Technical", record.payload?.technical_validation],
-    ["Legacy Fields", record.payload?.field_validation],
-    ["Ports", record.payload?.port_summary],
-    ["Core", record.payload?.core_summary],
-    ["Relation", record.payload?.relation_summary],
+    [t("validation.section.general"), record.payload?.general_validation],
+    [t("validation.section.technical"), record.payload?.technical_validation],
+    [t("validation.section.legacyFields"), record.payload?.field_validation],
+    [t("validation.section.ports"), record.payload?.port_summary],
+    [t("validation.section.core"), record.payload?.core_summary],
+    [t("validation.section.relation"), record.payload?.relation_summary],
   ];
   const sectionCounts = sectionCandidates.filter(
     (entry): entry is [string, Record<string, unknown>] => Boolean(entry[1] && Object.keys(entry[1]).length > 0),
@@ -137,9 +137,9 @@ function GenericValidationHistoryCard({
             </p>
           </div>
           <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
-            <span>Validator: {actorLabel(record, "validator")}</span>
-            <span>Adminregion: {actorLabel(record, "adminregion")}</span>
-            <span>Superadmin: {actorLabel(record, "superadmin")}</span>
+            <span>{t("validationHistory.validator")}: {actorLabel(record, "validator")}</span>
+            <span>{t("validationHistory.adminregion")}: {actorLabel(record, "adminregion")}</span>
+            <span>{t("validationHistory.superadmin")}: {actorLabel(record, "superadmin")}</span>
           </div>
           <div className="flex flex-wrap gap-2 text-[11px] text-muted-foreground">
             {record.adminregion_action_at ? <span>{t("validationHistory.adminregionAction")} {formatDateTime(record.adminregion_action_at, locale)}</span> : null}

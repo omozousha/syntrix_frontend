@@ -72,7 +72,9 @@ export function PortTrayContainer({
   );
 
   const isCable = deviceTypeKey?.toUpperCase() === "CABLE";
-  const sectionTitle = `${isCable ? "Core" : "Port"} ${deviceTypeLabel || "Device"}`;
+  const sectionTitle = isCable
+    ? t("portTray.coreSection", { label: deviceTypeLabel || t("portTray.deviceFallback") })
+    : t("portTray.portSection", { label: deviceTypeLabel || t("portTray.deviceFallback") });
 
   if (loading) {
     return (
@@ -103,7 +105,7 @@ export function PortTrayContainer({
             </div>
             <div className="rounded-md border bg-slate-50/50 p-2 text-center">
               <p className="text-lg font-bold text-slate-600">{idleCores}</p>
-              <p className="text-[10px] text-slate-500">Idle</p>
+              <p className="text-[10px] text-slate-500">{t("portTray.idle")}</p>
             </div>
           </div>
         </div>
@@ -182,8 +184,7 @@ export function PortTrayContainer({
             {/* Tray header */}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className={`text-xs font-semibold ${tubeColor.text}`}>
-                🧪 {tray.label} (Port {tray.portRange[0]}–
-                {tray.portRange[1]})
+                {tray.label} ({tray.portRange[0]}–{tray.portRange[1]})
               </p>
               <PortTrayBadge
                 totalPorts={totalInTray}
