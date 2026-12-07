@@ -382,20 +382,20 @@ export function BottomContextualStudio({
 
                   <div className="rounded-xl border border-cyan-500/20 bg-cyan-500/5 p-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-[8px] text-muted-foreground">
+                      <span className="text-[9px] text-muted-foreground">
                         {homepassedResult && homepassedResult.exactHomepassedCount > 0
-                          ? "Homepassed POI"
-                          : "Est. Homepassed"}
+                          ? t("mapStudio.hpPoi")
+                          : t("mapStudio.estHomepassed")}
                       </span>
                       <span
                         className={cn(
-                          "rounded px-1 font-mono text-[7px] font-bold",
+                          "rounded px-1 font-mono text-[8px] font-bold",
                           homepassedResult && homepassedResult.exactHomepassedCount > 0
                             ? "border border-emerald-500/30 bg-emerald-500/15 text-emerald-500"
                             : "border border-border/40 bg-muted/40 text-muted-foreground"
                         )}
                       >
-                        {homepassedResult && homepassedResult.exactHomepassedCount > 0 ? "Exact POI" : "Fallback"}
+                        {homepassedResult && homepassedResult.exactHomepassedCount > 0 ? t("mapStudio.exactPoi") : t("mapStudio.fallback")}
                       </span>
                     </div>
                     <span className="text-base font-bold text-cyan-500 block mt-0.5">
@@ -405,7 +405,7 @@ export function BottomContextualStudio({
                           : homepassedResult.estimatedHomepassedCount
                         : 0
                       ).toLocaleString("id-ID")}{" "}
-                      <span className="text-[10px] font-normal text-muted-foreground">Unit</span>
+                      <span className="text-[10px] font-normal text-muted-foreground">{t("mapStudio.unit")}</span>
                     </span>
                   </div>
                 </div>
