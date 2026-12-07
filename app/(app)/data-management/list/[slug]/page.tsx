@@ -2066,12 +2066,12 @@ export default function DataManagementListPage() {
           </>
         ) : null}
 
-        <Card className="rounded-[calc(2rem-0.5rem)] border border-border/60 bg-card shadow-xs">
+        <Card className="rounded-2xl border border-border/60 bg-card shadow-xs">
           <CardHeader className="pb-3">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
               <div className="min-w-0 space-y-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-medium rounded-full px-2.5 py-0.5 font-medium border border-border/60 bg-muted/60 text-muted-foreground">
+                  <span className="text-xs font-medium rounded-full px-2.5 py-0.5 border border-border/60 bg-muted/60 text-muted-foreground">
                     {t("dataList.inventoryBadge")}
                   </span>
                 </div>

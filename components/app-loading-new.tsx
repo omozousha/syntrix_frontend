@@ -97,7 +97,7 @@ export function AppLoading({
     );
   }
 
-  // 4. Fullscreen or Page-level loader (Double-Bezel architecture)
+  // 4. Fullscreen or Page-level loader
   if (resolvedVariant === "fullscreen" || resolvedVariant === "page") {
     const isFullscreen = resolvedVariant === "fullscreen";
     return (
@@ -111,8 +111,7 @@ export function AppLoading({
         aria-live="polite"
         {...props}
       >
-        <div className="rounded-2xl border border-border/40 bg-muted/10 p-1.5 shadow-xs dark:bg-white/[0.02]">
-          <div className="flex min-w-[220px] flex-col items-center justify-center gap-3 rounded-[calc(1.25rem-0.25rem)] border border-border/60 bg-background px-8 py-6 shadow-xs text-center">
+        <div className="flex min-w-[220px] flex-col items-center justify-center gap-3 rounded-2xl border border-border/60 bg-background px-8 py-6 shadow-xs text-center">
             {resolvedStatus === "error" ? (
               <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-2.5 text-destructive shadow-2xs">
                 <AlertTriangle className="size-6" />
@@ -134,7 +133,6 @@ export function AppLoading({
                 {resolvedLabel}
               </p>
             ) : null}
-          </div>
         </div>
         <span className="sr-only">{typeof resolvedLabel === "string" ? resolvedLabel : t("appLoading.defaultInline")}</span>
       </div>

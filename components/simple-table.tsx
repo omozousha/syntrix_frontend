@@ -147,8 +147,7 @@ export function SimpleTable({
         </div>
       ) : null}
 
-      <div className="rounded-[2rem] border border-border/40 bg-muted/10 p-2 shadow-xs dark:bg-white/[0.02]">
-        <div className="rounded-[calc(2rem-0.5rem)] border border-border/60 bg-card shadow-xs overflow-x-auto">
+      <div className="rounded-2xl border border-border/60 bg-card shadow-xs overflow-x-auto">
           <Table className="min-w-max w-full">
             <TableHeader className="sticky top-0 z-10 bg-muted/80">
               <TableRow>
@@ -157,7 +156,7 @@ export function SimpleTable({
                   const canSort = enableSorting && !disableSortColumns.includes(columnIndex);
                   const sorted = sorting?.columnId === columnId ? (sorting.desc ? "desc" : "asc") : false;
                     return (
-                      <TableHead key={columnId} className="h-10 px-4 text-xs font-medium font-medium text-muted-foreground">
+                      <TableHead key={columnId} className="h-10 px-4 text-xs font-medium text-muted-foreground">
                         {canSort ? (
                           <button
                             type="button"
@@ -232,7 +231,6 @@ export function SimpleTable({
               )}
             </TableBody>
           </Table>
-        </div>
       </div>
     </div>
   );

@@ -172,10 +172,8 @@ export function MapLeftSidebar({
           className,
         )}
       >
-        {/* Double-Bezel Container */}
-        <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-border/40 bg-card/95 p-1.5 shadow-lg dark:bg-white/[0.02]">
-          {/* Inner Content Shell */}
-          <div className="flex h-full flex-col overflow-hidden rounded-[calc(1.25rem-0.25rem)] border border-border/60 bg-card p-3 shadow-xs space-y-3">
+        {/* Sidebar Container */}
+        <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-border/60 bg-card p-3 shadow-lg space-y-3">
             {/* Header Sidebar */}
             <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
               <div className="flex items-center gap-2 min-w-0">
@@ -351,8 +349,7 @@ export function MapLeftSidebar({
               <span>Syntrix GIS v3.0</span>
               <span className="text-primary">OSRM & Quality Engine</span>
             </div>
-          </div>
-        </div>
+      </div>
       </aside>
     </>
   );

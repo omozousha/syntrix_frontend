@@ -50,8 +50,7 @@ export function DataTableSkeleton({
       <span className="sr-only">{resolvedAriaLabel}</span>
 
       {/* Desktop Table View (>= 768px) */}
-      <div className="hidden md:block rounded-[2rem] border border-border/40 bg-muted/10 p-2 shadow-xs dark:bg-white/[0.02]">
-        <div className="rounded-[calc(2rem-0.5rem)] border border-border/60 bg-card shadow-xs overflow-hidden">
+      <div className="hidden md:block rounded-2xl border border-border/60 bg-card shadow-xs overflow-hidden">
           {/* Table Header Row */}
           <div className="flex items-center gap-4 border-b border-border/40 bg-muted/30 px-4 py-3">
             {showCheckbox ? (
@@ -113,7 +112,6 @@ export function DataTableSkeleton({
               </div>
             ))}
           </div>
-        </div>
       </div>
 
       {/* Mobile Card View (< 768px) */}

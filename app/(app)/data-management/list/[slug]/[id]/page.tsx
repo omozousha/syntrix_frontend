@@ -3245,8 +3245,7 @@ if (!category) {
               </div>
             ) : (
               /* Non-device forms (projects, routes) */
-              <div className="rounded-[2rem] border border-border/40 bg-muted/10 p-2 sm:p-3 shadow-xs">
-                <Card className="rounded-[calc(2rem-0.5rem)] border-border/60 shadow-xs">
+              <Card className="rounded-2xl border border-border/60 shadow-xs">
                   <CardHeader>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <CardTitle>{t("detailPage.ui.categoryInfoTitle", { label: category.label })}</CardTitle>
@@ -3298,8 +3297,7 @@ if (!category) {
                       </div>
                     ) : null}
                   </CardContent>
-                </Card>
-              </div>
+              </Card>
             )}
           </>
         ) : null}

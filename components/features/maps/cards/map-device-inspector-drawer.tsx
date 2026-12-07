@@ -219,8 +219,7 @@ export function MapDeviceInspectorDrawer({
         "animate-in fade-in slide-in-from-bottom-8",
       )}
     >
-      <div className="flex flex-col h-full w-full rounded-2xl border border-border/40 bg-card/95 p-1.5 shadow-2xl">
-        <div className="flex flex-col h-full w-full rounded-[calc(1rem-0.15rem)] border border-border/60 bg-card/85 p-3 overflow-hidden">
+      <div className="flex flex-col h-full w-full rounded-2xl border border-border/60 bg-card/95 p-3 shadow-2xl overflow-hidden">
           {/* Header */}
           <div className="flex items-center justify-between gap-2 border-b border-border/40 pb-2 mb-2 shrink-0">
             <div className="flex items-center gap-2 min-w-0">
@@ -460,7 +459,6 @@ export function MapDeviceInspectorDrawer({
                 );
               })}
             </div>
-          </div>
         </div>
       </div>
     </aside>

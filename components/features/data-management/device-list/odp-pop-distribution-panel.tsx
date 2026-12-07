@@ -61,14 +61,12 @@ export function OdpPopDistributionPanel({
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-border/60 bg-card p-2 shadow-xs">
-        <div className="rounded-[calc(1rem-0.25rem)] border border-border/60 bg-background p-3 dark:bg-background/40">
-          <Skeleton className="h-3 w-24" />
-          <div className="mt-2 grid grid-flow-col auto-cols-[minmax(11rem,1fr)] grid-rows-2 gap-2 overflow-hidden">
-            {[...Array(6)].map((_, i) => (
-              <Skeleton key={i} className="h-20 w-full rounded-lg" />
-            ))}
-          </div>
+      <div className="rounded-2xl border border-border/60 bg-card p-3 shadow-xs">
+        <Skeleton className="h-3 w-24" />
+        <div className="mt-2 grid grid-flow-col auto-cols-[minmax(11rem,1fr)] grid-rows-2 gap-2 overflow-hidden">
+          {[...Array(6)].map((_, i) => (
+            <Skeleton key={i} className="h-20 w-full rounded-lg" />
+          ))}
         </div>
       </div>
     );
@@ -76,19 +74,17 @@ export function OdpPopDistributionPanel({
 
   if (error) {
     return (
-      <div className="rounded-2xl border border-border/60 bg-card p-2 shadow-xs">
-        <div className="rounded-[calc(1rem-0.25rem)] border border-border/60 bg-background px-4 py-6 text-center dark:bg-background/40">
-          <p className="text-sm text-destructive">{error}</p>
-          {onRetry && (
-            <button
-              type="button"
-              onClick={onRetry}
-              className="mt-2 rounded-full border border-border/60 bg-background px-3 py-1 text-xs font-medium shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-muted/30 active:scale-[0.98]"
-            >
-              {t("common.retry")}
-            </button>
-          )}
-        </div>
+      <div className="rounded-2xl border border-border/60 bg-card px-4 py-6 text-center shadow-xs">
+        <p className="text-sm text-destructive">{error}</p>
+        {onRetry && (
+          <button
+            type="button"
+            onClick={onRetry}
+            className="mt-2 rounded-full border border-border/60 bg-background px-3 py-1 text-xs font-medium shadow-xs transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-muted/30 active:scale-[0.98]"
+          >
+            {t("common.retry")}
+          </button>
+        )}
       </div>
     );
   }
@@ -101,9 +97,8 @@ export function OdpPopDistributionPanel({
   const hasOverflow = canScrollLeft || canScrollRight;
 
   return (
-    <div className="rounded-2xl border border-border/60 bg-card p-2 shadow-xs">
-      <div className="rounded-[calc(1rem-0.25rem)] border border-border/60 bg-background p-3 dark:bg-background/40">
-        <div className="mb-2 flex items-center justify-between gap-2">
+    <div className="rounded-2xl border border-border/60 bg-card p-3 shadow-xs">
+      <div className="mb-2 flex items-center justify-between gap-2">
           <h3 className="text-xs font-medium text-muted-foreground">
             {t("deviceList.popPanel.title")}
           </h3>
@@ -222,7 +217,6 @@ export function OdpPopDistributionPanel({
               );
             })}
           </div>
-        </div>
       </div>
     </div>
   );

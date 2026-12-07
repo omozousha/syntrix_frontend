@@ -153,10 +153,7 @@ export function BottomContextualStudio({
   // Full Expanded Studio Render
   return (
     <div className="pointer-events-auto w-full">
-      {/* Outer Bezel */}
-      <div className="rounded-2xl border border-border/40 bg-background/85 p-1.5 shadow-2xl dark:bg-background/60 transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-out motion-reduce:transform-none">
-        {/* Inner Bezel */}
-        <div className="rounded-[calc(1rem-0.125rem)] border border-border/60 bg-card/95 p-3 shadow-xs space-y-3">
+      <div className="rounded-2xl border border-border/60 bg-card/95 p-3 shadow-2xl space-y-3 transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-out motion-reduce:transform-none">
           {/* Header Bar */}
           <div className="flex items-center justify-between border-b border-border/40 pb-2.5">
             <div className="flex items-center gap-2.5">
@@ -543,7 +540,6 @@ export function BottomContextualStudio({
               </div>
             </div>
           )}
-        </div>
       </div>
     </div>
   );

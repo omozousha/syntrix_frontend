@@ -30,9 +30,8 @@ export function LocationDevicePickerCard({
     <div
       role="dialog"
       aria-label={t("mapPicker.groupedDevicesAria")}
-      className="absolute left-1/2 top-16 z-30 -translate-x-1/2 w-[min(340px,calc(100vw-2rem))] rounded-2xl border border-border/40 bg-card/95 p-2 shadow-xl transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none animate-in fade-in zoom-in-95"
+      className="absolute left-1/2 top-16 z-30 -translate-x-1/2 w-[min(340px,calc(100vw-2rem))] rounded-2xl border border-border/60 bg-card/95 p-3 shadow-xl transition-[color,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none animate-in fade-in zoom-in-95"
     >
-      <div className="rounded-[calc(1rem-0.25rem)] border border-border/60 bg-card/80 p-3">
         {/* Header */}
         <div className="flex items-start justify-between gap-2 mb-2 pb-2 border-b border-border/40">
           <div>
@@ -108,11 +107,10 @@ export function LocationDevicePickerCard({
           })}
         </div>
 
-        {/* Tip */}
-        <p className="mt-2.5 pt-2 border-t border-border/40 font-mono text-[9px] text-muted-foreground text-center">
-          💡 {t("mapPicker.shiftTip")} <kbd className="rounded border border-border/60 bg-muted px-1 py-0.5 text-[8px] font-semibold">Shift + Klik</kbd> {t("mapPicker.shiftTipTail")}
-        </p>
-      </div>
+      {/* Tip */}
+      <p className="mt-2.5 pt-2 border-t border-border/40 font-mono text-[9px] text-muted-foreground text-center">
+        💡 {t("mapPicker.shiftTip")} <kbd className="rounded border border-border/60 bg-muted px-1 py-0.5 text-[8px] font-semibold">Shift + Klik</kbd> {t("mapPicker.shiftTipTail")}
+      </p>
     </div>
   );
 }
