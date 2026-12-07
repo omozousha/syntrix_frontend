@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/navigation";
 import { Archive, RotateCcw, Search, ShieldAlert, Trash2, X } from "lucide-react";
@@ -103,7 +104,7 @@ export default function TrashPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { token, me } = useSession();
-  const { t } = useTranslate();
+  const { t, locale } = useTranslate();
   const [selectedCategorySlug, setSelectedCategorySlug] = useState(ALL_TRASH_CATEGORY.slug);
   const [rows, setRows] = useState<GenericItem[]>([]);
   const [page, setPage] = useState(1);
@@ -285,7 +286,7 @@ export default function TrashPage() {
           <p className="truncate font-mono text-[11px] text-muted-foreground">{getIdentifier(getItemResource(selectedCategory, item), item)}</p>
         </div>,
         <Badge key={`res-${item.id}`} variant="outline" className="text-xs font-medium">{getItemLabel(selectedCategory, item)}</Badge>,
-        <span key={`date-${item.id}`} className="font-mono text-xs tabular-nums text-muted-foreground">{formatDateTime(item.deleted_at)}</span>,
+        <span key={`date-${item.id}`} className="font-mono text-xs tabular-nums text-muted-foreground">{formatDateTime(item.deleted_at, locale)}</span>,
         <span key={`user-${item.id}`} className="block max-w-[150px] truncate font-mono text-xs text-foreground">{resolveUser(item.deleted_by_user_id, userMap, t)}</span>,
         <div key={`act-${item.id}`} className="flex items-center justify-end gap-1.5">
           <Button type="button" size="sm" variant="outline" className="h-7 rounded-full px-2.5 text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none" onClick={(e) => { e.stopPropagation(); setRestoreTarget(item); }} disabled={actionLoading}>
@@ -405,6 +406,11 @@ export default function TrashPage() {
             <CardTitle>{t("trash.accessDeniedTitle")}</CardTitle>
             <CardDescription>{t("trash.accessDeniedDescription")}</CardDescription>
           </CardHeader>
+          <div className="px-6 pb-6">
+            <Button asChild variant="outline" className="rounded-full transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none">
+              <Link href="/dashboard">{t("trash.backToDashboard")}</Link>
+            </Button>
+          </div>
         </Card>
       </div>
     );
@@ -431,9 +437,9 @@ export default function TrashPage() {
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard eyebrow={t("trash.stat.categoryLabel")} value={selectedCategory.label} caption={selectedCategory.slug === ALL_TRASH_CATEGORY.slug ? t("trash.category.all") : selectedCategory.resource} icon={Archive} iconColor="text-sky-500" />
-          <StatCard eyebrow={t("trash.stat.totalArchive")} value={String(total)} caption={<span className="tabular-nums">{pageStart}-{pageEnd} {t("trash.stat.showing", { start: pageStart, end: pageEnd })}</span>} icon={Trash2} iconColor="text-amber-500" />
+          <StatCard eyebrow={t("trash.stat.totalArchive")} value={String(total)} caption={<span className="tabular-nums">{t("trash.stat.showing", { start: pageStart, end: pageEnd })}</span>} icon={Trash2} iconColor="text-amber-500" />
           <StatCard eyebrow={t("trash.stat.selectedItems")} value={String(selectedIds.size)} caption={selectedIds.size > 0 ? t("trash.selectedReady") : t("trash.selectedNone")} icon={ShieldAlert} iconColor="text-blue-500" />
-          <StatCard eyebrow={t("trash.stat.lastArchive")} value={formatDateTime(latestDeletedAt)} caption={t("trash.stat.lastArchiveCaption")} icon={RotateCcw} iconColor="text-emerald-500" />
+          <StatCard eyebrow={t("trash.stat.lastArchive")} value={formatDateTime(latestDeletedAt, locale)} caption={t("trash.stat.lastArchiveCaption")} icon={RotateCcw} iconColor="text-emerald-500" />
         </div>
 
         <div className="rounded-2xl border border-border/60 bg-card p-4 shadow-xs space-y-3">
@@ -497,7 +503,7 @@ export default function TrashPage() {
         </div>
 
         {selectedIds.size > 0 && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary/30 bg-primary/5 px-4 py-2.5 animate-in fade-in slide-in-from-top-2 duration-300">
+          <div className="sticky top-2 z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary/30 bg-background px-4 py-2.5 animate-in fade-in slide-in-from-top-2 duration-300">
               <div className="flex items-center gap-2.5">
                 <Badge variant="outline" className="border-primary/40 bg-primary/10 text-xs font-medium text-primary">
                   <span className="mr-1 font-semibold tabular-nums">{selectedIds.size}</span> {t("trash.selectedCount", { count: selectedIds.size })}
@@ -538,6 +544,17 @@ export default function TrashPage() {
               <Archive className="mx-auto mb-3 size-10 text-muted-foreground/60" />
               <p className="font-mono text-sm font-semibold text-foreground">{t("trash.emptyTitle")}</p>
               <p className="mt-1 text-xs text-muted-foreground">{t("trash.emptyDescription")}</p>
+              {search || selectedCategorySlug !== ALL_TRASH_CATEGORY.slug ? (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="mt-4 rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
+                  onClick={() => { setSelectedCategorySlug(ALL_TRASH_CATEGORY.slug); setSearchInput(""); setSearch(""); setPage(1); setSelectedIds(new Set()); }}
+                >
+                  {t("trash.button.reset")}
+                </Button>
+              ) : null}
             </div>
           ) : (
             <SimpleTable
@@ -633,10 +650,17 @@ export default function TrashPage() {
             </p>
           </div>
           <div className="space-y-1.5">
-            <Input value={purgeConfirmInput} onChange={(e) => setPurgeConfirmInput(e.target.value)} placeholder={t("trash.confirmPlaceholder")} autoComplete="off" className="font-mono" />
-            <p className={`font-mono text-xs ${singlePurgeReady ? "text-emerald-600 font-medium" : "text-muted-foreground"}`}>
+            <p className="font-mono text-xs text-muted-foreground">
               {t("trash.confirmHint", { word: "PURGE" })}
             </p>
+            <Input
+              value={purgeConfirmInput}
+              onChange={(e) => setPurgeConfirmInput(e.target.value)}
+              placeholder={t("trash.confirmPlaceholder")}
+              autoComplete="off"
+              aria-invalid={!singlePurgeReady}
+              className={`font-mono ${singlePurgeReady ? "border-emerald-600/60 focus-visible:border-emerald-600" : "border-destructive/40"}`}
+            />
           </div>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={actionLoading} className="rounded-full transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none">{t("common.cancel")}</AlertDialogCancel>
@@ -660,10 +684,17 @@ export default function TrashPage() {
             </p>
           </div>
           <div className="space-y-1.5">
-            <Input value={bulkPurgeConfirmInput} onChange={(e) => setBulkPurgeConfirmInput(e.target.value)} placeholder={t("trash.confirmPlaceholder")} autoComplete="off" className="font-mono" />
-            <p className={`font-mono text-xs ${bulkPurgeReady ? "text-emerald-600 font-medium" : "text-muted-foreground"}`}>
+            <p className="font-mono text-xs text-muted-foreground">
               {t("trash.confirmHint", { word: "PURGE" })}
             </p>
+            <Input
+              value={bulkPurgeConfirmInput}
+              onChange={(e) => setBulkPurgeConfirmInput(e.target.value)}
+              placeholder={t("trash.confirmPlaceholder")}
+              autoComplete="off"
+              aria-invalid={!bulkPurgeReady}
+              className={`font-mono ${bulkPurgeReady ? "border-emerald-600/60 focus-visible:border-emerald-600" : "border-destructive/40"}`}
+            />
           </div>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={actionLoading} className="rounded-full transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none">{t("common.cancel")}</AlertDialogCancel>
@@ -741,11 +772,11 @@ function pick(item: Record<string, unknown>, keys: string[]) {
   return "-";
 }
 
-function formatDateTime(value?: string | null) {
+function formatDateTime(value?: string | null, locale: "id" | "en" = "id") {
   if (!value) return "-";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "-";
-  return new Intl.DateTimeFormat("id-ID", { dateStyle: "medium", timeStyle: "short" }).format(date);
+  return new Intl.DateTimeFormat(locale === "en" ? "en-US" : "id-ID", { dateStyle: "medium", timeStyle: "short" }).format(date);
 }
 
 function getTimeValue(value?: string | null) {
