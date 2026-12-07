@@ -371,11 +371,11 @@ export default function ProfilePage() {
 
               <div className="rounded-xl border border-border/50 bg-muted/10 p-3 space-y-2">
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="font-mono uppercase tracking-wider text-muted-foreground">{t("profile.defaultRegion")}</span>
+                  <span className="font-mono text-muted-foreground">{t("profile.defaultRegion")}</span>
                   <span className="font-medium text-foreground truncate max-w-[150px]">{defaultRegionLabel}</span>
                 </div>
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="font-mono uppercase tracking-wider text-muted-foreground">{t("profile.scopeAccess")}</span>
+                  <span className="font-mono text-muted-foreground">{t("profile.scopeAccess")}</span>
                   <span className="font-mono tabular-nums font-semibold text-foreground">
                     {t("profile.regionCount", { count: me.app_user.user_region_scopes?.length || 0 })}
                   </span>

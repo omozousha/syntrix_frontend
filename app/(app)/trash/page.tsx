@@ -487,7 +487,7 @@ export default function TrashPage() {
           {(searchParams.get("entity_type") || searchParams.get("entity_id")) && (
             <Alert className="rounded-xl border-border/50 bg-muted/20">
               <Search className="size-4" />
-              <AlertTitle className="font-mono text-xs uppercase tracking-wider">{t("trash.presetTitle")}</AlertTitle>
+              <AlertTitle className="font-mono text-xs">{t("trash.presetTitle")}</AlertTitle>
               <AlertDescription>
                 <div className="mt-1 flex flex-wrap gap-2">
                   {searchParams.get("entity_type") ? <Badge variant="outline" className="font-mono text-[9px] uppercase">entity: {searchParams.get("entity_type")}</Badge> : null}
@@ -540,7 +540,7 @@ export default function TrashPage() {
           ) : rows.length === 0 ? (
             <div className="rounded-xl border border-dashed border-border/60 p-12 text-center">
               <Archive className="mx-auto mb-3 size-10 text-muted-foreground/60" />
-              <p className="font-mono text-sm font-semibold uppercase tracking-wider text-foreground">{t("trash.emptyTitle")}</p>
+              <p className="font-mono text-sm font-semibold text-foreground">{t("trash.emptyTitle")}</p>
               <p className="mt-1 text-xs text-muted-foreground">{t("trash.emptyDescription")}</p>
             </div>
           ) : (
@@ -558,7 +558,7 @@ export default function TrashPage() {
                 if (!row) return null;
                 return (
                   <>
-                    <ContextMenuLabel className="font-mono text-[9px] uppercase tracking-wider">{t("trash.contextMenuLabel")}</ContextMenuLabel>
+                    <ContextMenuLabel className="font-mono text-[9px]">{t("trash.contextMenuLabel")}</ContextMenuLabel>
                     <ContextMenuItem onSelect={() => router.push(`/audit-trail?entity_type=${encodeURIComponent(getItemResource(selectedCategory, row))}&entity_id=${encodeURIComponent(row.id)}`)}>
                       {t("trash.contextMenuAudit")}
                     </ContextMenuItem>
@@ -631,7 +631,7 @@ export default function TrashPage() {
             <AlertDialogDescription>{t("trash.dialog.purgeDescription")}</AlertDialogDescription>
           </AlertDialogHeader>
           <div className="rounded-xl border border-destructive/30 bg-destructive/5 px-3.5 py-2.5 text-sm">
-            <p className="font-mono text-[9px] uppercase tracking-wider text-destructive font-semibold">{t("trash.permanentLabel")}</p>
+            <p className="font-mono text-[9px] text-destructive font-semibold">{t("trash.permanentLabel")}</p>
             <p className="mt-0.5 text-muted-foreground">
               {t("trash.dialog.itemLabel")} <span className="font-medium text-foreground">{purgeTarget ? getDisplayName(getItemResource(selectedCategory, purgeTarget), purgeTarget) : "-"}</span>
             </p>
@@ -658,7 +658,7 @@ export default function TrashPage() {
             <AlertDialogDescription>{t("trash.dialog.bulkPurgeDescription")}</AlertDialogDescription>
           </AlertDialogHeader>
           <div className="rounded-xl border border-destructive/30 bg-destructive/5 px-3.5 py-2.5 text-sm">
-            <p className="font-mono text-[9px] uppercase tracking-wider text-destructive font-semibold">{t("trash.permanentLabel")}</p>
+            <p className="font-mono text-[9px] text-destructive font-semibold">{t("trash.permanentLabel")}</p>
             <p className="mt-0.5 text-muted-foreground">
               {t("trash.permanentCount", { count: selectedIds.size })}
             </p>

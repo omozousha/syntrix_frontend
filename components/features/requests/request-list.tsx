@@ -38,7 +38,7 @@ export function RequestList({
 }) {
   const { t } = useTranslate();
   return (
-    <Card className="min-w-0 overflow-hidden rounded-2xl border-border/60 shadow-xs glass-inset 2xl:sticky 2xl:top-3 2xl:self-start">
+    <Card className="min-w-0 overflow-hidden rounded-2xl border-border/60 shadow-xs 2xl:sticky 2xl:top-3 2xl:self-start">
       <CardHeader className="border-b border-border/60 bg-muted/20 px-3 py-2.5">
         <div className="flex min-w-0 flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
@@ -93,7 +93,7 @@ export function RequestList({
           </Select>
         </div>
         <div className="min-h-0 overflow-hidden rounded-lg border border-border/60 bg-background shadow-2xs">
-          <div className="flex items-center gap-2 border-b border-border/60 bg-muted/30 px-3 py-1.5 font-mono text-[9px] font-medium uppercase tracking-[0.15em] text-muted-foreground">
+          <div className="flex items-center gap-2 border-b border-border/60 bg-muted/30 px-3 py-1.5 text-xs font-medium text-muted-foreground">
             {onCheckedAllChange && (
               <input
                 type="checkbox"

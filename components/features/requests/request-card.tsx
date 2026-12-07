@@ -60,14 +60,14 @@ export function RequestCard({
           <button type="button" onClick={onSelect} className="w-full text-left active:scale-[0.99] transition-transform">
             <div className="grid min-w-0 gap-1.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
               <p className="min-w-0 break-words text-[13px] font-semibold leading-normal tracking-tight">{title || "-"}</p>
-              <RequestTypeBadge kind={typeKind} label={typeLabel} className="max-w-full whitespace-normal break-words text-left font-mono text-[9px] uppercase tracking-normal" />
+              <RequestTypeBadge kind={typeKind} label={typeLabel} className="max-w-full whitespace-normal break-words text-left font-mono text-[9px]" />
             </div>
             <div className="mt-1 flex min-w-0 flex-wrap items-center gap-1.5">
               <RequestStatusBadge status={status} className="font-mono text-[9px] uppercase" />
               <span className="min-w-0 break-words text-[11px] leading-relaxed text-muted-foreground">{summary}</span>
             </div>
             <div className="mt-2 flex min-w-0 flex-wrap items-center gap-1.5">
-              <Badge variant="outline" className="max-w-full whitespace-normal break-words text-left font-mono text-[9px] uppercase tracking-normal">{ownerLabel}</Badge>
+              <Badge variant="outline" className="max-w-full whitespace-normal break-words text-left font-mono text-[9px]">{ownerLabel}</Badge>
               <span className="min-w-0 break-words font-mono text-[10px] text-muted-foreground">{t("requestCard.updated", { value: updatedAt })}</span>
             </div>
           </button>

@@ -72,7 +72,7 @@ export function EvidenceChecklistPreview({
       <p className="mb-2 text-sm font-semibold tracking-tight">{t("evidenceCheck.title")}</p>
       {initialPhotos.length ? (
         <div className="mb-4">
-          <p className="mb-1.5 font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">{t("evidenceCheck.initialInspection")}</p>
+          <p className="mb-1.5 text-xs font-medium text-muted-foreground">{t("evidenceCheck.initialInspection")}</p>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {initialPhotos.map((item, index) => {
               const label = mapInspectionLabel(String(item.label || ""), t);
@@ -104,7 +104,7 @@ export function EvidenceChecklistPreview({
       ) : null}
       {conditionChecks.length ? (
         <div>
-          <p className="mb-1.5 font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">{t("evidenceCheck.checklist")}</p>
+          <p className="mb-1.5 text-xs font-medium text-muted-foreground">{t("evidenceCheck.checklist")}</p>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {conditionChecks.map((item, index) => {
               const label = mapInspectionLabel(String(item.label || ""), t);
@@ -113,7 +113,7 @@ export function EvidenceChecklistPreview({
                 <div key={`${label}-${index}`} className="rounded-lg border border-border/50 bg-muted/20 p-2.5">
                   <div className="flex items-start justify-between gap-2">
                     <p className="text-xs font-semibold leading-normal text-foreground">{label}</p>
-                    <Badge variant="outline" className="shrink-0 font-mono text-[9px] uppercase tracking-normal">
+                    <Badge variant="outline" className="shrink-0 font-mono text-[9px]">
                       {condition}
                     </Badge>
                   </div>

@@ -2301,7 +2301,7 @@ function RequestStageBanner({ context }: { context: ReviewContext }) {
             <p className="text-xs leading-relaxed opacity-90">{context.stageDescription}</p>
           </div>
         </div>
-        <p className="rounded border border-current/25 bg-background/60 px-2 py-1 font-mono text-[10px] uppercase tracking-normal">
+        <p className="rounded border border-current/25 bg-background/60 px-2 py-1 font-mono text-[10px]">
           {context.ownerLabel}
         </p>
       </div>

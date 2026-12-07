@@ -243,7 +243,7 @@ export function MasterDataFormFields(props: RenderMasterDataFieldsProps) {
         return (
           <div key={sectionName || "fields"}>
             {sectionName && (
-              <h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <h4 className="mb-3 text-xs font-semibold text-muted-foreground">
                 {translateMasterDataSection(sectionName, t)}
               </h4>
             )}

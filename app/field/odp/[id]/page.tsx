@@ -116,11 +116,11 @@ export default function OdpPublicGuestPortalPage() {
         <div className="block lg:hidden sticky top-16 z-20">
           <Tabs value={activeTab} onValueChange={(val) => setActiveTab(val as "overview" | "details")} className="w-full">
             <TabsList className="grid h-10 w-full grid-cols-2 rounded-xl bg-card/95 p-1 border border-border/60 shadow-xs">
-              <TabsTrigger value="overview" className="rounded-lg font-mono text-[11px] uppercase tracking-wider font-semibold data-[state=active]:bg-background data-[state=active]:shadow-2xs flex items-center justify-center gap-1.5">
+              <TabsTrigger value="overview" className="rounded-lg font-mono text-[11px] font-semibold data-[state=active]:bg-background data-[state=active]:shadow-2xs flex items-center justify-center gap-1.5">
                 <QrCode className="size-3.5" />
                 <span>{t("fieldQr.tabOverview")}</span>
               </TabsTrigger>
-              <TabsTrigger value="details" className="rounded-lg font-mono text-[11px] uppercase tracking-wider font-semibold data-[state=active]:bg-background data-[state=active]:shadow-2xs flex items-center justify-center gap-1.5">
+              <TabsTrigger value="details" className="rounded-lg font-mono text-[11px] font-semibold data-[state=active]:bg-background data-[state=active]:shadow-2xs flex items-center justify-center gap-1.5">
                 <span>{t("fieldQr.tabDetail")}</span>
                 <span className="relative flex size-2 shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
