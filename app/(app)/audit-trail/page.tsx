@@ -239,8 +239,7 @@ export default function AuditTrailPage() {
             </div>
           </CardHeader>
           <CardContent className="space-y-4 p-3 md:p-4">
-            <div className="rounded-2xl border border-border/40 bg-muted/10 p-1.5 shadow-xs dark:bg-white/[0.02]">
-              <div className="rounded-[calc(1.25rem-0.25rem)] border border-border/60 bg-background p-3">
+            <div className="rounded-xl bg-muted/10 p-3">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-sm font-medium">
                   <Filter className="size-4 text-muted-foreground" />
@@ -302,7 +301,6 @@ export default function AuditTrailPage() {
                     {t("audit.apply")}
                   </Button>
                 </div>
-              </div>
               </div>
             </div>
             {(entityTypeFilter || entityIdFilter || requestIdFilter.trim() || dateRangeFilter?.from) ? (
