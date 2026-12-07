@@ -132,30 +132,44 @@ export function DevicePortSummarySection({
               readiness={readiness}
             />
             <div className="grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-3">
-              {ports.map((port) => (
+              {ports.map((port) => {
+                const isConnected = Boolean(port.customer_id || port.ont_device_id) || String(port.status || "").toLowerCase() === "used";
+                return (
                 <Button
                   key={port.id}
                   type="button"
                   variant="outline"
-                  className="h-auto w-full flex-col items-stretch justify-start rounded-md bg-background p-2 text-left whitespace-normal transition hover:border-primary/50 hover:bg-muted/30"
+                  className={`h-auto w-full flex-col items-stretch justify-start rounded-lg border p-2.5 text-left whitespace-normal transition hover:border-primary/50 hover:bg-muted/30 ${
+                    isConnected ? "border-emerald-500/30 bg-emerald-500/5" : "bg-background"
+                  }`}
                   onClick={() => setSelectedPort(port)}
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="truncate text-xs font-medium">{port.port_label || `Port ${port.port_index}`}</p>
-                      <p className="truncate text-[11px] text-muted-foreground">
-                        {[port.port_type, port.direction].filter(Boolean).join(" | ") || t("portSummary.portInventory")}
-                      </p>
-                    </div>
-                    <Badge variant="outline" className="shrink-0 text-[10px]">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="truncate text-xs font-semibold">{port.port_label || `Port ${port.port_index}`}</p>
+                    <Badge
+                      variant="outline"
+                      className={`shrink-0 text-[10px] ${
+                        isConnected
+                          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                          : "text-muted-foreground"
+                      }`}
+                    >
                       {port.status || "idle"}
                     </Badge>
                   </div>
-                  <p className="mt-1 truncate text-[11px] text-muted-foreground">
-                    {portAssignmentLabel(port, t)}
-                  </p>
+                  {isConnected ? (
+                    <p className="mt-1 truncate text-[11px] font-medium text-foreground">
+                      {port.customer_number ? `${port.customer_number} · ` : ""}
+                      {port.customer_name || t("portSummary.ontAssigned")}
+                    </p>
+                  ) : (
+                    <p className="mt-1 truncate text-[11px] text-muted-foreground">
+                      {t("portSummary.noAssignment")}
+                    </p>
+                  )}
                 </Button>
-              ))}
+                );
+              })}
             </div>
           </>
         ) : (
@@ -281,13 +295,6 @@ function formatCoreRange(connection: DevicePortConnection) {
 function customerLabel(port: DevicePort, t: TFn) {
   const { customer_id: assignedCustomerId } = port;
   return port.customer_name || port.customer_number || (assignedCustomerId ? t("portSummary.assigned") : "-");
-}
-
-function portAssignmentLabel(port: DevicePort, t: TFn) {
-  const { ont_device_id: assignedOntDeviceId } = port;
-  const customer = customerLabel(port, t);
-  if (customer !== "-") return customer;
-  return assignedOntDeviceId ? t("portSummary.ontAssigned") : t("portSummary.noAssignment");
 }
 
 function PortMetric({

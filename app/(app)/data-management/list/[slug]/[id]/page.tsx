@@ -19,8 +19,6 @@ import {
   DevicePortSummarySection,
   PatchCordLabelsSection,
   GenericDeviceRawSection,
-  OdcCoreChainSummarySection,
-  OtbCoreChainSummarySection,
   ValidationReminderDialog,
 } from "@/components/features/data-management/device-detail";
 import {
@@ -422,19 +420,6 @@ export default function DataManagementDetailPage() {
   const [loadingOdpValidations, setLoadingOdpValidations] = useState(false);
   const [odpCoreChainSummary, setOdpCoreChainSummary] = useState<OdpCoreChainSummary | null>(null);
   const [loadingOdpCoreChainSummary, setLoadingOdpCoreChainSummary] = useState(false);
-  const [odcChainSummary, setOdcChainSummary] = useState<Parameters<typeof OdcCoreChainSummarySection>[0]["chainSummary"] | null>(null);
-  const [loadingOdcChainSummary, setLoadingOdcChainSummary] = useState(false);
-  const [otbChainSummary, setOtbChainSummary] = useState<Parameters<typeof OtbCoreChainSummarySection>[0]["chainSummary"] | null>(null);
-  const [loadingOtbChainSummary, setLoadingOtbChainSummary] = useState(false);
-    // ── Fase 2b — Port Tray Drawer State ──
-  const [trayDrawerOpen, setTrayDrawerOpen] = useState(false);
-  const [traySelectedPort, setTraySelectedPort] = useState<DevicePort | null>(null);
-  const [trayDirection, setTrayDirection] = useState<"front" | "rear">("front");
-  const [trayPeerDevices, setTrayPeerDevices] = useState<{ value: string; label: string }[]>([]);
-  const [trayPeerDeviceValue, setTrayPeerDeviceValue] = useState("");
-  const [trayPeerPorts, setTrayPeerPorts] = useState<{ value: string; label: string }[]>([]);
-  const [trayPeerPortValue, setTrayPeerPortValue] = useState("");
-  const [trayAssignLoading, setTrayAssignLoading] = useState(false);
 const [creatingDraftLink, setCreatingDraftLink] = useState(false);
   const [servicePortRelations, setServicePortRelations] = useState<ServicePortRelation[]>([]);
   const [loadingServicePortRelations, setLoadingServicePortRelations] = useState(false);
@@ -1658,84 +1643,6 @@ const [creatingDraftLink, setCreatingDraftLink] = useState(false);
     };
   }, [isOdpDevice, item?.id, token]);
 
-  // ── Fetch ODC chain summary ───────────────────────────────────────────────
-  useEffect(() => {
-    if (!isOdcDevice || !item || !token) {
-      setOdcChainSummary(null);
-      setLoadingOdcChainSummary(false);
-      return;
-    }
-    const deviceId = item.id;
-    let cancelled = false;
-    async function loadOdcChainSummary() {
-      setLoadingOdcChainSummary(true);
-      try {
-        const result = await apiFetch<{ data: Parameters<typeof OdcCoreChainSummarySection>[0]["chainSummary"] }>(
-          `/devices/${deviceId}/odc-chain-summary`,
-          { token },
-        );
-        if (cancelled) return;
-        setOdcChainSummary(result.data || null);
-      } catch {
-        if (cancelled) return;
-        setOdcChainSummary(null);
-      } finally {
-        if (!cancelled) setLoadingOdcChainSummary(false);
-      }
-    }
-    void loadOdcChainSummary();
-    return () => { cancelled = true; };
-  }, [isOdcDevice, item, token]);
-
-  // ── Fetch OTB chain summary (dari topology/devices/:id/summary) ───────────
-  useEffect(() => {
-    if (!isOtbDevice || !item || !token) {
-      setOtbChainSummary(null);
-      setLoadingOtbChainSummary(false);
-      return;
-    }
-    const deviceId = item.id;
-    let cancelled = false;
-    async function loadOtbChainSummary() {
-      setLoadingOtbChainSummary(true);
-      try {
-        const result = await apiFetch<{ data: Record<string, unknown> }>(
-          `/topology/devices/${deviceId}/summary`,
-          { token },
-        );
-        if (cancelled) return;
-        const data = result.data as Record<string, unknown> | null;
-        if (data) {
-          const dev = (data.device as Record<string, unknown> | null);
-          const odcList = (data.odc_list as Array<Record<string, unknown>> | null) || [];
-          const conns = (data.connections as { total?: number } | null);
-          setOtbChainSummary({
-            downstream_odc_count: odcList.length,
-            downstream_odp_count: 0,
-            total_core_used: Number(dev?.used_core || 0),
-            total_core_capacity: Number(dev?.capacity_core || 0),
-            is_connected: odcList.length > 0 || Number(conns?.total || 0) > 0,
-            odc_list: odcList.map((odc) => ({
-              id: String(odc.id || ""),
-              device_name: odc.device_name as string | null,
-              device_id: odc.device_id as string | null,
-              is_chain_complete: Boolean(odc.is_chain_complete),
-            })),
-          });
-        } else {
-          setOtbChainSummary(null);
-        }
-      } catch {
-        if (cancelled) return;
-        setOtbChainSummary(null);
-      } finally {
-        if (!cancelled) setLoadingOtbChainSummary(false);
-      }
-    }
-    void loadOtbChainSummary();
-    return () => { cancelled = true; };
-  }, [isOtbDevice, item, token]);
-
   useEffect(() => {
     if (!showServicePortRelations || !item || !token) {
       setServicePortRelations([]);
@@ -2012,16 +1919,6 @@ const [creatingDraftLink, setCreatingDraftLink] = useState(false);
         setOdpPorts(sortedPorts);
         setDevicePortConnections(finalSummary?.connections?.items || []);
         setDeviceTopologySummary(finalSummary);
-
-        if (isOdcDevice) {
-          setLoadingOdcChainSummary(true);
-          try {
-            const odcResult = await apiFetch<{ data: Parameters<typeof OdcCoreChainSummarySection>[0]["chainSummary"] }>(`/devices/${refreshed.data.id}/odc-chain-summary`, { token });
-            setOdcChainSummary(odcResult.data || null);
-          } catch {} finally {
-            setLoadingOdcChainSummary(false);
-          }
-        }
       }
 
       setForm(buildEditableForm(refreshed.data, category.resource, finalSummary));
@@ -2456,205 +2353,8 @@ const [creatingDraftLink, setCreatingDraftLink] = useState(false);
     }
   }
 
-  
-  // ── Fase 2b — Port Tray Handlers
-  function getActiveRelationRules(deviceTypeKey: string, direction: string) {
-    const currentType = String(deviceTypeKey || '').toUpperCase();
-    return topologyRelationRules.filter(
-      (rule) =>
-        String(rule.source_device_type_key || '').toUpperCase() === currentType &&
-        String(rule.direction || '').toLowerCase() === direction &&
-        rule.is_active !== false,
-    );
-  }
-
-  function getPeerDeviceTypes(deviceTypeKey: string, direction: string): string[] {
-    const relationRuleTypes = getActiveRelationRules(deviceTypeKey, direction)
-      .map((rule) => String(rule.allowed_peer_device_type_key || '').toUpperCase())
-      .filter(Boolean);
-
-    return Array.from(new Set(relationRuleTypes));
-  }
-
-  async function loadPeerDevices(
-    port: DevicePort,
-    direction: string,
-    signal: AbortSignal | undefined,
-  ): Promise<Array<{ id: string; device_name?: string | null; device_id?: string | null; project_id?: string | null }>> {
-    if (!item || !token) return [];
-    const popId = valueOf(item.pop_id);
-    const projectId = valueOf(item.project_id);
-    const deviceTypeKey = valueOf(item.device_type_key).toUpperCase();
-    const rules = getActiveRelationRules(deviceTypeKey, direction);
-    if (!rules.length) return [];
-    try {
-      const promises = rules.map((rule) => {
-        const params = new URLSearchParams({ page: "1", limit: "500", status: "active", device_type_key: String(rule.allowed_peer_device_type_key || '').toUpperCase() });
-        if (rule.requires_same_pop !== false && popId) {
-          params.set("pop_id", popId);
-        }
-        return apiFetch<{ data: Array<{ id: string; device_name?: string | null; device_id?: string | null; project_id?: string | null }> }>(
-          "/devices?" + params.toString(),
-          { token }
-        ).catch(() => ({ data: [] }));
-      });
-      const results = await Promise.all(promises);
-      if (signal?.aborted) return [];
-      const allDevices = results.flatMap((r, index) => {
-        const rule = rules[index];
-        const rows = r.data || [];
-        if (rule.requires_same_project && projectId) {
-          return rows.filter((row) => !row.project_id || row.project_id === projectId);
-        }
-        return rows;
-      });
-      return Array.from(new Map(allDevices.map((row) => [row.id, row])).values());
-    } catch { return []; }
-  }
-
-  async function loadPeerPorts(
-    deviceId: string,
-    signal: AbortSignal | undefined,
-  ): Promise<Array<{ id: string; port_label?: string | null; port_index?: number | null }>> {
-    if (!token) return [];
-    try {
-      const result = await apiFetch<{ data: Array<{ id: string; port_label?: string | null; port_index?: number | null }> }>(
-        "/devicePorts?page=1&limit=200&device_id=" + encodeURIComponent(deviceId) + "&status=idle", { token }
-      );
-      if (signal?.aborted) return [];
-      return result.data || [];
-    } catch { return []; }
-  }
-
-  const trayAbortRef = useRef<AbortController | null>(null);
-
-  function handlePortClick(port: DevicePort) {
-    if (trayAbortRef.current) trayAbortRef.current.abort();
-    const abortController = new AbortController();
-    trayAbortRef.current = abortController;
-
-    setTraySelectedPort(port);
-    setTrayDirection("front");
-    setTrayPeerDeviceValue("");
-    setTrayPeerPortValue("");
-    setTrayPeerDevices([]);
-    setTrayPeerPorts([]);
-    setTrayDrawerOpen(true);
-
-    loadPeerDevices(port, "front", abortController.signal).then(devices => {
-      if (!abortController.signal.aborted) {
-        setTrayPeerDevices(devices.map(d => ({ value: d.id, label: [d.device_name, d.device_id].filter(Boolean).join(" - ") || d.id })));
-      }
-    });
-  }
-
-  function handleTrayPeerDeviceChange(value: string) {
-    setTrayPeerDeviceValue(value);
-    setTrayPeerPortValue("");
-    if (value && value !== "__none__") {
-      if (trayAbortRef.current) trayAbortRef.current.abort();
-      const abortController = new AbortController();
-      trayAbortRef.current = abortController;
-      loadPeerPorts(value, abortController.signal).then(ports => {
-        if (!abortController.signal.aborted) {
-          setTrayPeerPorts(ports.map(p => ({ value: p.id, label: p.port_label || ("Port " + (p.port_index || "?")) })));
-        }
-      });
-    } else {
-      setTrayPeerPorts([]);
-    }
-  }
-
-  function handleTrayPeerPortChange(value: string) {
-    setTrayPeerPortValue(value);
-  }
-
-  async function handleTrayDirectionChange(direction: "front" | "rear") {
-    setTrayDirection(direction);
-    setTrayPeerDeviceValue("");
-    setTrayPeerPortValue("");
-    setTrayPeerDevices([]);
-    setTrayPeerPorts([]);
-
-    if (!traySelectedPort) return;
-    if (trayAbortRef.current) trayAbortRef.current.abort();
-    const abortController = new AbortController();
-    trayAbortRef.current = abortController;
-    const devices = await loadPeerDevices(traySelectedPort, direction, abortController.signal);
-    if (!abortController.signal.aborted) {
-      setTrayPeerDevices(devices.map(d => ({ value: d.id, label: [d.device_name, d.device_id].filter(Boolean).join(" - ") || d.id })));
-    }
-  }
-
-  async function handleAssign() {
-    if (!item || !token || !traySelectedPort || !trayPeerDeviceValue || !trayPeerPortValue) return;
-    const activeItem = item;
-    const activePort = traySelectedPort;
-    setTrayAssignLoading(true);
-    setError("");
-    try {
-      const isFront = trayDirection === "front";
-      await apiFetch("/portConnections", {
-        method: "POST",
-        token,
-        body: JSON.stringify({
-          region_id: activeItem.region_id,
-          from_port_id: isFront ? trayPeerPortValue : activePort.id,
-          to_port_id: isFront ? activePort.id : trayPeerPortValue,
-          connection_type: isFront ? "feeder" : "distribution",
-          status: "active",
-        }),
-      });
-      setMessage(t("detailPage.msg.portAssigned"));
-      setTrayDrawerOpen(false);
-      const refreshed = await apiFetch<{ data: DeviceTopologySummary }>("/topology/devices/" + encodeURIComponent(activeItem.id) + "/summary?limit=200", { token });
-      const summary = refreshed.data || {};
-      setOdpPorts((summary.ports?.items || []).sort((a, b) => Number(a.port_index) - Number(b.port_index)));
-      setDevicePortConnections(summary.connections?.items || []);
-      setDeviceTopologySummary(summary);
-    } catch (err) {
-    const message = (err as Error).message || t("detailPage.msg.portAssignFailed");
-    const isPortConflict = /already used|not idle|409|conflict/i.test(message);
-    setError(isPortConflict ? t("detailPage.msg.portConflict") : message);
-
-    if (isPortConflict && trayPeerDeviceValue && trayPeerDeviceValue !== "__none__") {
-      const abortController = new AbortController();
-      trayAbortRef.current = abortController;
-      loadPeerPorts(trayPeerDeviceValue, abortController.signal).then((ports) => {
-        if (!abortController.signal.aborted) {
-          setTrayPeerPortValue("");
-          setTrayPeerPorts(ports.map((p) => ({ value: p.id, label: p.port_label || `Port ${p.port_index ?? "?"}` })));
-        }
-      });
-    }
-  } finally {
-      setTrayAssignLoading(false);
-    }
-  }
 
 
-  async function handleDisconnect() {
-    if (!token || !traySelectedPort || !item) return;
-    const activeItem = item;
-    const conn = devicePortConnections.find((c) => c.from_port_id === traySelectedPort.id || c.to_port_id === traySelectedPort.id);
-    if (!conn) return;
-    setTrayAssignLoading(true);
-    setError("");
-    try {
-      await apiFetch("/topology/port-connections/" + conn.id, { method: "DELETE", token });
-      setMessage(t("detailPage.msg.portDisconnected"));
-      setTrayDrawerOpen(false);
-      const refreshed = await apiFetch<{ data: DeviceTopologySummary }>("/topology/devices/" + encodeURIComponent(activeItem.id) + "/summary?limit=200", { token });
-      const summary = refreshed.data || {};
-      setOdpPorts((summary.ports?.items || []).sort((a, b) => Number(a.port_index) - Number(b.port_index)));
-      setDevicePortConnections(summary.connections?.items || []);
-      setDeviceTopologySummary(summary);
-    } catch (err) {
-      setError((err as Error).message || t("detailPage.msg.portDisconnectFailed"));
-    } finally {
-      setTrayAssignLoading(false);
-    }
-  }
 if (!category) {
     return (
     <ScrollArea className="h-full min-h-0 w-full">
