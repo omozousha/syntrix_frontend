@@ -186,10 +186,10 @@ export function MasterDataReferenceSections({
                 </Badge>
               </Link>
             </TooltipTrigger>
-            <TooltipContent side="bottom" className="max-w-64 rounded-xl border border-border/60 bg-popover p-2.5 text-xs shadow-xs">
+            <TooltipContent side="bottom" className="flex w-72 flex-col items-start rounded-xl border border-border/60 bg-popover p-2.5 text-xs shadow-xs">
               <p className="font-semibold text-foreground">{item.label}</p>
               <p className="mt-0.5 text-muted-foreground">{item.description}</p>
-              <div className="mt-1.5 flex items-center justify-between border-t border-border/40 pt-1 text-xs font-medium text-muted-foreground">
+              <div className="mt-1.5 flex w-full items-center justify-between border-t border-border/40 pt-1 text-xs font-medium text-muted-foreground">
                 <span>{t(`masterData.section.${item.sectionKey}`)}</span>
                 <span className="font-semibold text-foreground tabular-nums">{t("masterData.reference.itemCount", { count: item.count })}</span>
               </div>
