@@ -1,7 +1,7 @@
 "use client";
 
 import type { OdpListSummary } from "@/lib/types/odp-summary";
-import { OperationalKpiCard } from "@/components/operational-ui";
+import { SummarySegment, SummarySegmentSkeleton, SummaryStripShell } from "@/components/features/data-management/device-list/summary-strip";
 import {
   formatValidationRate,
   calculateAvailablePorts,
@@ -32,22 +32,7 @@ export function OdpListSummaryStrip({
 
   if (loading || !summary) {
     const skeletonCount = popCount == null ? 4 : 3;
-    return (
-      <div className={`grid grid-cols-1 gap-2 sm:grid-cols-2 ${popCount == null ? "xl:grid-cols-4" : "xl:grid-cols-3"}`}>
-        {[...Array(skeletonCount)].map((_, i) => (
-          <div key={i} className="rounded-2xl border border-border/60 bg-card p-3 shadow-xs">
-            <div className="flex items-center gap-3">
-              <div className="h-9 w-9 shrink-0 rounded-md border bg-muted/20" />
-              <div className="space-y-2 flex-1">
-                <div className="h-3 w-16 rounded bg-muted/20" />
-                <div className="h-4 w-12 rounded bg-muted/20" />
-                <div className="h-3 w-24 rounded bg-muted/20" />
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    );
+    return <SummarySegmentSkeleton count={skeletonCount} />;
   }
 
   const validationStats = formatValidationRate(summary.validated, summary.total);
@@ -123,16 +108,14 @@ export function OdpListSummaryStrip({
   })();
 
   return (
-    <div className={`grid grid-cols-1 gap-2 sm:grid-cols-2 ${popCount == null ? "xl:grid-cols-4" : "xl:grid-cols-3"}`}>
-      <OperationalKpiCard
+    <SummaryStripShell>
+      <SummarySegment
         label={isOdp ? t("deviceList.summary.totalOdp") : t("deviceList.summary.totalDevice", { label: categoryLabel })}
         value={String(summary.total)}
         caption={isOdp ? t("deviceList.summary.totalOdpCaption") : t("deviceList.summary.totalDeviceCaption", { label: categoryLabel })}
         icon={Boxes}
-        tone="blue"
       />
-
-      <OperationalKpiCard
+      <SummarySegment
         label={t("deviceList.summary.validation")}
         value={validationStats.rate ?? "--"}
         caption={t("deviceList.summary.validationCaption", {
@@ -140,26 +123,22 @@ export function OdpListSummaryStrip({
           total: summary.total,
         })}
         icon={CheckSquare}
-        tone={validationStats.isHigh ? "emerald" : "amber"}
+        tone={validationStats.isHigh ? "positive" : "attention"}
       />
-
-      <OperationalKpiCard
+      <SummarySegment
         label={specificMetric.label}
         value={specificMetric.value}
         caption={specificMetric.caption}
         icon={specificMetric.icon}
-        tone={specificMetric.tone}
       />
-
       {popCount == null ? (
-        <OperationalKpiCard
+        <SummarySegment
           label={t("deviceList.summary.popCoverage")}
           value={String(actualPopCount)}
           caption={t("deviceList.summary.popCoverageCaption", { count: actualPopCount })}
           icon={MapPin}
-          tone="emerald"
         />
       ) : null}
-    </div>
+    </SummaryStripShell>
   );
 }

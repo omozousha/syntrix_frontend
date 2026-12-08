@@ -1,7 +1,7 @@
 "use client";
 
 import { Boxes, CheckSquare, MapPin, Shield, Users } from "lucide-react";
-import { OperationalKpiCard } from "@/components/operational-ui";
+import { SummarySegment, SummaryStripShell } from "@/components/features/data-management/device-list/summary-strip";
 import { useTranslate } from "@/lib/use-locale";
 
 export function DataListKpiStrip({
@@ -29,43 +29,82 @@ export function DataListKpiStrip({
 }) {
   const { t, locale } = useTranslate();
   const numberLocale = locale === "en" ? "en-US" : "id-ID";
-  const cards = [
-    <OperationalKpiCard key="total" label={t("deviceList.kpi.totalData")} value={total.toLocaleString(numberLocale)} caption={t("deviceList.kpi.totalCaption", { category: categoryLabel })} icon={Boxes} tone="blue" />,
-  ];
+  const segments = [
+    {
+      key: "total",
+      label: t("deviceList.kpi.totalData"),
+      value: total.toLocaleString(numberLocale),
+      caption: t("deviceList.kpi.totalCaption", { category: categoryLabel }),
+      icon: Boxes,
+    },
+  ] as Array<{
+    key: string;
+    label: string;
+    value: string;
+    caption: string;
+    icon: typeof Boxes;
+    tone?: "positive" | "attention";
+  }>;
 
   if (isMasterCategory) {
-    cards.push(
-      <OperationalKpiCard key="active" label={t("deviceList.kpi.active")} value={String(activeCount ?? 0)} caption={t("deviceList.kpi.activeItems")} icon={CheckSquare} tone="emerald" />,
-      <OperationalKpiCard key="inactive" label={t("deviceList.kpi.inactive")} value={String(archivedCount ?? 0)} caption={t("deviceList.kpi.inactiveItems")} icon={Shield} tone={archivedCount ? "rose" : "slate"} />,
+    segments.push(
+      {
+        key: "active",
+        label: t("deviceList.kpi.active"),
+        value: String(activeCount ?? 0),
+        caption: t("deviceList.kpi.activeItems"),
+        icon: CheckSquare,
+        tone: "positive",
+      },
+      {
+        key: "inactive",
+        label: t("deviceList.kpi.inactive"),
+        value: String(archivedCount ?? 0),
+        caption: t("deviceList.kpi.inactiveItems"),
+        icon: Shield,
+        tone: archivedCount ? "attention" : undefined,
+      },
     );
   } else {
-    cards.push(
-      <OperationalKpiCard key="filter" label={t("deviceList.kpi.popFilter")} value={supportsPopFilter && isPopFilterActive ? t("deviceList.kpi.active") : t("deviceList.kpi.all")} caption={selectedPopLabel || t("deviceList.kpi.allPop")} icon={MapPin} tone={supportsPopFilter && isPopFilterActive ? "emerald" : "slate"} />,
-    );
+    segments.push({
+      key: "filter",
+      label: t("deviceList.kpi.popFilter"),
+      value: supportsPopFilter && isPopFilterActive ? t("deviceList.kpi.active") : t("deviceList.kpi.all"),
+      caption: selectedPopLabel || t("deviceList.kpi.allPop"),
+      icon: MapPin,
+      tone: supportsPopFilter && isPopFilterActive ? "positive" : undefined,
+    });
     if (customerCount !== undefined) {
-      cards.push(
-        <OperationalKpiCard
-          key="customers"
-          label={t("deviceList.kpi.totalCustomers")}
-          value={customerCount.toLocaleString(numberLocale)}
-          caption={t("deviceList.kpi.customerCaption")}
-          icon={Users}
-          tone="emerald"
-        />,
-      );
+      segments.push({
+        key: "customers",
+        label: t("deviceList.kpi.totalCustomers"),
+        value: customerCount.toLocaleString(numberLocale),
+        caption: t("deviceList.kpi.customerCaption"),
+        icon: Users,
+      });
     }
-    cards.push(
-      <OperationalKpiCard
-        key="selected"
-        label={t("deviceList.kpi.selected")}
-        value={selectedCount.toLocaleString(numberLocale)}
-        caption={t("deviceList.kpi.selectedCaption")}
-        icon={CheckSquare}
-        tone={selectedCount > 0 ? "amber" : "slate"}
-      />,
-    );
+    segments.push({
+      key: "selected",
+      label: t("deviceList.kpi.selected"),
+      value: selectedCount.toLocaleString(numberLocale),
+      caption: t("deviceList.kpi.selectedCaption"),
+      icon: CheckSquare,
+      tone: selectedCount > 0 ? "attention" : undefined,
+    });
   }
 
-  const gridColsClass = cards.length === 3 ? "xl:grid-cols-3" : "xl:grid-cols-4";
-  return <div className={`grid grid-cols-1 gap-2 sm:grid-cols-2 ${gridColsClass}`}>{cards}</div>;
+  return (
+    <SummaryStripShell>
+      {segments.map((segment) => (
+        <SummarySegment
+          key={segment.key}
+          label={segment.label}
+          value={segment.value}
+          caption={segment.caption}
+          icon={segment.icon}
+          tone={segment.tone}
+        />
+      ))}
+    </SummaryStripShell>
+  );
 }
