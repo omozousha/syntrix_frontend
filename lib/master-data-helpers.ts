@@ -154,6 +154,11 @@ export function buildCreatePayload(resource: string, form: Record<string, string
   if (resource === "regions") {
     if (!trim("region_name")) return null;
     assign("region_name"); assign("region_color"); assign("description");
+    const ossAliases = trim("oss_region_aliases")
+      .split(",")
+      .map((item) => item.trim().toUpperCase())
+      .filter(Boolean);
+    if (ossAliases.length) payload.custom_fields = { oss_region_aliases: ossAliases };
     return payload;
   }
   if (resource === "deviceTypes") {
@@ -335,7 +340,18 @@ export function buildEditFormFromItem(resource: string, item: GenericItem): Reco
     return String(fallback);
   };
 
-  if (resource === "regions") return { region_name: read("region_name"), region_color: read("region_color"), description: read("description") };
+  if (resource === "regions") {
+    const customFields = (item.custom_fields || {}) as Record<string, unknown>;
+    const aliases = Array.isArray(customFields.oss_region_aliases)
+      ? (customFields.oss_region_aliases as string[])
+      : [];
+    return {
+      region_name: read("region_name"),
+      region_color: read("region_color"),
+      description: read("description"),
+      oss_region_aliases: aliases.join(", "),
+    };
+  }
   if (resource === "deviceTypes") return { id: read("id"), device_type_key: read("device_type_key"), device_type_name: read("device_type_name"), asset_group: read("asset_group") || "active", icon_name: read("icon_name") || "HardDrive", topology_role: read("topology_role") || "termination_panel", is_passive: readBool("is_passive", false), is_active_device: readBool("is_active_device", false), supports_ports: readBool("supports_ports", false), supports_splitter: readBool("supports_splitter", false), supports_core_management: readBool("supports_core_management", false), supports_joint_closure: readBool("supports_joint_closure", false), layout_type: read("layout_type") || "summary_only", default_front_label: read("default_front_label") || "Hulu", default_rear_label: read("default_rear_label") || "Hilir", is_assignable: readBool("is_assignable", false), description: read("description"), inventory_type_code: read("inventory_type_code"), sort_order: read("sort_order") || "0", is_active: readBool("is_active", true) };
   if (resource === "topologyRelationRules") return { source_device_type_key: read("source_device_type_key"), direction: read("direction") || "front", allowed_peer_device_type_key: read("allowed_peer_device_type_key"), connection_role: read("connection_role") || "physical_fiber", route_type: read("route_type"), requires_same_pop: readBool("requires_same_pop", true), requires_same_project: readBool("requires_same_project", false), is_required_on_create: readBool("is_required_on_create", false), description: read("description"), sort_order: read("sort_order") || "0", is_active: readBool("is_active", true) };
   if (resource === "linkBudgetParameters") return { parameter_key: read("parameter_key"), parameter_label: read("parameter_label"), parameter_value: read("parameter_value"), unit: read("unit") || "dB", description: read("description"), sort_order: read("sort_order") || "0", is_active: readBool("is_active", true) };

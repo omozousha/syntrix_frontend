@@ -304,6 +304,7 @@ export default function DataManagementListPage() {
   const [createModeDialogOpen, setCreateModeDialogOpen] = useState<CreateModeDialogEntityType | null>(null);
   const [createForm, setCreateForm] = useState<Record<string, string>>({});
   const [createError, setCreateError] = useState("");
+  const [ossSyncing, setOssSyncing] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   function setFieldError(field: string, msg: string) {
     setFieldErrors((prev) => ({ ...prev, [field]: msg }));
@@ -1966,6 +1967,40 @@ export default function DataManagementListPage() {
     }
   }
 
+  async function submitOssSync() {
+    setOssSyncing(true);
+    setError("");
+    try {
+      const result = await apiFetch<{
+        created?: number;
+        updated?: number;
+        reconciled_removed?: number;
+        ports_freed?: number;
+        unresolved_regions?: string[];
+        truncated?: boolean;
+      }>("/sync/oss-customers", {
+        method: "POST",
+        token,
+        body: JSON.stringify({ apply: true }),
+      });
+      const unresolved = result.unresolved_regions?.length
+        ? t("dataList.ossSyncUnresolved", { regions: result.unresolved_regions.join(", ") })
+        : "";
+      setSuccess(
+        t("dataList.ossSyncDone", {
+          created: String(result.created ?? 0),
+          updated: String(result.updated ?? 0),
+          removed: String(result.reconciled_removed ?? 0),
+        }) + unresolved,
+      );
+      setRefreshSeed((prev) => prev + 1);
+    } catch (err) {
+      setError((err as Error).message || t("dataList.ossSyncFailed"));
+    } finally {
+      setOssSyncing(false);
+    }
+  }
+
   if (!category) {
     return (
       <ScrollArea className="h-full min-h-0 w-full">
@@ -1990,7 +2025,10 @@ export default function DataManagementListPage() {
           description={category.description}
           isRegionScoped={Boolean(effectiveRegionScopeId)}
           canCreateMaster={canCreateMaster}
+          createDisabled={category?.resource === "customers"}
           isMasterCategory={isMasterCategory}
+          onSync={category?.resource === "customers" && me.role === "admin" ? () => void submitOssSync() : undefined}
+          syncLoading={ossSyncing}
           filterVisible={isFilterVisible}
           activeFilterCount={activeFilterCount}
           onToggleFilter={toggleFilterVisibility}
