@@ -57,6 +57,14 @@ export const MASTER_DATA_FORM_CONFIG: Record<string, ResourceFormConfig> = {
         type: "text",
         placeholder: "Deskripsi region",
       },
+      {
+        key: "oss_region_aliases",
+        label: "OSS Region Aliases",
+        type: "text",
+        placeholder: "Contoh: KALIMANTAN, BALIKPAPAN",
+        helpText:
+          "Nama region di OSS API yang dipetakan ke region ini, pisahkan dengan koma. Customer OSS dari region tersebut otomatis disinkronkan setelah region dibuat.",
+      },
     ],
   },
   deviceTypes: {

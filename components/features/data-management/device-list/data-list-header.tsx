@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowLeft, ChevronDown, ChevronUp, Filter, Plus } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronUp, Filter, Plus, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useTranslate } from "@/lib/use-locale";
@@ -13,22 +13,28 @@ export function DataListHeader({
   description,
   isRegionScoped,
   canCreateMaster,
+  createDisabled = false,
   isMasterCategory,
   filterVisible,
   activeFilterCount,
   onToggleFilter,
   onCreate,
+  onSync,
+  syncLoading = false,
   children,
 }: {
   label: string;
   description?: string;
   isRegionScoped: boolean;
   canCreateMaster: boolean;
+  createDisabled?: boolean;
   isMasterCategory: boolean;
   filterVisible: boolean;
   activeFilterCount: number;
   onToggleFilter: () => void;
   onCreate: () => void;
+  onSync?: () => void;
+  syncLoading?: boolean;
   children?: ReactNode;
 }) {
   const { t } = useTranslate();
@@ -63,11 +69,26 @@ export function DataListHeader({
             ) : null}
             {filterVisible ? <ChevronUp className="size-3 text-muted-foreground" /> : <ChevronDown className="size-3 text-muted-foreground" />}
           </Button>
+          {onSync ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={onSync}
+              disabled={syncLoading}
+              className="h-8 gap-1.5 rounded-full border-border/60 text-xs font-medium transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
+            >
+              <RefreshCw className={cn("size-3.5", syncLoading && "animate-spin")} />
+              {syncLoading ? t("deviceList.header.syncing") : t("deviceList.header.syncFromOss")}
+            </Button>
+          ) : null}
           {canCreateMaster ? (
             <Button
               type="button"
               size="sm"
               onClick={onCreate}
+              disabled={createDisabled}
+              title={createDisabled ? t("addMenu.customerSyncedFromOss") : undefined}
               className="h-8 rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
             >
               <Plus className="mr-1.5 size-3.5" />

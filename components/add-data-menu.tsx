@@ -208,17 +208,19 @@ export function AddDataMenu({
 
           {canCreatePop && (
             <DropdownMenuItem
-              className="items-start gap-3 py-2"
-              onSelect={() => {
-                setOpen(false);
-                setCreateModeDialogOpen("Customer");
-              }}
+              disabled
+              aria-disabled="true"
+              className="items-start gap-3 py-2 opacity-50"
+              onSelect={(event) => event.preventDefault()}
             >
               <UserRound className="mt-0.5 size-4 text-muted-foreground" />
               <div className="space-y-0.5">
                 <p className="text-sm font-medium">{t("addMenu.customerTitle")}</p>
                 <p className="text-xs text-muted-foreground">
                   {t("addMenu.customerDesc")}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {t("addMenu.customerSyncedFromOss")}
                 </p>
               </div>
             </DropdownMenuItem>
