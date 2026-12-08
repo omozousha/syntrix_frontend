@@ -948,13 +948,15 @@ const [creatingDraftLink, setCreatingDraftLink] = useState(false);
     };
   }, [category?.resource, item, token]);
 
+  const popLookupEnabled = Boolean(category && ["devices", "customers", "pops"].includes(category.resource));
+
   useEffect(() => {
-    if (category?.resource !== "devices" || !item || !token) {
+    if (!popLookupEnabled || !token) {
       setPopOptions([]);
       return;
     }
 
-    const activeRegionId = valueOf(item.region_id);
+    const activeRegionId = valueOf(item?.region_id) || valueOf(form.region_id);
     const regionQuery = activeRegionId ? `&region_id=${encodeURIComponent(activeRegionId)}` : "";
     let cancelled = false;
 
@@ -971,7 +973,7 @@ const [creatingDraftLink, setCreatingDraftLink] = useState(false);
     return () => {
       cancelled = true;
     };
-  }, [category?.resource, item, token]);
+  }, [popLookupEnabled, item, form.region_id, token]);
   // ── Auto-fill location from POP when POP changes in edit mode ──────────
   const prevPopIdRef = useRef(form.pop_id);
 
