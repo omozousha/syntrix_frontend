@@ -34,10 +34,16 @@ type DataListFilterBarProps = {
   isSoftDeleteResource: boolean;
   archiveView: ArchiveView;
   limit: number;
+  statusFilter?: string;
+  statusOptions?: FilterOption[];
+  serviceTypeFilter?: string;
+  serviceTypeOptions?: FilterOption[];
   onSearchInputChange: (value: string) => void;
   onProvinceFilterChange: (value: string) => void;
   onDirectionFilterChange: (value: string) => void;
   onValidationStatusFilterChange: (value: string) => void;
+  onStatusFilterChange?: (value: string) => void;
+  onServiceTypeFilterChange?: (value: string) => void;
   onPopFilterChange: (value: string) => void;
   onProjectFilterChange: (value: string) => void;
   onArchiveViewChange: (value: ArchiveView) => void;
@@ -66,10 +72,16 @@ export function DataListFilterBar({
   isSoftDeleteResource,
   archiveView,
   limit,
+  statusFilter = "__all",
+  statusOptions = [],
+  serviceTypeFilter = "__all",
+  serviceTypeOptions = [],
   onSearchInputChange,
   onProvinceFilterChange,
   onDirectionFilterChange,
   onValidationStatusFilterChange,
+  onStatusFilterChange,
+  onServiceTypeFilterChange,
   onPopFilterChange,
   onProjectFilterChange,
   onArchiveViewChange,
@@ -133,6 +145,36 @@ export function DataListFilterBar({
             { value: "rejected_by_superadmin", label: t("deviceList.filter.rejectedBySuper") },
             { value: "warning", label: t("deviceList.filter.warning") },
             { value: "invalid", label: t("deviceList.filter.invalid") },
+          ]}
+        />
+      </div>
+    ),
+    categoryResource === "customers" && onStatusFilterChange && (
+      <div key="status" className={cell}>
+        <span className={label}>{t("deviceList.filter.status")}</span>
+        <Combobox
+          value={statusFilter}
+          onValueChange={onStatusFilterChange}
+          placeholder={t("deviceList.filter.statusPlaceholder")}
+          emptyText={t("deviceList.filter.noOption")}
+          options={[
+            { value: "__all", label: t("deviceList.filter.all") },
+            ...statusOptions.map((option) => ({ value: option.id, label: option.label })),
+          ]}
+        />
+      </div>
+    ),
+    categoryResource === "customers" && onServiceTypeFilterChange && (
+      <div key="service-type" className={cell}>
+        <span className={label}>{t("deviceList.filter.serviceType")}</span>
+        <Combobox
+          value={serviceTypeFilter}
+          onValueChange={onServiceTypeFilterChange}
+          placeholder={t("deviceList.filter.serviceType")}
+          emptyText={t("deviceList.filter.noOption")}
+          options={[
+            { value: "__all", label: t("deviceList.filter.all") },
+            ...serviceTypeOptions.map((option) => ({ value: option.id, label: option.label })),
           ]}
         />
       </div>

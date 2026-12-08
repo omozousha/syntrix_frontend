@@ -14,6 +14,7 @@ export function DataListHeader({
   isRegionScoped,
   canCreateMaster,
   createDisabled = false,
+  createDisabledReason,
   isMasterCategory,
   filterVisible,
   activeFilterCount,
@@ -28,6 +29,7 @@ export function DataListHeader({
   isRegionScoped: boolean;
   canCreateMaster: boolean;
   createDisabled?: boolean;
+  createDisabledReason?: string;
   isMasterCategory: boolean;
   filterVisible: boolean;
   activeFilterCount: number;
@@ -83,17 +85,24 @@ export function DataListHeader({
             </Button>
           ) : null}
           {canCreateMaster ? (
-            <Button
-              type="button"
-              size="sm"
-              onClick={onCreate}
-              disabled={createDisabled}
-              title={createDisabled ? t("addMenu.customerSyncedFromOss") : undefined}
-              className="h-8 rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
-            >
-              <Plus className="mr-1.5 size-3.5" />
-              {t("deviceList.header.add", { label })}
-            </Button>
+            <div className="flex flex-col items-end gap-1">
+              <Button
+                type="button"
+                size="sm"
+                onClick={onCreate}
+                disabled={createDisabled}
+                aria-describedby={createDisabled && createDisabledReason ? "create-disabled-reason" : undefined}
+                className="h-8 rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
+              >
+                <Plus className="mr-1.5 size-3.5" />
+                {t("deviceList.header.add", { label })}
+              </Button>
+              {createDisabled && createDisabledReason ? (
+                <p id="create-disabled-reason" className="max-w-56 text-right text-xs text-muted-foreground">
+                  {createDisabledReason}
+                </p>
+              ) : null}
+            </div>
           ) : null}
           <Button
             asChild

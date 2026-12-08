@@ -133,6 +133,8 @@ export function buildCategoryApiPath(
     projectId?: string;
     ids?: string[];
     validationStatus?: string;
+    status?: string;
+    serviceType?: string;
   },
 ) {
   const query = new URLSearchParams();
@@ -146,6 +148,8 @@ export function buildCategoryApiPath(
   if (category.deviceTypeKey) query.set("device_type_key", category.deviceTypeKey);
   if (options?.ids?.length) query.set("ids", options.ids.join(","));
   if (options?.validationStatus && options.validationStatus !== "__all") query.set("validation_status", options.validationStatus);
+  if (options?.status && options.status !== "__all") query.set("status", options.status);
+  if (options?.serviceType && options.serviceType !== "__all") query.set("service_type", options.serviceType);
 
   return `/${category.resource}?${query.toString()}`;
 }

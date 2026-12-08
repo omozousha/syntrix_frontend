@@ -75,6 +75,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useTranslate, type TFn } from "@/lib/use-locale";
+import type { MessageKey } from "@/lib/locales";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Sheet,
@@ -259,6 +260,8 @@ export default function DataManagementListPage() {
   const [provinceFilter, setProvinceFilter] = useState(searchParams.get("province_id") || "__all");
   const [directionFilter, setDirectionFilter] = useState("__all");
   const [validationStatusFilter, setValidationStatusFilter] = useState(searchParams.get("validation_status") || "__all");
+  const [statusFilter, setStatusFilter] = useState(searchParams.get("status") || "__all");
+  const [serviceTypeFilter, setServiceTypeFilter] = useState(searchParams.get("service_type") || "__all");
   const [popFilterOptions, setPopFilterOptions] = useState<PopFilterOption[]>([]);
   const [popFilterLoading, setPopFilterLoading] = useState(true);
   const [projectFilterOptions, setProjectFilterOptions] = useState<ProjectFilterOption[]>([]);
@@ -271,6 +274,7 @@ export default function DataManagementListPage() {
   const [refreshSeed, setRefreshSeed] = useState(0);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [isSelectingAllDataset, setIsSelectingAllDataset] = useState(false);
+  const [serviceTypeOptions, setServiceTypeOptions] = useState<{ id: string; label: string }[]>([]);
   const [isFilterVisible, setIsFilterVisible] = useState<boolean>(() => {
     if (typeof window === "undefined") return false;
     try {
@@ -381,7 +385,6 @@ export default function DataManagementListPage() {
   const isDeviceCategory = category?.resource === "devices";
   const renameConfig = getRenameConfig(category?.resource || "");
   const createDefaults = useMemo(() => getCreateDefaults(category?.resource || ""), [category?.resource]);
-  const [activeTab, setActiveTab] = useState<"list" | "quality">("list");
 
   // Device Summary Hook (ODP, ODC, OTB, OLT, Cable, etc.)
   const { data: odpSummary, loading: odpSummaryLoading, error: odpSummaryError } = useOdpSummary({
@@ -446,6 +449,8 @@ export default function DataManagementListPage() {
     if (supportsPopFilter && popQueryParam !== "__all") count++;
     if (supportsProjectFilter && projectQueryParam !== "__all") count++;
     if (validationStatusFilter !== "__all") count++;
+    if (statusFilter !== "__all") count++;
+    if (serviceTypeFilter !== "__all") count++;
     if (category?.resource === "cities" && provinceFilter !== "__all") count++;
     if (category?.resource === "topologyRelationRules" && directionFilter !== "__all") count++;
     if (isSoftDeleteResource && archiveView !== "active") count++;
@@ -458,6 +463,8 @@ export default function DataManagementListPage() {
     supportsProjectFilter,
     projectQueryParam,
     validationStatusFilter,
+    statusFilter,
+    serviceTypeFilter,
     category?.resource,
     provinceFilter,
     directionFilter,
@@ -502,6 +509,8 @@ export default function DataManagementListPage() {
     setProvinceFilter("__all");
     setDirectionFilter("__all");
     setValidationStatusFilter("__all");
+    setStatusFilter("__all");
+    setServiceTypeFilter("__all");
     setArchiveView("active");
     setSelectedIds(new Set());
     setPage(1);
@@ -512,6 +521,8 @@ export default function DataManagementListPage() {
     nextParams.delete("province_id");
     nextParams.delete("ids");
     nextParams.delete("validation_status");
+    nextParams.delete("status");
+    nextParams.delete("service_type");
     const nextQuery = nextParams.toString();
     if (nextQuery === queryString) return;
     router.replace(`/data-management/list/${slug}${nextQuery ? `?${nextQuery}` : ""}`, { scroll: false });
@@ -615,6 +626,8 @@ export default function DataManagementListPage() {
           projectId: supportsProjectFilter && projectQueryParam !== "__all" ? projectQueryParam : undefined,
           ids: search ? undefined : idsFilter,
           validationStatus: validationStatusFilter,
+          status: statusFilter,
+          serviceType: serviceTypeFilter,
         });
         let path =
           activeCategory.resource === "cities" && provinceFilter !== "__all"
@@ -649,7 +662,7 @@ export default function DataManagementListPage() {
     return () => {
       cancelled = true;
     };
-  }, [category, token, page, limit, search, effectiveRegionScopeId, provinceFilter, refreshSeed, archiveView, isSoftDeleteResource, supportsPopFilter, popQueryParam, supportsProjectFilter, projectQueryParam, idsFilter, validationStatusFilter]);
+  }, [category, token, page, limit, search, effectiveRegionScopeId, provinceFilter, refreshSeed, archiveView, isSoftDeleteResource, supportsPopFilter, popQueryParam, supportsProjectFilter, projectQueryParam, idsFilter, validationStatusFilter, statusFilter, serviceTypeFilter, directionFilter, t]);
 
   const popCustomerTotal = useMemo(() => {
     if (category?.resource !== "pops") return undefined;
@@ -761,6 +774,31 @@ export default function DataManagementListPage() {
       applyProjectFilter("__all");
     }
   }, [applyProjectFilter, effectiveRegionScopeId, supportsProjectFilter, supportsPopFilter, projectQueryParam, projectFilterLoading, projectFilterOptions, popQueryParam]);
+
+  useEffect(() => {
+    if (category?.resource !== "customers") {
+      setServiceTypeOptions([]);
+      return;
+    }
+    let cancelled = false;
+    async function loadServiceTypeOptions() {
+      try {
+        const result = await apiFetch<PaginatedResponse<GenericItem>>("/serviceTypes?page=1&limit=200", { token });
+        if (cancelled) return;
+        setServiceTypeOptions(
+          (result.data || [])
+            .map((item) => ({ id: String(item.service_type_name || item.id), label: String(item.service_type_name || item.id) }))
+            .sort((a, b) => a.label.localeCompare(b.label, "id")),
+        );
+      } catch {
+        if (!cancelled) setServiceTypeOptions([]);
+      }
+    }
+    void loadServiceTypeOptions();
+    return () => {
+      cancelled = true;
+    };
+  }, [category?.resource, token]);
 
   useEffect(() => {
     if (!createOpen) return;
@@ -915,10 +953,14 @@ export default function DataManagementListPage() {
     };
   }, [category, token]);
 
-  // Reset selection only when filter criteria change (preserve selection across pagination)
-  useEffect(() => {
+  // Reset selection only when filter criteria change (preserve selection across pagination).
+  // Adjusted during render, not in an effect, so the stale selection never paints.
+  const selectionFilterKey = [slug, search, provinceFilter, directionFilter, validationStatusFilter, statusFilter, serviceTypeFilter, popQueryParam, projectQueryParam, archiveView].join("|");
+  const [lastSelectionFilterKey, setLastSelectionFilterKey] = useState(selectionFilterKey);
+  if (selectionFilterKey !== lastSelectionFilterKey) {
+    setLastSelectionFilterKey(selectionFilterKey);
     setSelectedIds(new Set());
-  }, [slug, search, provinceFilter, directionFilter, validationStatusFilter, popQueryParam, projectQueryParam, archiveView]);
+  }
 
   const allCurrentRowsSelected = rows.length > 0 && rows.every((row) => selectedIds.has(row.id));
   const someCurrentRowsSelected = rows.some((row) => selectedIds.has(row.id));
@@ -1009,7 +1051,7 @@ export default function DataManagementListPage() {
 
   const selectAllHeader = useMemo(
     () => (
-      <div className="flex items-center gap-1 justify-center" onClick={(event) => event.stopPropagation()}>
+      <div className="flex items-center gap-1 justify-center" onClick={(event) => event.stopPropagation()} role="presentation">
         <input
           type="checkbox"
           checked={allDatasetSelected || allCurrentRowsSelected}
@@ -1035,7 +1077,7 @@ export default function DataManagementListPage() {
             <DropdownMenuTrigger asChild>
               <button
                 type="button"
-                className="size-4 inline-flex items-center justify-center rounded hover:bg-muted/80 text-muted-foreground hover:text-foreground outline-none transition-colors"
+                className="size-4 inline-flex items-center justify-center rounded hover:bg-muted/80 text-muted-foreground hover:text-foreground outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50"
                 title={t("deviceList.bulk.selectAll")}
               >
                 <ChevronDown className="size-3" />
@@ -1053,9 +1095,10 @@ export default function DataManagementListPage() {
               <DropdownMenuItem
                 onClick={() => void handleSelectAllDataset()}
                 disabled={isSelectingAllDataset || allDatasetSelected}
+                aria-busy={isSelectingAllDataset}
               >
                 {isSelectingAllDataset ? (
-                  <Loader2 className="mr-2 size-3.5 animate-spin" />
+                  <Loader2 className="mr-2 size-3.5 animate-spin" aria-hidden="true" />
                 ) : (
                   <Sparkles className="mr-2 size-3.5 text-primary" />
                 )}
@@ -1117,7 +1160,7 @@ export default function DataManagementListPage() {
         return [selectAllHeader, "Device ID", "Name", "Type", "POP", "Status", "Validation", "Updated"];
       }
       if (category.resource === "poles") return [selectAllHeader, "Pole ID", "Pole Number", "Region", "POP", "Status", "Updated"];
-      if (category.resource === "customers") return [selectAllHeader, "CID", "Name", "Service", "POP", "Status", "Updated"];
+      if (category.resource === "customers") return [selectAllHeader, t("deviceList.col.cid"), t("deviceList.col.name"), t("deviceList.col.service"), t("deviceList.col.pop"), t("deviceList.col.status"), t("deviceList.col.updated")];
       if (category.resource === "routes") return [selectAllHeader, "Route ID", "Route Name", "Region", "POP", "Status", "Updated"];
       if (category.resource === "regions") return [selectAllHeader, "Region ID", "Inventory Code", "Region Name", "Color", "Updated"];
       if (category.resource === "deviceTypes") return [selectAllHeader, "Icon", "Type Key", "Type Name", "Group", "Topology Role", "Layout", "Assignable", "Status", "Updated"];
@@ -1144,14 +1187,14 @@ export default function DataManagementListPage() {
     const vis: Record<string, boolean> = {};
     h.forEach((_, index) => { vis[`col_${index}`] = index !== 0; });
     return [h, h.length ? vis : undefined] as const;
-  }, [category, selectAllHeader]);
+  }, [category, selectAllHeader, t]);
 
   const tableRows = useMemo(() => {
     if (!category) return [];
     return rows.map((item) => {
       const display = buildDeviceListDisplay(item, listDisplayLookups);
       const selectCell = (
-        <div className="flex items-center justify-center" onClick={(event) => event.stopPropagation()}>
+        <div className="flex items-center justify-center" onClick={(event) => event.stopPropagation()} role="presentation">
           <input
             type="checkbox"
             checked={selectedIds.has(item.id)}
@@ -1183,7 +1226,7 @@ export default function DataManagementListPage() {
               key={`pop-cust-${item.id}`}
               href={customerListHref}
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1 rounded-full border border-border/50 bg-muted/30 px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-foreground hover:border-primary/60 hover:bg-primary/10 transition-colors"
+              className="inline-flex items-center gap-1 rounded-full border border-border/50 bg-muted/30 px-2 py-0.5 font-mono text-xs font-semibold tabular-nums text-foreground hover:border-primary/60 hover:bg-primary/10 transition-colors"
             >
               <Users className="size-3 text-muted-foreground" />
               {customerCount.toLocaleString("id-ID")}
@@ -1244,11 +1287,16 @@ export default function DataManagementListPage() {
       if (category.resource === "customers") {
         return [
           selectCell,
-          pick(item, ["customer_number"]),
-          pick(item, ["customer_name", "name"]),
+          <span key={`cid-${item.id}`} className="font-mono tabular-nums">{pick(item, ["customer_number"])}</span>,
+          <div key={`cust-${item.id}`} className="min-w-0">
+            <p className="truncate font-medium">{pick(item, ["customer_name", "name"])}</p>
+            <p className="truncate text-xs text-muted-foreground">
+              {[pick(item, ["address"]), pick(item, ["contact_phone"])].filter((value) => value !== "-").join(" · ") || "-"}
+            </p>
+          </div>,
           pick(item, ["service_type"]),
           display.pop,
-          pick(item, ["status"]),
+          <CustomerStatusBadge key={`status-${item.id}`} status={pick(item, ["status"])} />,
           formatDateTime(pick(item, ["updated_at", "created_at"])),
         ];
       }
@@ -1265,7 +1313,7 @@ export default function DataManagementListPage() {
       }
       if (category.resource === "regions") {
         const colorText = pick(item, ["region_color"]);
-        const colorHex = normalizeHexColor(colorText) || "#E2E8F0";
+        const colorHex = normalizeHexColor(colorText) || "var(--muted)";
         return [
           selectCell,
           pick(item, ["region_id"]),
@@ -1703,11 +1751,12 @@ export default function DataManagementListPage() {
     const qrLabelSetting = await loadQrLabelSettings(token).catch(() => null);
     const variant = (qrLabelSetting?.customer_patch_cord_style === "qr" ? "qr" : "plain") as "plain" | "qr";
 
-    const patchCordItems: PatchCordLabelPayload[] = await Promise.all(
+    const patchCordItems = await Promise.all(
       rows.map(async (row) => {
         const customerId = row.id;
-        // Prioritize customer_number (CID), fallback to customer_code only if absent
-        const rawCid = pick(row, ["customer_number", "customer_code"]) || "CSC-XXXX";
+        // Never print a placeholder CID on a physical label; skip rows without one.
+        const rawCid = pick(row, ["customer_number", "customer_code"]);
+        if (rawCid === "-") return null;
         const cleanCid = rawCid.replace(/^CID:\s*/i, "").trim().toUpperCase();
         const popId = pick(row, ["pop_id"]);
         const regionId = pick(row, ["region_id"]);
@@ -1741,11 +1790,20 @@ export default function DataManagementListPage() {
       })
     );
 
+    const printableItems = patchCordItems.filter((item) => item !== null) as PatchCordLabelPayload[];
+    if (!printableItems.length) {
+      setError(t("dataList.customerLabelNoCid"));
+      return 0;
+    }
+    if (printableItems.length < patchCordItems.length) {
+      setSuccess(t("dataList.customerLabelSkipped", { count: patchCordItems.length - printableItems.length }));
+    }
+
     const { jsPDF } = await import("jspdf");
     const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-    await drawPatchCordLabelPdf(doc, patchCordItems);
+    await drawPatchCordLabelPdf(doc, printableItems);
     doc.save(`customer-patch-cord-labels-${new Date().toISOString().slice(0, 10)}.pdf`);
-    return patchCordItems.length;
+    return printableItems.length;
   }
 
   async function handleDownloadCustomerLabelSingle(row: GenericItem) {
@@ -1753,8 +1811,12 @@ export default function DataManagementListPage() {
       const qrLabelSetting = await loadQrLabelSettings(token).catch(() => null);
       const variant = (qrLabelSetting?.customer_patch_cord_style === "qr" ? "qr" : "plain") as "plain" | "qr";
       const customerId = row.id;
-      // Prioritize customer_number (CID), fallback to customer_code only if absent
-      const rawCid = pick(row, ["customer_number", "customer_code"]) || "CSC-XXXX";
+      // Never print a placeholder CID on a physical label.
+      const rawCid = pick(row, ["customer_number", "customer_code"]);
+      if (rawCid === "-") {
+        setError(t("dataList.customerLabelNoCid"));
+        return;
+      }
       const cleanCid = rawCid.replace(/^CID:\s*/i, "").trim().toUpperCase();
       const popId = pick(row, ["pop_id"]);
       const regionId = pick(row, ["region_id"]);
@@ -2027,7 +2089,8 @@ export default function DataManagementListPage() {
           canCreateMaster={canCreateMaster}
           createDisabled={category?.resource === "customers"}
           isMasterCategory={isMasterCategory}
-          onSync={category?.resource === "customers" && me.role === "admin" ? () => void submitOssSync() : undefined}
+          onSync={category?.resource === "customers" && (me.role === "admin" || me.role === "user_all_region") ? () => void submitOssSync() : undefined}
+          createDisabledReason={category?.resource === "customers" ? t("addMenu.customerSyncedFromOss") : undefined}
           syncLoading={ossSyncing}
           filterVisible={isFilterVisible}
           activeFilterCount={activeFilterCount}
@@ -2068,6 +2131,16 @@ export default function DataManagementListPage() {
             isSoftDeleteResource={isSoftDeleteResource}
             archiveView={archiveView}
             limit={limit}
+            statusFilter={statusFilter}
+            statusOptions={[
+              { id: "active", label: t("common.status.active") },
+              { id: "prospect", label: t("common.status.prospect") },
+              { id: "freeze", label: t("common.status.freeze") },
+              { id: "inactive", label: t("common.status.inactive") },
+              { id: "terminated", label: t("common.status.terminated") },
+            ]}
+            serviceTypeFilter={serviceTypeFilter}
+            serviceTypeOptions={serviceTypeOptions}
             onSearchInputChange={setSearchInput}
             onProvinceFilterChange={(value) => {
               setProvinceFilter(value);
@@ -2083,6 +2156,14 @@ export default function DataManagementListPage() {
             }}
             onValidationStatusFilterChange={(value) => {
               setValidationStatusFilter(value);
+              setPage(1);
+            }}
+            onStatusFilterChange={(value) => {
+              setStatusFilter(value);
+              setPage(1);
+            }}
+            onServiceTypeFilterChange={(value) => {
+              setServiceTypeFilter(value);
               setPage(1);
             }}
             onPopFilterChange={applyPopFilter}
@@ -2259,18 +2340,31 @@ export default function DataManagementListPage() {
                 onAction={() => setRefreshSeed((prev) => prev + 1)}
               />
             ) : rows.length === 0 ? (
-              <DataEmptyState
-                title={t("dataList.emptyTitle")}
-                description={
-                supportsPopFilter && popQueryParam !== "__all" && selectedPopLabel
-                  ? t("dataList.emptyPop", { label: category.label, pop: selectedPopLabel })
-                  : supportsProjectFilter && projectQueryParam !== "__all" && selectedProjectLabel
-                    ? t("dataList.emptyProject", { label: category.label, project: selectedProjectLabel })
-                  : t("dataList.emptyFilter")
-                }
-                actionLabel={t("dataList.resetFilter")}
-                onAction={resetListFilters}
-              />
+              activeFilterCount > 0 ? (
+                <DataEmptyState
+                  title={t("dataList.emptyTitle")}
+                  description={
+                    supportsPopFilter && popQueryParam !== "__all" && selectedPopLabel
+                      ? t("dataList.emptyPop", { label: category.label, pop: selectedPopLabel })
+                      : supportsProjectFilter && projectQueryParam !== "__all" && selectedProjectLabel
+                        ? t("dataList.emptyProject", { label: category.label, project: selectedProjectLabel })
+                        : t("dataList.emptyFilter")
+                  }
+                  actionLabel={t("dataList.resetFilter")}
+                  onAction={resetListFilters}
+                />
+              ) : (
+                <DataEmptyState
+                  title={t("dataList.emptyTitle")}
+                  description={
+                    category.resource === "customers"
+                      ? t("dataList.emptyCustomer")
+                      : t("dataList.emptyNoRecords", { label: category.label })
+                  }
+                  actionLabel={t("dataList.reload")}
+                  onAction={() => setRefreshSeed((prev) => prev + 1)}
+                />
+              )
             ) : (
               <>
                 <DataMobileList
@@ -2563,6 +2657,33 @@ function slugToEntityType(slug: string): CreateModeDialogEntityType | null {
   if (s === "pop") return "POP";
   if (s === "customer") return "Customer";
   return null;
+}
+
+function CustomerStatusBadge({ status }: { status: string }) {
+  const { t } = useTranslate();
+  const normalized = status.trim().toLowerCase();
+  const labelKey: Record<string, MessageKey> = {
+    prospect: "common.status.prospect",
+    active: "common.status.active",
+    freeze: "common.status.freeze",
+    inactive: "common.status.inactive",
+    terminated: "common.status.terminated",
+  };
+  const toneClass =
+    normalized === "active"
+      ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+      : normalized === "prospect"
+        ? "border-sky-500/30 bg-sky-500/10 text-sky-600 dark:text-sky-400"
+        : normalized === "freeze"
+          ? "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400"
+          : normalized === "terminated"
+            ? "border-destructive/30 bg-destructive/10 text-destructive"
+            : "text-muted-foreground";
+  return (
+    <Badge variant="outline" className={`text-xs font-medium ${toneClass}`}>
+      {labelKey[normalized] ? t(labelKey[normalized]) : status || "-"}
+    </Badge>
+  );
 }
 
 function withArchivedLabel(item: Record<string, unknown>, text: string) {
