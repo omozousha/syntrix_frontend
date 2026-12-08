@@ -281,6 +281,13 @@ export default function DataManagementDetailPage() {
     () => Array.from(relationReferenceMaps.projects.values()) as ProjectLookupOption[],
     [relationReferenceMaps.projects],
   );
+  const serviceTypeOptions = useMemo(
+    () =>
+      Array.from(relationReferenceMaps.serviceTypes.values())
+        .map((row) => ({ id: valueOf(row.id), name: valueOf(row.service_type_name) }))
+        .filter((option) => option.id && option.name),
+    [relationReferenceMaps.serviceTypes],
+  );
   const manufacturerOptions = useMemo(
     () => Array.from(relationReferenceMaps.manufacturers.values()) as Array<{ id: string; manufacturer_name: string; manufacturer_code?: string | null }>,
     [relationReferenceMaps.manufacturers],
@@ -2858,6 +2865,7 @@ if (!category) {
                         editing={isEditing}
                         popOptions={popOptions}
                         projectOptions={projectOptions}
+                        serviceTypeOptions={serviceTypeOptions}
                         relationLabels={relationLabels}
                         relationLoading={relationLabelsLoading}
                       />

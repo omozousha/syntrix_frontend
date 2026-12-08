@@ -13,7 +13,8 @@ import type {
 
 export const POP_STATUS_OPTIONS = ["planning", "active", "inactive", "maintenance"];
 export const VALIDATION_STATUS_OPTIONS = ["unvalidated", "valid", "warning", "invalid"];
-export const CUSTOMER_STATUS_OPTIONS = ["active", "suspended", "terminated", "draft"];
+// Mirrors public.customers.status CHECK constraint.
+export const CUSTOMER_STATUS_OPTIONS = ["prospect", "active", "suspend", "inactive", "terminated"];
 
 export function valueOf(value: unknown, fallback = "") {
   if (value == null) return fallback;

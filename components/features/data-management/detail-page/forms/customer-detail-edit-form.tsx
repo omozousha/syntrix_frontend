@@ -3,7 +3,6 @@ import { Label } from "@/components/ui/label";
 import { Combobox } from "@/components/ui/combobox";
 import { DisplayField, Field, SelectField } from "../fields";
 import type { EditableForm, PopLookupOption, ProjectLookupOption, RelationLabels } from "../types";
-import { CUSTOMER_STATUS_OPTIONS } from "../helpers";
 import { useTranslate } from "@/lib/use-locale";
 
 export function CustomerDetailEditForm({
@@ -12,6 +11,7 @@ export function CustomerDetailEditForm({
   editing,
   popOptions,
   projectOptions,
+  serviceTypeOptions,
   relationLabels,
   relationLoading = false,
 }: {
@@ -20,6 +20,7 @@ export function CustomerDetailEditForm({
   editing: boolean;
   popOptions: PopLookupOption[];
   projectOptions: ProjectLookupOption[];
+  serviceTypeOptions: Array<{ id: string; name: string }>;
   relationLabels: RelationLabels;
   relationLoading?: boolean;
 }) {
@@ -45,21 +46,38 @@ export function CustomerDetailEditForm({
             disabled={!editing}
             compact
           />
-          <SelectField
-            label={t("detailPage.customer.status")}
-            value={form.status || "active"}
-            options={CUSTOMER_STATUS_OPTIONS}
-            onValueChange={(v) => onChange((p) => ({ ...p, status: v }))}
-            disabled={!editing}
-            compact
-          />
-          <Field
-            label={t("detailPage.customer.serviceType")}
-            value={form.service_type || ""}
-            onChange={(v) => onChange((p) => ({ ...p, service_type: v }))}
-            disabled={!editing}
-            compact
-          />
+          <div className="space-y-1">
+            <Label>{t("detailPage.customer.status")}</Label>
+            <Combobox
+              value={form.status || "active"}
+              onValueChange={(v) => onChange((p) => ({ ...p, status: v }))}
+              options={[
+                { value: "prospect", label: t("common.status.prospect") },
+                { value: "active", label: t("common.status.active") },
+                { value: "suspend", label: t("common.status.suspend") },
+                { value: "inactive", label: t("common.status.inactive") },
+                { value: "terminated", label: t("common.status.terminated") },
+              ]}
+              disabled={!editing}
+              triggerClassName="h-8 text-xs"
+            />
+          </div>
+          <div className="space-y-1">
+            <Label>{t("detailPage.customer.serviceType")}</Label>
+            <Combobox
+              value={form.service_type_id || ""}
+              onValueChange={(v) => {
+                const selected = serviceTypeOptions.find((option) => option.id === v);
+                onChange((p) => ({ ...p, service_type_id: v, service_type: selected?.name || "" }));
+              }}
+              options={[
+                { value: "", label: t("common.none") },
+                ...serviceTypeOptions.map((option) => ({ value: option.id, label: option.name })),
+              ]}
+              disabled={!editing}
+              triggerClassName="h-8 text-xs"
+            />
+          </div>
           {editing ? (
             <div className="space-y-1">
               <Label>{t("detailPage.customer.popGateway")}</Label>
