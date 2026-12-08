@@ -2089,7 +2089,7 @@ export default function DataManagementListPage() {
           canCreateMaster={canCreateMaster}
           createDisabled={category?.resource === "customers"}
           isMasterCategory={isMasterCategory}
-          onSync={category?.resource === "customers" && (me.role === "admin" || me.role === "user_all_region") ? () => void submitOssSync() : undefined}
+          onSync={category?.resource === "customers" && me.role === "admin" ? () => void submitOssSync() : undefined}
           createDisabledReason={category?.resource === "customers" ? t("addMenu.customerSyncedFromOss") : undefined}
           syncLoading={ossSyncing}
           filterVisible={isFilterVisible}
