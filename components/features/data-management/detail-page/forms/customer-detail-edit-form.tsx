@@ -54,7 +54,7 @@ export function CustomerDetailEditForm({
               options={[
                 { value: "prospect", label: t("common.status.prospect") },
                 { value: "active", label: t("common.status.active") },
-                { value: "suspend", label: t("common.status.suspend") },
+                { value: "freeze", label: t("common.status.freeze") },
                 { value: "inactive", label: t("common.status.inactive") },
                 { value: "terminated", label: t("common.status.terminated") },
               ]}

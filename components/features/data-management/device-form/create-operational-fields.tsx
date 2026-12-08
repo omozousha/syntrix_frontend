@@ -29,7 +29,7 @@ export type CreateOperationalValues = {
 const POP_STATUS_OPTIONS = ["planning", "active", "inactive", "maintenance"];
 
 const PROJECT_STATUS_OPTIONS = ["planning", "running", "done", "hold", "cancelled"];
-const CUSTOMER_STATUS_OPTIONS = ["prospect", "active", "suspend", "inactive", "terminated"];
+const CUSTOMER_STATUS_OPTIONS = ["prospect", "active", "freeze", "inactive", "terminated"];
 const DEVICE_STATUS_OPTIONS = ["draft", "installed", "active", "inactive", "maintenance", "retired"];
 const VALIDATION_STATUS_OPTIONS = ["unvalidated", "valid", "warning", "invalid"];
 

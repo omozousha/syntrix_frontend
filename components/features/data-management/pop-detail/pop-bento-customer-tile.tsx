@@ -25,7 +25,7 @@ const STATUS_LABEL_KEY: Record<string, MessageKey> = {
   active: "common.status.active",
   inactive: "common.status.inactive",
   terminated: "common.status.terminated",
-  suspended: "common.status.suspended",
+  freeze: "common.status.freeze",
   prospect: "common.status.prospect",
 };
 
@@ -33,7 +33,7 @@ const STATUS_TONE_MAP: Record<string, string> = {
   active: "text-emerald-600 dark:text-emerald-400",
   inactive: "text-muted-foreground",
   terminated: "text-rose-600 dark:text-rose-400",
-  suspended: "text-amber-600 dark:text-amber-400",
+  freeze: "text-amber-600 dark:text-amber-400",
   prospect: "text-sky-600 dark:text-sky-400",
 };
 
