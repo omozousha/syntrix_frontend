@@ -39,6 +39,7 @@ import { DataListHeader } from "@/components/features/data-management/device-lis
 import { OdpCreateModeDialog } from "@/components/features/data-management/device-list/odp-create-mode-dialog";
 import { CreateModeDialog, type CreateModeDialogEntityType } from "@/components/features/data-management/device-list/create-mode-dialog";
 import { DataListKpiStrip } from "@/components/features/data-management/device-list/data-list-kpi-strip";
+import { CUSTOMER_STATUSES, CustomerListSummaryStrip, type CustomerStatusCounts } from "@/components/features/data-management/device-list/customer-list-summary-strip";
 import { DataMobileList } from "@/components/features/data-management/device-list/data-mobile-list";
 import { DataTableView } from "@/components/features/data-management/device-list/data-table-view";
 import { OdpListSummaryStrip } from "@/components/features/data-management/device-list/odp-list-summary-strip";
@@ -275,6 +276,8 @@ export default function DataManagementListPage() {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [isSelectingAllDataset, setIsSelectingAllDataset] = useState(false);
   const [serviceTypeOptions, setServiceTypeOptions] = useState<{ id: string; label: string }[]>([]);
+  const [customerStatusCounts, setCustomerStatusCounts] = useState<CustomerStatusCounts | null>(null);
+  const [customerStatusLoading, setCustomerStatusLoading] = useState(false);
   const [isFilterVisible, setIsFilterVisible] = useState<boolean>(() => {
     if (typeof window === "undefined") return false;
     try {
@@ -799,6 +802,38 @@ export default function DataManagementListPage() {
       cancelled = true;
     };
   }, [category?.resource, token]);
+
+  useEffect(() => {
+    if (category?.resource !== "customers") {
+      setCustomerStatusCounts(null);
+      return;
+    }
+    let cancelled = false;
+    async function loadCustomerStatusCounts() {
+      setCustomerStatusLoading(true);
+      const regionSuffix = effectiveRegionScopeId ? `&region_id=${encodeURIComponent(effectiveRegionScopeId)}` : "";
+      try {
+        const entries = await Promise.all(
+          CUSTOMER_STATUSES.map(async (status) => {
+            const result = await apiFetch<PaginatedResponse<GenericItem>>(
+              `/customers?page=1&limit=1&status=${status}${regionSuffix}`,
+              { token },
+            );
+            return [status, result.meta?.total ?? result.data?.length ?? 0] as const;
+          }),
+        );
+        if (!cancelled) setCustomerStatusCounts(Object.fromEntries(entries));
+      } catch {
+        if (!cancelled) setCustomerStatusCounts(null);
+      } finally {
+        if (!cancelled) setCustomerStatusLoading(false);
+      }
+    }
+    void loadCustomerStatusCounts();
+    return () => {
+      cancelled = true;
+    };
+  }, [category?.resource, effectiveRegionScopeId, refreshSeed, token]);
 
   useEffect(() => {
     if (!createOpen) return;
@@ -2197,6 +2232,8 @@ export default function DataManagementListPage() {
             customerCount={popCustomerTotal}
             loading={loading}
           />
+        ) : category?.resource === "customers" ? (
+          <CustomerListSummaryStrip counts={customerStatusCounts} loading={customerStatusLoading} />
         ) : (
           <DataListKpiStrip
             total={total}
