@@ -13,9 +13,9 @@ type DeviceDetailHeaderProps = {
 export function DeviceDetailHeader({ categoryLabel, backHref, actions }: DeviceDetailHeaderProps) {
   const { t } = useTranslate();
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <h1 className="text-lg font-semibold tracking-tight">{t("deviceDetail.title", { category: categoryLabel })}</h1>
-      <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <h1 className="min-w-0 truncate text-lg font-semibold tracking-tight">{t("deviceDetail.title", { category: categoryLabel })}</h1>
+      <div className="flex flex-wrap items-center gap-2">
         {actions}
         <Button asChild variant="outline">
           <Link href={backHref}>

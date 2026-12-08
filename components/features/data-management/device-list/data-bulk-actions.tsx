@@ -73,7 +73,7 @@ export function DataBulkActions({
           </div>
 
           {/* Quick select buttons */}
-          <div className="flex items-center gap-1.5 pl-1.5 border-l border-border/60">
+          <div className="flex items-center gap-1.5 border-l border-border/60 pl-1.5">
             {onSelectCurrentPage && currentPageCount > 0 ? (
               <Button
                 type="button"
@@ -82,7 +82,7 @@ export function DataBulkActions({
                 onClick={onSelectCurrentPage}
                 disabled={actionLoading || isSelectingAllDataset}
                 title={allCurrentPageSelected ? t("deviceList.bulk.clearPage") : t("deviceList.bulk.selectAllPage", { count: String(currentPageCount) })}
-                className="h-6 rounded-full px-2 text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
+                className="h-6 shrink-0 rounded-full px-2 text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
               >
                 <CheckSquare className="mr-1 size-3" />
                 {allCurrentPageSelected
@@ -99,7 +99,7 @@ export function DataBulkActions({
                 onClick={onSelectAllDataset}
                 disabled={actionLoading || isSelectingAllDataset || allDatasetSelected}
                 title={allDatasetSelected ? t("deviceList.bulk.allDataSelected", { count: String(totalCount) }) : t("deviceList.bulk.selectAllData", { count: String(totalCount) })}
-                className="h-6 rounded-full px-2 text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
+                className="h-6 shrink-0 rounded-full px-2 text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
               >
                 {isSelectingAllDataset ? (
                   <span role="status" className="inline-flex items-center">
@@ -120,7 +120,7 @@ export function DataBulkActions({
         </div>
 
         {/* Right: Actions */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex w-full items-center gap-2 overflow-x-auto pb-0.5 sm:w-auto sm:flex-wrap sm:overflow-visible sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {onFilterBySelection && selectedCount > 0 ? (
             <Button
               type="button"
@@ -128,7 +128,7 @@ export function DataBulkActions({
               size="sm"
               onClick={onFilterBySelection}
               disabled={actionLoading}
-              className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
+              className="shrink-0 rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
             >
               <Filter className="mr-1.5 size-3.5" />
               {t("deviceList.bulk.addToFilter")}
@@ -141,7 +141,7 @@ export function DataBulkActions({
               size="sm"
               onClick={onDownloadQr}
               disabled={selectedDownloadCount === 0 || downloadingQr || actionLoading}
-              className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
+              className="shrink-0 rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
             >
               <Download className="mr-1.5 size-3.5" />
               {downloadingQr ? t("deviceList.bulk.qrDownloading") : t("deviceList.bulk.downloadQr")}
@@ -156,7 +156,7 @@ export function DataBulkActions({
                   size="sm"
                   onClick={onRestore}
                   disabled={actionLoading}
-                  className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
+                  className="shrink-0 rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                 >
                   <RotateCcw className="mr-1.5 size-3.5" />
                   {t("deviceList.bulk.restore")}
@@ -170,7 +170,7 @@ export function DataBulkActions({
                     size="sm"
                     onClick={onActivate}
                     disabled={actionLoading}
-                    className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
+                    className="shrink-0 rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                   >
                     {t("deviceList.bulk.activate")}
                   </Button>
@@ -180,7 +180,7 @@ export function DataBulkActions({
                     size="sm"
                     onClick={onDeactivate}
                     disabled={actionLoading}
-                    className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
+                    className="shrink-0 rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                   >
                     {t("deviceList.bulk.deactivate")}
                   </Button>
@@ -192,7 +192,7 @@ export function DataBulkActions({
                 size="sm"
                 onClick={onDelete}
                 disabled={actionLoading}
-                className="rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
+                className="shrink-0 rounded-full text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
               >
                 <Trash2 className="mr-1.5 size-3.5" />
                 {isSoftDeleteResource ? t("deviceList.bulk.archive") : t("deviceList.bulk.delete")}
@@ -205,7 +205,7 @@ export function DataBulkActions({
             size="sm"
             onClick={onClearSelection}
             disabled={selectedCount === 0 || actionLoading}
-            className="rounded-full border border-border/60 text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
+            className="shrink-0 rounded-full border border-border/60 text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
           >
             <X className="mr-1.5 size-3.5" />
             {t("deviceList.bulk.clear")}
@@ -247,7 +247,7 @@ export function DataBulkActions({
             variant="ghost"
             size="sm"
             onClick={onClearSelection}
-            className="h-6 rounded-full px-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-emerald-500/10 transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
+            className="h-6 shrink-0 rounded-full px-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-emerald-500/10 transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
           >
             {t("deviceList.bulk.clear")}
           </Button>

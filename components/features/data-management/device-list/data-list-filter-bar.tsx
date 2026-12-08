@@ -283,7 +283,7 @@ export function DataListFilterBar({
           {t("deviceList.filter.reset")}
         </Button>
       </div>
-      <div className={filterGridClass}>
+      <div className={`grid grid-cols-1 gap-1.5 ${filterGridClass}`}>
         {filters}
       </div>
     </div>

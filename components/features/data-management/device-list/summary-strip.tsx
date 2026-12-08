@@ -6,7 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export function SummaryStripShell({ children }: { children: ReactNode }) {
   return (
-    <div className="flex flex-col divide-y divide-border/40 overflow-hidden rounded-2xl border border-border/60 bg-card shadow-xs sm:flex-row sm:divide-x sm:divide-y-0">
+    <div className="flex snap-x divide-x divide-border/40 overflow-x-auto rounded-2xl border border-border/60 bg-card shadow-xs [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {children}
     </div>
   );
@@ -26,7 +26,7 @@ export function SummarySegment({
   tone?: "positive" | "attention";
 }) {
   return (
-    <div className="min-w-0 flex-1 p-3">
+    <div className="min-w-36 flex-1 snap-start p-3">
       <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
         <Icon className="size-3.5 shrink-0" aria-hidden="true" />
         <span className="truncate">{label}</span>
@@ -54,7 +54,7 @@ export function SummarySegmentSkeleton({ count }: { count: number }) {
   return (
     <SummaryStripShell>
       {[...Array(count)].map((_, i) => (
-        <div key={i} className="min-w-0 flex-1 space-y-2 p-3">
+        <div key={i} className="min-w-36 flex-1 space-y-2 p-3">
           <Skeleton className="h-3 w-16" />
           <Skeleton className="h-5 w-12" />
           <Skeleton className="h-3 w-24" />
