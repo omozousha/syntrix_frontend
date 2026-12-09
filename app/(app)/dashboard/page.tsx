@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Activity, AlertTriangle, CheckCircle2, ClipboardCheck, Database, MapPinned, RadioTower, ShieldCheck, Timer, Users } from "lucide-react";
+import { Activity, AlertTriangle, CheckCircle2, ClipboardCheck, Database, MapPinned, RadioTower, RefreshCw, ShieldCheck, Timer, Users } from "lucide-react";
 import { DashboardActivityFeed, type DashboardActivityItem } from "@/components/dashboard/dashboard-activity-feed";
 import { DashboardBarChartCard, DashboardDonutChartCard, type DashboardChartDatum } from "@/components/dashboard/dashboard-chart-card";
-import { DashboardMetricCard } from "@/components/dashboard/dashboard-metric-card";
+import { DashboardMetricCard, DashboardMetricStrip } from "@/components/dashboard/dashboard-metric-card";
 import { DashboardMiniMap, type MapMarker } from "@/components/dashboard/dashboard-mini-map";
 import { DashboardSkeleton } from "@/components/dashboard/dashboard-skeleton";
 import { DashboardTrendLine, type TrendDatum } from "@/components/dashboard/dashboard-trend-line";
@@ -158,6 +158,7 @@ export default function DashboardPage() {
   const fastAction = useMemo(() => ({
     approve: async (id: string) => {
       setActionLoadingId(id);
+      setError(null);
       try {
         const endpoint = role === "superadmin" ? "superadmin" : "adminregion";
         await apiFetch(`/validation-requests/${id}/${endpoint}/approve`, {
@@ -167,11 +168,14 @@ export default function DashboardPage() {
         });
         const next = await loadDashboardData(token, role, singleRegionScope, scopeRegionIds);
         setData(next);
-      } catch { /* silent */ }
+      } catch (err) {
+        setError({ message: (err as Error).message, fallback: "refresh" });
+      }
       setActionLoadingId("");
     },
     reject: async (id: string) => {
       setActionLoadingId(id);
+      setError(null);
       try {
         const endpoint = role === "superadmin" ? "superadmin" : "adminregion";
         await apiFetch(`/validation-requests/${id}/${endpoint}/reject`, {
@@ -181,7 +185,9 @@ export default function DashboardPage() {
         });
         const next = await loadDashboardData(token, role, singleRegionScope, scopeRegionIds);
         setData(next);
-      } catch { /* silent */ }
+      } catch (err) {
+        setError({ message: (err as Error).message, fallback: "refresh" });
+      }
       setActionLoadingId("");
     },
     loadingId: actionLoadingId,
@@ -267,29 +273,28 @@ function DashboardTabs({
   const { t } = useTranslate();
   const showRegionTab = role === "superadmin";
   const showDeviceTab = role !== "validator";
-  const tabColumns = role === "validator" ? "grid-cols-3" : showRegionTab ? "grid-cols-2 sm:grid-cols-5" : "grid-cols-2 sm:grid-cols-4";
+  const triggerClass = "h-8 flex-none whitespace-nowrap px-3 text-xs sm:text-sm";
   return (
     <Tabs defaultValue="overview" className="space-y-4">
-      <TabsList className={`grid h-auto w-full gap-1 ${tabColumns}`}>
-        <TabsTrigger value="overview" className="h-auto min-h-9 whitespace-normal px-2 py-2 text-center text-xs leading-tight sm:text-sm">
+      <TabsList className="flex h-auto w-full justify-start gap-1 overflow-x-auto rounded-full border border-border/50 bg-muted/20 p-1 [scrollbar-width:none] sm:w-fit sm:justify-center [&::-webkit-scrollbar]:hidden">
+        <TabsTrigger value="overview" className={triggerClass}>
           {t("dashboard.tab.overview")}
         </TabsTrigger>
         {showRegionTab ? (
-          <TabsTrigger value="region" className="h-auto min-h-9 whitespace-normal px-2 py-2 text-center text-xs leading-tight sm:text-sm">
+          <TabsTrigger value="region" className={triggerClass}>
             {t("dashboard.tab.region")}
           </TabsTrigger>
         ) : null}
-        <TabsTrigger value="pop" className="h-auto min-h-9 whitespace-normal px-2 py-2 text-center text-xs leading-tight sm:text-sm">
+        <TabsTrigger value="pop" className={triggerClass}>
           {t("dashboard.tab.pop")}
         </TabsTrigger>
         {showDeviceTab ? (
-          <TabsTrigger value="device" className="h-auto min-h-9 whitespace-normal px-2 py-2 text-center text-xs leading-tight sm:text-sm">
+          <TabsTrigger value="device" className={triggerClass}>
             {t("dashboard.tab.device")}
           </TabsTrigger>
         ) : null}
-        <TabsTrigger value="workflow" className="h-auto min-h-9 whitespace-normal px-2 py-2 text-center text-xs leading-tight sm:text-sm">
-          <span className="sm:hidden">{t("dashboard.tab.kpiMobile")}</span>
-          <span className="hidden sm:inline">{t("dashboard.tab.workflow")}</span>
+        <TabsTrigger value="workflow" className={triggerClass}>
+          {t("dashboard.tab.workflow")}
         </TabsTrigger>
       </TabsList>
 
@@ -339,22 +344,22 @@ function DashboardHeader({
   loading?: boolean;
   lastUpdated?: Date | null;
 }) {
-  const { t } = useTranslate();
+  const { t, locale } = useTranslate();
   const copy = getRoleCopy(role, t);
   const regionOptions = regions ? [{ value: "__all__", label: t("dashboard.regionFilterPlaceholder") }, ...regions.map((r) => ({ value: r.id, label: r.label }))] : [];
   return (
     <div className="rounded-2xl border border-border/60 bg-card p-3.5 shadow-xs sm:p-4 md:flex md:items-center md:justify-between md:gap-3">
-      <div className="space-y-1.5">
+      <div className="min-w-0 space-y-1.5">
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <Badge variant="secondary" className="text-xs font-medium">{copy.badge}</Badge>
           <Badge variant="outline" className="text-xs font-medium">{regionCount ? t("dashboard.regionScope", { count: regionCount }) : t("dashboard.globalScope")}</Badge>
         </div>
-        <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">{copy.title}</h2>
+        <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">{copy.title}</h1>
         <p className="max-w-3xl text-xs text-muted-foreground sm:text-sm">{copy.description}</p>
       </div>
-      <div className="mt-3 flex flex-wrap items-center gap-2 sm:flex-nowrap md:mt-0">
-        <span className="hidden font-mono text-xs tabular-nums text-muted-foreground sm:inline">
-          {lastUpdated ? formatTimeAgo(lastUpdated, t) : ""}
+      <div className="mt-3 flex items-center gap-2 md:mt-0">
+        <span className="mr-auto font-mono text-xs tabular-nums text-muted-foreground md:mr-0">
+          {lastUpdated ? formatTimeAgo(lastUpdated, t, locale) : ""}
         </span>
         <Button
           type="button"
@@ -362,10 +367,11 @@ function DashboardHeader({
           size="sm"
           disabled={refreshing}
           onClick={onRefresh}
-          className="h-9 px-2 text-xs transition-colors duration-200 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transform-none"
+          className="size-9 shrink-0 p-0 transition-colors duration-200 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transform-none"
           aria-label={t("dashboard.refresh")}
+          title={t("dashboard.refresh")}
         >
-          {refreshing ? t("dashboard.refreshing") : "⟳"}
+          <RefreshCw className={`size-4 ${refreshing ? "animate-spin" : ""}`} aria-hidden="true" />
         </Button>
           {regions && onRegionFilterChange && (role === "superadmin" || regions.length > 1) ? (
             <Select value={regionFilter || "__all__"} onValueChange={(v) => onRegionFilterChange(v === "__all__" ? "" : v)} disabled={refreshing || loading}>
@@ -379,7 +385,7 @@ function DashboardHeader({
               </SelectContent>
             </Select>
           ) : null}
-          <Button asChild size="sm" className="w-full sm:w-auto">
+          <Button asChild size="sm" className="shrink-0">
             <Link href={copy.primaryHref}>{copy.primaryAction}</Link>
           </Button>
         </div>
@@ -403,7 +409,7 @@ function AssetOverviewDashboard({ data, role, loading }: { data: DashboardData; 
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+      <DashboardMetricStrip>
         {role === "adminregion" ? (
           <DashboardMetricCard
             label={t("dashboard.metric.needReview")}
@@ -428,7 +434,7 @@ function AssetOverviewDashboard({ data, role, loading }: { data: DashboardData; 
         <DashboardMetricCard label={t("dashboard.metric.devices")} value={s?.devices?.total ?? 0} caption={t("dashboard.caption.devices")} badge={t("dashboard.badge.inventory")} tone="green" icon={RadioTower} loading={loading} />
         <DashboardMetricCard label={t("dashboard.metric.odp")} value={odpStats.total} caption={t("dashboard.caption.odp", { validated: odpStats.validated, unvalidated: odpStats.unvalidated })} badge={t("dashboard.badge.field")} tone="amber" icon={ClipboardCheck} loading={loading} />
         <DashboardMetricCard label={t("dashboard.metric.ports")} value={portStats.total} caption={t("dashboard.caption.ports", { problem: portStats.problem })} badge={t("dashboard.badge.capacity")} tone={portStats.problem ? "amber" : "green"} icon={Activity} loading={loading} />
-      </div>
+      </DashboardMetricStrip>
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <DashboardDonutChartCard
@@ -499,12 +505,12 @@ function ValidatorOverviewDashboard({
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <DashboardMetricStrip>
         <DashboardMetricCard label={t("dashboard.metric.regionScope")} value={data.summary?.regions?.total ?? (data.regions.length || 1)} caption={formatRegionScope(data.regions, t)} badge={t("dashboard.badge.scope")} tone="blue" icon={MapPinned} loading={loading} />
         <DashboardMetricCard label={t("dashboard.metric.popCoverage")} value={data.summary?.pops?.total ?? data.pops.length} caption={t("dashboard.caption.popCoverage")} badge="POP" icon={Database} loading={loading} />
         <DashboardMetricCard label={t("dashboard.metric.odpQueue")} value={odpStats.unvalidated} caption={t("dashboard.caption.odpQueue")} badge={t("dashboard.badge.validate")} tone="amber" icon={RadioTower} loading={loading} />
         <DashboardMetricCard label={t("dashboard.metric.rejected")} value={data.rejectedAdminregion.length} caption={t("dashboard.caption.rejected")} badge={t("dashboard.badge.fix")} tone={data.rejectedAdminregion.length ? "red" : "green"} icon={AlertTriangle} loading={loading} />
-      </div>
+      </DashboardMetricStrip>
 
       <Card className="border-primary/20 bg-primary/5">
         <CardHeader className="p-3 pb-2">
@@ -673,13 +679,13 @@ function SuperadminDashboard({ data, loading, fastAction }: { data: DashboardDat
   const riskItems = buildRiskItems(data, t);
   return (
     <>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+      <DashboardMetricStrip>
         <DashboardMetricCard label={t("dashboard.metric.finalApproval")} value={data.superadminRequests.length} caption={t("dashboard.caption.finalApproval")} badge={t("dashboard.badge.queue")} tone="blue" icon={ShieldCheck} loading={loading} />
         <DashboardMetricCard label={t("dashboard.metric.rejected")} value={data.rejectedAdminregion.length + data.rejectedSuperadmin.length} caption={t("dashboard.caption.rejectedRisk")} badge={t("dashboard.badge.risk")} tone="red" icon={AlertTriangle} loading={loading} />
         <DashboardMetricCard label={t("dashboard.metric.odpValidated")} value={odpStats.validated} caption={t("dashboard.caption.odpValidatedCount", { unvalidated: odpStats.unvalidated })} badge="ODP" tone="green" icon={CheckCircle2} loading={loading} />
         <DashboardMetricCard label={t("dashboard.metric.portIssue")} value={portStats.problem} caption={t("dashboard.caption.portIssueCount")} badge={t("dashboard.badge.quality")} tone={portStats.problem ? "amber" : "green"} icon={RadioTower} loading={loading} />
         <DashboardMetricCard label={t("dashboard.metric.auditEvents")} value={data.auditLogs.length} caption={t("dashboard.caption.auditEvents")} badge={t("dashboard.badge.recent")} icon={Activity} loading={loading} />
-      </div>
+      </DashboardMetricStrip>
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         <DashboardWorkQueue
@@ -734,13 +740,13 @@ function AdminregionDashboard({
   const regionSuffix = singleRegionScope ? `&region_id=${encodeURIComponent(singleRegionScope)}` : "";
   return (
     <>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+      <DashboardMetricStrip>
         <DashboardMetricCard label={t("dashboard.metric.needReview")} value={data.adminregionRequests.length} caption={t("dashboard.caption.needReview")} badge={t("dashboard.badge.today")} tone="blue" icon={ClipboardCheck} loading={loading} />
         <DashboardMetricCard label={t("dashboard.metric.rejected")} value={data.rejectedSuperadmin.length} caption={t("dashboard.caption.rejectedSuperadminCount")} badge={t("dashboard.badge.followUp")} tone="red" icon={AlertTriangle} loading={loading} />
         <DashboardMetricCard label={t("dashboard.metric.validatedOdp")} value={odpStats.validated} caption={t("dashboard.caption.validatedOdpCount", { unvalidated: odpStats.unvalidated })} badge={t("dashboard.badge.progress")} tone="green" icon={CheckCircle2} loading={loading} />
         <DashboardMetricCard label={t("dashboard.metric.evidenceIssue")} value={data.evidenceMissing.length} caption={t("dashboard.caption.evidenceIssueCount")} badge={t("dashboard.badge.quality")} tone={data.evidenceMissing.length ? "amber" : "green"} icon={Database} loading={loading} />
         <DashboardMetricCard label={t("dashboard.metric.portIssue")} value={portStats.problem} caption={t("dashboard.caption.portIssueOps")} badge={t("dashboard.badge.ops")} tone={portStats.problem ? "amber" : "green"} icon={RadioTower} loading={loading} />
-      </div>
+      </DashboardMetricStrip>
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         <DashboardWorkQueue
@@ -801,12 +807,12 @@ function ValidatorDashboard({ data, loading, singleRegionScope }: { data: Dashbo
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <DashboardMetricStrip>
         <DashboardMetricCard label={t("dashboard.metric.tugasValidasi")} value={odpStats.unvalidated} caption={t("dashboard.caption.tugasValidasi")} badge={t("dashboard.badge.queue")} tone="blue" icon={RadioTower} loading={loading} />
         <DashboardMetricCard label={t("dashboard.metric.rejected")} value={data.rejectedAdminregion.length} caption={t("dashboard.caption.rejectedFix")} badge={t("dashboard.badge.fix")} tone="red" icon={AlertTriangle} loading={loading} />
         <DashboardMetricCard label={t("dashboard.metric.submitted")} value={data.adminregionRequests.length} caption={t("dashboard.caption.submitted")} badge={t("dashboard.badge.review")} tone="amber" icon={Timer} loading={loading} />
         <DashboardMetricCard label={t("dashboard.metric.validatedDone")} value={odpStats.validated} caption={t("dashboard.caption.validatedDone")} badge={t("dashboard.badge.done")} tone="green" icon={CheckCircle2} loading={loading} />
-      </div>
+      </DashboardMetricStrip>
 
       <Card className="border-primary/20 bg-primary/5">
         <CardHeader className="p-3 pb-2">
@@ -869,7 +875,7 @@ function RegionHealthCard({ data, loading }: { data: DashboardData; loading: boo
       </CardHeader>
       <CardContent className="grid grid-cols-2 gap-2 p-3 pt-0">
         {rows.map((row) => (
-          <div key={row.label} className="rounded-lg border border-border/60 bg-background p-3 shadow-2xs">
+          <div key={row.label} className="rounded-lg bg-muted/20 p-3">
             <p className="text-xs font-medium text-muted-foreground">{row.label}</p>
             {loading ? <Skeleton className="mt-2 h-6 w-14" /> : <p className="mt-1 font-mono text-xl font-semibold tabular-nums">{row.value}</p>}
           </div>
@@ -986,12 +992,14 @@ async function fetchAllPaginated<T>(pathWithPage: string, token: string, limit =
   return allRows.flat();
 }
 
-function formatTimeAgo(date: Date, t: TFn): string {
+function formatTimeAgo(date: Date, t: TFn, locale: string): string {
   const seconds = Math.floor((Date.now() - date.getTime()) / 1000);
-  if (seconds < 60) return t("dashboard.timeAgo", { time: `${seconds}d` });
+  const isEn = locale === "en";
+  const unit = (value: number, short: string) => `${value}${short}`;
+  if (seconds < 60) return t("dashboard.timeAgo", { time: unit(seconds, isEn ? "s" : "d") });
   const minutes = Math.floor(seconds / 60);
-  if (minutes < 60) return t("dashboard.timeAgo", { time: `${minutes}m` });
-  return t("dashboard.timeAgo", { time: `${Math.floor(minutes / 60)}j` });
+  if (minutes < 60) return t("dashboard.timeAgo", { time: unit(minutes, isEn ? "m" : "m") });
+  return t("dashboard.timeAgo", { time: unit(Math.floor(minutes / 60), isEn ? "h" : "j") });
 }
 
 function formatRegionScope(regions: RegionItem[], t: TFn) {
@@ -1063,12 +1071,12 @@ function odpValidationFromSummary(s: DashboardSummaryResponse["data"] | null | u
   const odp = s?.odp;
   const items: DashboardChartDatum[] = [];
   if (!odp) return items;
-  if (odp.validated) items.push({ label: t("dashboard.chart.legend.odpValidated"), value: odp.validated, color: "#16a34a", href: "/data-management/list/odp?validation_status=valid" });
-  if (odp.unvalidated) items.push({ label: t("dashboard.chart.legend.odpUnvalidated"), value: odp.unvalidated, color: "#f59e0b", href: "/data-management/list/odp?validation_status=unvalidated" });
-  if (data?.adminregionRequests?.length) items.push({ label: t("dashboard.chart.legend.pendingAdminRegion"), value: data.adminregionRequests.length, color: "#2563eb", href: "/requests" });
-  if (data?.superadminRequests?.length) items.push({ label: t("dashboard.chart.legend.pendingSuperadmin"), value: data.superadminRequests.length, color: "#7c3aed", href: "/requests" });
+  if (odp.validated) items.push({ label: t("dashboard.chart.legend.odpValidated"), value: odp.validated, color: "var(--chart-3)", href: "/data-management/list/odp?validation_status=valid" });
+  if (odp.unvalidated) items.push({ label: t("dashboard.chart.legend.odpUnvalidated"), value: odp.unvalidated, color: "var(--chart-4)", href: "/data-management/list/odp?validation_status=unvalidated" });
+  if (data?.adminregionRequests?.length) items.push({ label: t("dashboard.chart.legend.pendingAdminRegion"), value: data.adminregionRequests.length, color: "var(--chart-2)", href: "/requests" });
+  if (data?.superadminRequests?.length) items.push({ label: t("dashboard.chart.legend.pendingSuperadmin"), value: data.superadminRequests.length, color: "var(--chart-5)", href: "/requests" });
   const rejected = (data?.rejectedAdminregion?.length || 0) + (data?.rejectedSuperadmin?.length || 0);
-  if (rejected) items.push({ label: t("dashboard.chart.legend.rejected"), value: rejected, color: "#dc2626", href: "/requests" });
+  if (rejected) items.push({ label: t("dashboard.chart.legend.rejected"), value: rejected, color: "var(--chart-1)", href: "/requests" });
   return items;
 }
 

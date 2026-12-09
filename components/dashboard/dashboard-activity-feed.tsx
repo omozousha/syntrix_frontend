@@ -36,7 +36,7 @@ export function DashboardActivityFeed({
         </CardTitle>
         <CardDescription>{description}</CardDescription>
       </CardHeader>
-      <CardContent className="space-y-2 p-3 pt-0">
+      <CardContent className="space-y-2 p-3 pt-0" aria-busy={loading}>
         {loading ? (
           Array.from({ length: 3 }).map((_, index) => (
             <div key={index} className="rounded-lg border border-border/60 p-3 shadow-2xs">

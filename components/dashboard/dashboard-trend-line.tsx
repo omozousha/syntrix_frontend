@@ -40,7 +40,7 @@ export function DashboardTrendLine({
         <CardTitle className="text-base font-semibold tracking-tight">{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
       </CardHeader>
-      <CardContent className="p-3 pt-0">
+      <CardContent className="p-3 pt-0" aria-busy={loading}>
         {loading ? (
           <Skeleton className="h-[180px] w-full rounded-md" />
         ) : hasData ? (
@@ -49,12 +49,12 @@ export function DashboardTrendLine({
               <CartesianGrid strokeDasharray="3 3" vertical={false} />
               <XAxis
                 dataKey="label"
-                tick={{ fontSize: 10 }}
+                tick={{ fontSize: 12 }}
                 tickLine={false}
                 axisLine={false}
               />
               <YAxis
-                tick={{ fontSize: 10 }}
+                tick={{ fontSize: 12 }}
                 tickLine={false}
                 axisLine={false}
                 allowDecimals={false}

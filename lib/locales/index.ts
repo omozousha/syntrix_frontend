@@ -161,7 +161,6 @@ const id = {
   "dashboard.primaryAction.adminregion": "Buka Daftar ODP",
   "dashboard.primaryAction.validator": "Buka Antrian ODP",
   "dashboard.refresh": "Muat ulang dashboard",
-  "dashboard.refreshing": "Memuat...",
   "dashboard.errorTitle": "Dashboard belum lengkap",
   "dashboard.globalScope": "Cakupan global",
   "dashboard.regionScope": "{count} wilayah cakupan",
@@ -171,7 +170,6 @@ const id = {
   "dashboard.tab.pop": "POP",
   "dashboard.tab.device": "Perangkat",
   "dashboard.tab.workflow": "Indikator Utama & Alur Persetujuan",
-  "dashboard.tab.kpiMobile": "Indikator Utama",
 
   // Dashboard metric cards
   "dashboard.metric.regions": "Wilayah",
@@ -4374,7 +4372,6 @@ const en: Messages = {
   "dashboard.primaryAction.adminregion": "Open ODP List",
   "dashboard.primaryAction.validator": "Open ODP Queue",
   "dashboard.refresh": "Reload dashboard",
-  "dashboard.refreshing": "Loading...",
   "dashboard.errorTitle": "Dashboard incomplete",
   "dashboard.globalScope": "Global scope",
   "dashboard.regionScope": "{count} region scope",
@@ -4384,7 +4381,6 @@ const en: Messages = {
   "dashboard.tab.pop": "POP",
   "dashboard.tab.device": "Device",
   "dashboard.tab.workflow": "Key Metrics & Approval Flow",
-  "dashboard.tab.kpiMobile": "Key Metrics",
   "dashboard.metric.regions": "Regions",
   "dashboard.metric.pops": "POPs",
   "dashboard.metric.devices": "Devices",

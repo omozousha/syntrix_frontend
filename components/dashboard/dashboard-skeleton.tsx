@@ -128,7 +128,7 @@ export function DashboardSkeleton({
           </div>
           <div className="relative flex h-44 w-full items-center justify-center rounded-xl border border-border/40 bg-muted/20">
             <div className="flex flex-col items-center gap-2">
-              <div className="size-8 rounded-full border-2 border-primary/40 bg-primary/10 animate-ping motion-reduce:animate-none" />
+              <div className="size-8 rounded-full border-2 border-primary/40 bg-primary/10" />
               <Skeleton className="h-3 w-28 rounded" />
             </div>
           </div>

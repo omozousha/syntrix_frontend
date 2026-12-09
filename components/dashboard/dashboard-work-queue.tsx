@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -48,10 +48,10 @@ export function DashboardWorkQueue({
             </CardTitle>
             <CardDescription>{description}</CardDescription>
           </div>
-          <Badge variant="outline" className="font-mono text-[10px] tabular-nums">{loading ? "-" : items.length}</Badge>
+          <Badge variant="outline" className="font-mono text-xs tabular-nums">{loading ? "-" : items.length}</Badge>
         </div>
       </CardHeader>
-      <CardContent className="space-y-2 p-3 pt-0">
+      <CardContent className="space-y-2 p-3 pt-0" aria-busy={loading}>
         {loading ? (
           Array.from({ length: 3 }).map((_, index) => (
             <div key={index} className="rounded-lg border border-border/60 p-3 shadow-2xs">
@@ -83,7 +83,7 @@ export function DashboardWorkQueue({
                         variant="outline"
                         className="h-7 rounded-full border-emerald-500/30 px-2 text-xs text-emerald-600 transition-colors duration-200 hover:bg-emerald-500/10 hover:text-emerald-500 focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none dark:border-emerald-500/40 dark:text-emerald-400 dark:hover:bg-emerald-500/20"
                       >
-                        {item.actionLoading ? "..." : t("dashboard.approve")}
+                        {item.actionLoading ? <Loader2 className="size-3 animate-spin" aria-hidden="true" /> : t("dashboard.approve")}
                       </Button>
                     ) : null}
                     {item.onReject ? (
@@ -95,7 +95,7 @@ export function DashboardWorkQueue({
                         variant="outline"
                         className="h-7 rounded-full border-destructive/30 px-2 text-xs text-destructive transition-colors duration-200 hover:bg-destructive/10 hover:text-destructive focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px motion-reduce:transform-none"
                       >
-                        {item.actionLoading ? "..." : t("dashboard.reject")}
+                        {item.actionLoading ? <Loader2 className="size-3 animate-spin" aria-hidden="true" /> : t("dashboard.reject")}
                       </Button>
                     ) : null}
                   </div>
