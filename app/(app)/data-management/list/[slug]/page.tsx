@@ -1306,10 +1306,10 @@ export default function DataManagementListPage() {
               <div key={`port-${item.id}`} className="font-mono text-xs tabular-nums">
                 {portCell} <span className="text-muted-foreground/60">· {usedPorts}</span>
               </div>,
-              splitLabel !== "-" ? <span key={`split-${item.id}`} className="font-mono text-xs tabular-nums">{splitLabel}</span> : "-",
-              <div key={`split-${item.id}`} className="font-mono text-xs tabular-nums">
-                {feeder > 0 ? `${feeder}/${feeder + distribution}` : portCell}
+              <div key={`port-split-${item.id}`} className="font-mono text-xs tabular-nums">
+                {feeder || distribution ? `${feeder}/${distribution}` : "-"}
               </div>,
+              splitLabel !== "-" ? <span key={`splitter-${item.id}`} className="font-mono text-xs tabular-nums">{splitLabel}</span> : "-",
             ];
           }
           if (typeKey === "ODC") return [coreCell !== "-" ? coreCell : portCell, pick(item, ["splitter_ratio"])];
