@@ -1180,8 +1180,11 @@ export default function DataManagementListPage() {
         if (typeKey === "CABLE") {
           return [selectAllHeader, "Device ID", "Name", "Type", "Kategori", "Core", "Panjang", "POP", "Status", "Validation", "Updated"];
         }
-        if (typeKey === "ODP" || typeKey === "ODC") {
-          return [selectAllHeader, "Device ID", "Name", "Type", typeKey === "ODC" ? "Core / Port" : "Port", "Splitter", "POP", "Status", "Validation", "Updated"];
+        if (typeKey === "ODP") {
+          return [selectAllHeader, t("deviceList.col.deviceId"), t("deviceList.col.name"), t("deviceList.col.port"), t("deviceList.col.portSplit"), t("deviceList.col.splitter"), t("deviceList.col.pop"), t("deviceList.col.status"), t("deviceList.col.validation"), t("deviceList.col.updated")];
+        }
+        if (typeKey === "ODC") {
+          return [selectAllHeader, t("deviceList.col.deviceId"), t("deviceList.col.name"), t("deviceList.col.corePort"), t("deviceList.col.splitter"), t("deviceList.col.pop"), t("deviceList.col.status"), t("deviceList.col.validation"), t("deviceList.col.updated")];
         }
         if (typeKey === "OTB" || typeKey === "JC") {
           return [selectAllHeader, "Device ID", "Name", "Type", "Core", "POP", "Status", "Validation", "Updated"];
@@ -1287,13 +1290,28 @@ export default function DataManagementListPage() {
 
         const baseCells = [
           selectCell,
-          pick(item, ["device_id"]),
-          pick(item, ["device_name", "name"]),
-          pick(item, ["device_type_key"]),
+          <div key={`device-id-${item.id}`} className="font-mono text-xs tabular-nums">{pick(item, ["device_id"])}</div>,
+          <div key={`device-name-${item.id}`} className="min-w-0">
+            <p className="truncate font-medium">{pick(item, ["device_name", "name"])}</p>
+            <p className="truncate font-mono text-xs text-muted-foreground">{pick(item, ["device_type_key"])}</p>
+          </div>,
         ];
         const extraCells = (() => {
           if (typeKey === "CABLE") return [pick(item, ["route_type"]), coreCell, lengthCell];
-          if (typeKey === "ODP") return [portCell, pick(item, ["splitter_ratio"])];
+          if (typeKey === "ODP") {
+            const feeder = Number(item.feeder_port_count ?? 0);
+            const distribution = Number(item.distribution_port_count ?? 0);
+            const splitLabel = pick(item, ["splitter_ratio"]);
+            return [
+              <div key={`port-${item.id}`} className="font-mono text-xs tabular-nums">
+                {portCell} <span className="text-muted-foreground/60">· {usedPorts}</span>
+              </div>,
+              splitLabel !== "-" ? <span key={`split-${item.id}`} className="font-mono text-xs tabular-nums">{splitLabel}</span> : "-",
+              <div key={`split-${item.id}`} className="font-mono text-xs tabular-nums">
+                {feeder > 0 ? `${feeder}/${feeder + distribution}` : portCell}
+              </div>,
+            ];
+          }
           if (typeKey === "ODC") return [coreCell !== "-" ? coreCell : portCell, pick(item, ["splitter_ratio"])];
           if (typeKey === "OTB" || typeKey === "JC") return [coreCell];
           if (typeKey === "OLT" || typeKey === "SWITCH" || typeKey === "ROUTER") return [portCell];
@@ -1302,8 +1320,13 @@ export default function DataManagementListPage() {
         })();
         const remainingCells = [
           display.pop,
-          pick(item, ["status"]),
-          <span key={`validation-${item.id}`} title={validationTitle} className={`inline-flex rounded border px-2 py-0.5 text-xs ${validation.className}`}>{validation.label}</span>,
+          <span
+            key={`status-${item.id}`}
+            className={`inline-flex rounded-full border px-2 py-0.5 text-xs font-medium ${toneClassNameForStatus(pick(item, ["status"]))}`}
+          >
+            {pick(item, ["status"])}
+          </span>,
+          <span key={`validation-${item.id}`} title={validationTitle} className={`inline-flex rounded-full border px-2 py-0.5 text-xs font-medium ${validation.className}`}>{validation.label}</span>,
           formatDateTime(pick(item, ["updated_at", "created_at"])),
         ];
         return [...baseCells, ...extraCells, ...remainingCells];
@@ -2694,6 +2717,15 @@ function slugToEntityType(slug: string): CreateModeDialogEntityType | null {
   if (s === "pop") return "POP";
   if (s === "customer") return "Customer";
   return null;
+}
+
+function toneClassNameForStatus(status: string) {
+  const normalized = status.trim().toLowerCase();
+  if (normalized === "active") return "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400";
+  if (normalized === "maintenance" || normalized === "installed") return "border-sky-500/30 bg-sky-500/10 text-sky-600 dark:text-sky-400";
+  if (normalized === "inactive" || normalized === "retired") return "text-muted-foreground border-border/60";
+  if (normalized === "prospect") return "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400";
+  return "text-muted-foreground border-border/60";
 }
 
 function CustomerStatusBadge({ status }: { status: string }) {
