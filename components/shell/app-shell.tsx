@@ -78,7 +78,7 @@ export function AppShell({
             <MapsPersistentHost visible={pathname === "/maps"} />
 
             {pathname === "/maps" ? null : (
-              <ScrollArea className="h-full w-full">
+              <ScrollArea className="scroll-area-block h-full w-full">
                 <main className="relative z-10 min-h-full px-3 py-2 sm:px-6 sm:py-4">
                   <section className="min-h-full">{children}</section>
                 </main>
