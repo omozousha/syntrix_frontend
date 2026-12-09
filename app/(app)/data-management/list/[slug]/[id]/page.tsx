@@ -430,6 +430,8 @@ export default function DataManagementDetailPage() {
 const [creatingDraftLink, setCreatingDraftLink] = useState(false);
   const [servicePortRelations, setServicePortRelations] = useState<ServicePortRelation[]>([]);
   const [loadingServicePortRelations, setLoadingServicePortRelations] = useState(false);
+  const [releasingPortId, setReleasingPortId] = useState<string | null>(null);
+  const [servicePortRelationsVersion, setServicePortRelationsVersion] = useState(0);
   const [submittingOdpValidation, setSubmittingOdpValidation] = useState(false);
   const [odpValidationDraft, setOdpValidationDraft] = useState<OdpValidationDraft>({
     physical_ok: true,
@@ -1678,7 +1680,28 @@ const [creatingDraftLink, setCreatingDraftLink] = useState(false);
     return () => {
       cancelled = true;
     };
-  }, [showServicePortRelations, item, token, category?.resource]);
+  }, [showServicePortRelations, item, token, category?.resource, servicePortRelationsVersion]);
+
+  async function handleReleaseCustomerPort(port: ServicePortRelation) {
+    if (!token || releasingPortId) return;
+    if (!window.confirm(t("detailPage.customerTile.confirmReleaseFromOdp", { port: port.port_label || `Port ${port.port_index}` }))) return;
+    setReleasingPortId(port.id);
+    setError("");
+    setMessage("");
+    try {
+      await apiFetch(`/devices/${port.id}/release-customer`, {
+        method: "POST",
+        token,
+        body: JSON.stringify({}),
+      });
+      setMessage(t("detailPage.customerTile.releaseFromOdpSuccess"));
+      setServicePortRelationsVersion((version) => version + 1);
+    } catch (err) {
+      setError((err as Error).message || t("detailPage.customerTile.releaseFromOdpFailed"));
+    } finally {
+      setReleasingPortId(null);
+    }
+  }
 
   useEffect(() => {
     if (!deviceDirectHref) {
@@ -2930,6 +2953,9 @@ if (!category) {
                     <CustomerBentoConnectionTile
                       ports={servicePortRelations}
                       loading={loadingServicePortRelations}
+                      canRelease={me.role === "admin"}
+                      releasingPortId={releasingPortId}
+                      onRelease={handleReleaseCustomerPort}
                     />
                   </div>
                 </div>

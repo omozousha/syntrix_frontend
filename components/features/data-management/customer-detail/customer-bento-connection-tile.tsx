@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Cable, ExternalLink, Network, Radio, Router } from "lucide-react";
+import { Cable, ExternalLink, Loader2, Network, Radio, Router, Unlink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useTranslate } from "@/lib/use-locale";
 
@@ -27,11 +28,17 @@ export type ServicePortItem = {
 type CustomerBentoConnectionTileProps = {
   ports: ServicePortItem[];
   loading?: boolean;
+  canRelease?: boolean;
+  releasingPortId?: string | null;
+  onRelease?: (port: ServicePortItem) => void;
 };
 
 export function CustomerBentoConnectionTile({
   ports,
   loading = false,
+  canRelease = false,
+  releasingPortId = null,
+  onRelease,
 }: CustomerBentoConnectionTileProps) {
   const { t } = useTranslate();
   const hasConnections = Array.isArray(ports) && ports.length > 0;
@@ -124,16 +131,35 @@ export function CustomerBentoConnectionTile({
                         </Badge>
                       </div>
 
-                      {port.ont_device_id && (
-                        <Link
-                          href={`/data-management/list/device/${port.ont_device_id}`}
-                          className="inline-flex items-center gap-1 font-mono text-[10px] text-primary hover:underline"
-                        >
-                          <Router className="size-3" />
-                          <span>{t("detailPage.customerTile.ontDevice")}</span>
-                          <ExternalLink className="size-2.5 opacity-60" />
-                        </Link>
-                      )}
+                      <div className="flex items-center gap-2">
+                        {port.ont_device_id && (
+                          <Link
+                            href={`/data-management/list/device/${port.ont_device_id}`}
+                            className="inline-flex items-center gap-1 font-mono text-[10px] text-primary hover:underline"
+                          >
+                            <Router className="size-3" />
+                            <span>{t("detailPage.customerTile.ontDevice")}</span>
+                            <ExternalLink className="size-2.5 opacity-60" />
+                          </Link>
+                        )}
+                        {canRelease && onRelease && (
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            disabled={releasingPortId === port.id}
+                            onClick={() => onRelease(port)}
+                            className="h-6 gap-1 px-2 text-[11px] text-destructive hover:text-destructive"
+                          >
+                            {releasingPortId === port.id ? (
+                              <Loader2 className="size-3 animate-spin" />
+                            ) : (
+                              <Unlink className="size-3" />
+                            )}
+                            {t("detailPage.customerTile.releaseFromOdp")}
+                          </Button>
+                        )}
+                      </div>
                     </div>
                   </div>
                 );
