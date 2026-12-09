@@ -1181,7 +1181,7 @@ export default function DataManagementListPage() {
           return [selectAllHeader, "Device ID", "Name", "Type", "Kategori", "Core", "Panjang", "POP", "Status", "Validation", "Updated"];
         }
         if (typeKey === "ODP") {
-          return [selectAllHeader, t("deviceList.col.deviceId"), t("deviceList.col.name"), t("deviceList.col.port"), t("deviceList.col.portSplit"), t("deviceList.col.splitter"), t("deviceList.col.pop"), t("deviceList.col.status"), t("deviceList.col.validation"), t("deviceList.col.updated")];
+          return [selectAllHeader, t("deviceList.col.deviceId"), t("deviceList.col.name"), t("deviceList.col.port"), t("deviceList.col.splitter"), t("deviceList.col.pop"), t("deviceList.col.status"), t("deviceList.col.validation"), t("deviceList.col.updated")];
         }
         if (typeKey === "ODC") {
           return [selectAllHeader, t("deviceList.col.deviceId"), t("deviceList.col.name"), t("deviceList.col.corePort"), t("deviceList.col.splitter"), t("deviceList.col.pop"), t("deviceList.col.status"), t("deviceList.col.validation"), t("deviceList.col.updated")];
@@ -1299,16 +1299,9 @@ export default function DataManagementListPage() {
         const extraCells = (() => {
           if (typeKey === "CABLE") return [pick(item, ["route_type"]), coreCell, lengthCell];
           if (typeKey === "ODP") {
-            const feeder = Number(item.feeder_port_count ?? 0);
-            const distribution = Number(item.distribution_port_count ?? 0);
             const splitLabel = pick(item, ["splitter_ratio"]);
             return [
-              <div key={`port-${item.id}`} className="font-mono text-xs tabular-nums">
-                {portCell} <span className="text-muted-foreground/60">· {usedPorts}</span>
-              </div>,
-              <div key={`port-split-${item.id}`} className="font-mono text-xs tabular-nums">
-                {feeder || distribution ? `${feeder}/${distribution}` : "-"}
-              </div>,
+              <span key={`port-${item.id}`} className="font-mono text-xs tabular-nums">{portCell}</span>,
               splitLabel !== "-" ? <span key={`splitter-${item.id}`} className="font-mono text-xs tabular-nums">{splitLabel}</span> : "-",
             ];
           }
