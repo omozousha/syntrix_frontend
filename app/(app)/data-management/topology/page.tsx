@@ -873,7 +873,7 @@ export default function TopologyWorkspacePage() {
   }
 
   return (
-    <ScrollArea className="h-full min-h-0 w-full">
+    <ScrollArea className="scroll-area-block h-full min-h-0 w-full">
       <div className="min-w-0 space-y-4 pr-0 sm:pr-3">
         <section className="space-y-1">
           <h2 className="text-2xl font-semibold tracking-tight">{t("topology.workspaceTitle")}</h2>

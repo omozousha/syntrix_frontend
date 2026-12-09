@@ -223,7 +223,7 @@ export default function AuditTrailPage() {
   }
 
   return (
-    <ScrollArea className="h-full min-h-0 w-full">
+    <ScrollArea className="scroll-area-block h-full min-h-0 w-full">
       <div className="space-y-4 pr-3">
         <Card className="overflow-hidden">
           <CardHeader className="border-b bg-muted/20">

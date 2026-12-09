@@ -266,7 +266,7 @@ export default function AccountManagementPage() {
 
   if (loading) {
     return (
-      <ScrollArea className="h-full min-h-0 w-full">
+      <ScrollArea className="scroll-area-block h-full min-h-0 w-full">
         <div className="px-3 pb-3 md:px-4 md:pb-4">
           <AccountManagementSkeleton />
         </div>
@@ -528,7 +528,7 @@ export default function AccountManagementPage() {
   }
 
   return (
-    <ScrollArea className="h-full min-h-0 w-full">
+    <ScrollArea className="scroll-area-block h-full min-h-0 w-full">
       <div className="space-y-4 px-3 pb-3 md:px-4 md:pb-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>

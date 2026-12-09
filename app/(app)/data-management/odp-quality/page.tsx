@@ -160,7 +160,7 @@ export default function OdpQualityPage() {
   }, [activeIssue, regionId, token, lastIssueKey, loading]);
 
   return (
-    <ScrollArea className="h-full min-h-0 w-full">
+    <ScrollArea className="scroll-area-block h-full min-h-0 w-full">
       <div className="space-y-4 pr-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="space-y-1">

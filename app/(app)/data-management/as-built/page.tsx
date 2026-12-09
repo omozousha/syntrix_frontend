@@ -579,7 +579,7 @@ export default function AsBuiltWorkspacePage() {
   }
 
   return (
-    <ScrollArea className="h-full min-h-0 w-full">
+    <ScrollArea className="scroll-area-block h-full min-h-0 w-full">
       <div className="space-y-4 pr-3">
         <section className="no-print space-y-1">
           <h2 className="text-2xl font-semibold tracking-tight">{t("asBuilt.workspaceTitle")}</h2>

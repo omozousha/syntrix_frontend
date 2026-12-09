@@ -127,7 +127,7 @@ export default function MasterDataPage() {
   }
 
   return (
-    <ScrollArea className="h-full min-h-0 w-full">
+    <ScrollArea className="scroll-area-block h-full min-h-0 w-full">
       <div className="space-y-4 pr-3 pb-8">
         {/* Header Eyebrow & Title */}
         <div className="flex flex-wrap items-start justify-between gap-3">

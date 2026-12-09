@@ -799,7 +799,7 @@ export default function ValidationRequestsPage() {
 
   if (!canAdminRegionQueue && !canSuperAdminQueue) {
     return (
-      <ScrollArea className="h-full min-h-0 w-full">
+      <ScrollArea className="scroll-area-block h-full min-h-0 w-full">
         <div className="pr-3">
           <div className="rounded-md border border-dashed p-4 text-sm text-muted-foreground">
             {t("validation.accessDenied")}
@@ -810,7 +810,7 @@ export default function ValidationRequestsPage() {
   }
 
   return (
-    <ScrollArea className="h-full min-h-0 w-full">
+    <ScrollArea className="scroll-area-block h-full min-h-0 w-full">
       <div className="space-y-2 px-3 pb-3 md:px-4 md:pb-4">
         <div className="rounded-xl border border-border/60 bg-background/70 px-3 py-2 shadow-2xs">
           <div className="flex items-center justify-between gap-2">

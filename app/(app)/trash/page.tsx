@@ -417,7 +417,7 @@ export default function TrashPage() {
   }
 
   return (
-    <ScrollArea className="h-full min-h-0 w-full">
+    <ScrollArea className="scroll-area-block h-full min-h-0 w-full">
       <div className="space-y-4 pr-3 pb-8">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>

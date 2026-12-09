@@ -2123,7 +2123,7 @@ export default function DataManagementListPage() {
 
   if (!category) {
     return (
-      <ScrollArea className="h-full min-h-0 w-full">
+      <ScrollArea className="scroll-area-block h-full min-h-0 w-full">
         <div className="space-y-3 pr-3">
           <p className="text-sm text-destructive">{t("dataList.categoryNotFound")}</p>
           <Button asChild variant="outline">
@@ -2138,7 +2138,7 @@ export default function DataManagementListPage() {
   }
 
   return (
-    <ScrollArea className="h-full min-h-0 w-full">
+    <ScrollArea className="scroll-area-block h-full min-h-0 w-full">
       <div className="space-y-4 pr-3">
         <DataListHeader
           label={category.label}
