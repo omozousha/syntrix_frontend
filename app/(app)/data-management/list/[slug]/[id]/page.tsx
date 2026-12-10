@@ -2956,6 +2956,10 @@ if (!category) {
                       canRelease={me.role === "admin"}
                       releasingPortId={releasingPortId}
                       onRelease={handleReleaseCustomerPort}
+                      resolvePopName={(popId) => {
+                        if (!popId) return null;
+                        return valueOf(relationReferenceMaps.pops.get(popId)?.pop_name) || null;
+                      }}
                     />
                   </div>
                 </div>

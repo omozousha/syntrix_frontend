@@ -22,6 +22,7 @@ export type ServicePortItem = {
     device_id?: string | null;
     device_type_key?: string | null;
     status?: string | null;
+    pop_id?: string | null;
   } | null;
 };
 
@@ -31,6 +32,7 @@ type CustomerBentoConnectionTileProps = {
   canRelease?: boolean;
   releasingPortId?: string | null;
   onRelease?: (port: ServicePortItem) => void;
+  resolvePopName?: (popId?: string | null) => string | null;
 };
 
 export function CustomerBentoConnectionTile({
@@ -39,6 +41,7 @@ export function CustomerBentoConnectionTile({
   canRelease = false,
   releasingPortId = null,
   onRelease,
+  resolvePopName,
 }: CustomerBentoConnectionTileProps) {
   const { t } = useTranslate();
   const hasConnections = Array.isArray(ports) && ports.length > 0;
@@ -79,6 +82,7 @@ export function CustomerBentoConnectionTile({
                 const portLabel = port.port_label || `Port ${port.port_index}`;
                 const odpName = odp?.device_name || "ODP";
                 const odpCode = odp?.device_id;
+                const derivedPopName = resolvePopName?.(odp?.pop_id) || null;
 
                 return (
                   <div
@@ -118,6 +122,11 @@ export function CustomerBentoConnectionTile({
 
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-border/30 text-[11px]">
                       <div className="flex items-center gap-2">
+                        {derivedPopName && (
+                          <span className="font-mono text-[10px] text-muted-foreground">
+                            {t("detailPage.customerTile.derivedPop", { pop: derivedPopName })}
+                          </span>
+                        )}
                         {port.speed_profile && (
                           <span className="font-mono text-[10px] text-muted-foreground">
                             {port.speed_profile}

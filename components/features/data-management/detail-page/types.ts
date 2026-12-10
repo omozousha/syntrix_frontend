@@ -440,6 +440,7 @@ export type ServicePortRelation = DevicePort & {
     device_name?: string | null;
     device_type_key?: string | null;
     status?: string | null;
+    pop_id?: string | null;
   } | null;
 };
 export type RelationLabels = {
